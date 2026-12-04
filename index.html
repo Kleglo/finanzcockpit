@@ -19,7 +19,7 @@
   --bg:#f4f5f8; --surface:#ffffff; --surface-2:#f0f2f5; --surface-3:#e6e9ee;
   --text:#14171c; --muted:#5d6673; --faint:#8b939f; --border:#e1e4ea;
   --primary:#2b62d9; --primary-ink:#ffffff; --primary-soft:#e9effd;
-  --haupt:#2b62d9; --tasch:#d9861a; --tages:#13926c; --depot:#7350d0; --grund:#7a889b; --debt:#cc3b3b;
+  --haupt:#2b62d9; --tasch:#d9861a; --tages:#13926c; --depot:#7350d0; --grund:#7a889b; --debt:#cc3b3b; --res:#3aa8a0;
   --danger:#cc3b3b; --danger-soft:#fdeeee; --warn:#a86e06; --warn-soft:#fdf5e4; --ok:#13926c; --ok-soft:#e6f5ef;
   --radius:16px; --shadow:0 1px 2px rgba(16,24,40,.04),0 2px 8px rgba(16,24,40,.05);
   color-scheme:light;
@@ -29,7 +29,7 @@
     --bg:#0e1014; --surface:#171a20; --surface-2:#1d2129; --surface-3:#272c35;
     --text:#e9ecf1; --muted:#a2aab6; --faint:#767e8b; --border:#2a2f38;
     --primary:#5c8dff; --primary-ink:#0b0d11; --primary-soft:#1a2440;
-    --haupt:#5c8dff; --tasch:#efa53f; --tages:#2fc196; --depot:#9d80f2; --grund:#8b98ab; --debt:#ef6666;
+    --haupt:#5c8dff; --tasch:#efa53f; --tages:#2fc196; --depot:#9d80f2; --grund:#8b98ab; --debt:#ef6666; --res:#5cc9c0;
     --danger:#ef6666; --danger-soft:#381c1e; --warn:#e2a634; --warn-soft:#342914; --ok:#2fc196; --ok-soft:#11302a;
     --shadow:none; color-scheme:dark;
   }
@@ -38,7 +38,7 @@
 html,body{margin:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-.money input,td.n,.kpi b,.acc-amt,.bigcmp b{font-variant-numeric:tabular-nums}
+.money input,td.n,.kpi b,.acc-amt,.bigcmp b,.tco b{font-variant-numeric:tabular-nums}
 h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.01em}
 p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -79,6 +79,7 @@ input,select{font:inherit;color:var(--text)}
 
 /* Wizard */
 .wiz{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.wiz>*{min-width:0}
 .steps{list-style:none;margin:0 0 16px;padding:0;display:flex;gap:6px;flex-wrap:wrap}
 .steps button{display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:5px 12px 5px 5px;font-size:13px;color:var(--muted);white-space:nowrap}
 .steps button:disabled{opacity:.55;cursor:default}
@@ -92,14 +93,15 @@ input,select{font:inherit;color:var(--text)}
 .step-head p{color:var(--muted);margin-bottom:22px}
 .intro{background:var(--primary-soft);border-radius:12px;padding:14px 16px;margin-bottom:22px;font-size:14px}
 .intro b{display:block;margin-bottom:2px}
-.field{margin-bottom:18px}
+.field{margin-bottom:16px;min-width:0}
 .field>label,.lbl{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}
 input[type=text],select{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 11px;min-height:44px;font-size:16px}
 input[type=text]::placeholder{color:var(--faint)}
-select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 19px,calc(100% - 11px) 19px;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 19px,calc(100% - 11px) 19px;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px;text-overflow:ellipsis}
 .money{position:relative}
-.money input{padding-right:50px;text-align:right}
+.money input{text-align:right}
 .money span{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:13px;pointer-events:none}
 .seg{display:inline-flex;flex-wrap:wrap;background:var(--surface-2);border-radius:11px;padding:3px;gap:3px;max-width:100%}
 .seg button{border:0;background:transparent;padding:8px 14px;border-radius:8px;font-size:14px;color:var(--muted);min-height:38px}
@@ -112,17 +114,41 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .r-money{grid-template-columns:minmax(0,1fr) 130px 150px 40px}
 .r-debt{grid-template-columns:minmax(0,1fr) 120px 92px 112px 40px}
 .r-goal{grid-template-columns:minmax(0,1fr) 130px 110px 40px}
+.r-fix{grid-template-columns:minmax(0,1fr) 120px 140px 40px}
+.r-fix.has-who{grid-template-columns:minmax(0,1fr) 115px 135px 150px 40px}
+.r-fix div.r-name{display:flex;flex-direction:column;gap:6px;min-width:0}
 .row-head{font-size:12px;color:var(--faint);font-weight:600}
-.icon-btn{width:40px;height:40px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--faint);font-size:22px;line-height:1}
+.icon-btn{width:40px;height:40px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--faint);font-size:22px;line-height:1;flex:none}
 .icon-btn:hover{background:var(--danger-soft);color:var(--danger)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
 .chip{border:1px dashed var(--border);background:transparent;padding:7px 12px;border-radius:999px;font-size:13px;color:var(--muted)}
 .chip:hover{border-style:solid;border-color:var(--primary);color:var(--primary)}
-.group-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.chip.solid{border-style:solid;color:var(--primary);border-color:var(--primary);font-weight:600}
+.group-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.group-title.first{margin-top:0}
 .group-title h3{font-size:15px}
-.var-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.var-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
 .var-item label{font-size:13px;font-weight:550;display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.sug{border:0;background:none;padding:3px 0 0;font-size:12px;color:var(--primary);cursor:pointer;text-align:left;display:block}
+.sug:hover{text-decoration:underline}
+.sug-note{font-size:12px;color:var(--faint);padding-top:3px;display:block}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.fsec{border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}
+.fsec-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.fsec-h h3{font-size:15px}
+.fsec-h .hint{display:block;font-size:12px}
+.fsec-sum{font-weight:650;white-space:nowrap;font-size:14px}
+.fsec .rows{margin-bottom:8px}
+.car{border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;border-left:4px solid var(--tasch)}
+.car-h{display:flex;gap:8px;align-items:center;margin-bottom:14px}
+.car-h input{font-weight:600}
+.sub-h{font-size:12px;font-weight:650;margin:16px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.car .grid3>.field{display:flex;flex-direction:column}
+.car .grid3>.field>label{flex:1}
+.tco{background:var(--surface-2);border-radius:12px;padding:12px 14px;margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 26px;align-items:flex-end}
+.tco span{display:block;font-size:12px;color:var(--muted)}
+.tco b{font-size:20px}
+.tco .warnline{flex-basis:100%;font-size:13px;color:var(--warn)}
 .wiz-foot{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:26px -22px -22px;padding:14px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:var(--surface);border-radius:0 0 var(--radius) var(--radius)}
 .foot-mid{flex:1;text-align:center;min-width:0}
 .foot-rest{display:none;font-size:12px;color:var(--muted)}
@@ -131,8 +157,20 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .callout{border-radius:12px;padding:12px 14px;font-size:14px;margin-top:10px}
 .callout.warn{background:var(--warn-soft)}
 .callout.info{background:var(--surface-2)}
+.callout.ok{background:var(--ok-soft)}
+.callout.bad{background:var(--danger-soft)}
 .hh{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 18px}
 .hh span{font-size:12px;background:var(--surface-2);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt-btn{display:block;width:100%;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:12px 14px;font-size:14px}
+.opt-btn:hover{border-color:var(--primary);background:var(--primary-soft)}
+.opt-btn.on{border-color:var(--ok);background:var(--ok-soft)}
+.opt-btn b{display:block}
+.opt-btn span{font-size:13px;color:var(--muted)}
+.forgot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.forgot>div{border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.forgot h4{font-size:14px;margin-bottom:4px}
+.forgot p{font-size:13px;color:var(--muted);margin-bottom:6px}
 
 .side{position:sticky;top:16px}
 .sum-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px}
@@ -175,12 +213,13 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .bar-l{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
 .stack{display:flex;height:30px;border-radius:9px;overflow:hidden;background:var(--surface-3);gap:2px}
 .stack .s{height:100%;min-width:3px}
-.c-fix{background:var(--haupt)} .c-grund{background:var(--grund)} .c-life{background:var(--tasch)} .c-spar{background:var(--tages)} .c-puf{background:var(--haupt);opacity:.45}
+.c-fix{background:var(--haupt)} .c-grund{background:var(--grund)} .c-life{background:var(--tasch)} .c-spar{background:var(--tages)} .c-puf{background:var(--haupt);opacity:.45} .c-res{background:var(--res)}
 .c-leak{background:repeating-linear-gradient(135deg,var(--faint) 0 5px,transparent 5px 10px);opacity:.8}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px;border-bottom:1px solid var(--border);white-space:nowrap}
 td{padding:9px 8px;border-bottom:1px solid var(--border)}
 tr:last-child td{border-bottom:0}
+tr.tot td{font-weight:650;border-top:2px solid var(--border)}
 th.n,td.n{text-align:right;white-space:nowrap}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .tag.ok{background:var(--ok-soft);color:var(--ok)}.tag.warn{background:var(--warn-soft);color:var(--warn)}.tag.bad{background:var(--danger-soft);color:var(--danger)}.tag.neutral{background:var(--surface-2);color:var(--muted)}
@@ -227,6 +266,7 @@ th.n,td.n{text-align:right;white-space:nowrap}
 .bigcmp div b{font-size:22px;letter-spacing:-.02em}
 .mini-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:16px}
 .mini-form label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+.cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 
 .road{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .ph{border:1px solid var(--border);border-radius:14px;padding:14px;position:relative}
@@ -236,14 +276,13 @@ th.n,td.n{text-align:right;white-space:nowrap}
 .ph p{font-size:13px;color:var(--muted)}
 .ph .badge{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;background:var(--primary);color:var(--primary-ink);border-radius:999px;padding:2px 8px}
 
-/* Schulden */
 .ctrl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:14px;align-items:end}
 .ctrl label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
 .ctrl label b{color:var(--text)}
 input[type=range]{width:100%;accent-color:var(--primary);height:28px}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);cursor:pointer}
 .check input{width:20px;height:20px;accent-color:var(--primary);flex:none;margin:0}
-.events{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.events{list-style:none;margin:16px 0 0;padding:0}
 .events li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--border);font-size:14px}
 .events li:first-child{border-top:0}
 .events .d{font-weight:650;font-size:13px;color:var(--muted)}
@@ -297,9 +336,13 @@ dialog::backdrop{background:rgba(10,12,16,.45)}
 .foot{font-size:12px;color:var(--faint);text-align:center;margin:28px auto 0;max-width:80ch}
 .hidden{display:none!important}
 
+@media (max-width:1180px) and (min-width:621px){
+  .r-fix.has-who{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) 40px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+  .r-fix.has-who .r-name{grid-column:1/-1}
+  .fsec .rows .r-fix.has-who:last-child{border-bottom:0;padding-bottom:0}
+}
 @media (max-width:900px){
   .wiz{grid-template-columns:minmax(0,1fr)}
-  .wiz>*{min-width:0}
   .side{position:static}
   .hero{grid-template-columns:1fr}
   .kpis{grid-template-columns:repeat(2,1fr)}
@@ -309,7 +352,6 @@ dialog::backdrop{background:rgba(10,12,16,.45)}
   .foot-rest{display:block}
 }
 @media (max-width:620px){
-  body{font-size:15px}
   .card{padding:16px;border-radius:14px}
   .wiz-foot{margin:22px -16px -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-radius:0 0 14px 14px}
   .steps{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px 2px;scrollbar-width:none}
@@ -318,11 +360,16 @@ dialog::backdrop{background:rgba(10,12,16,.45)}
   .steps button{padding:5px}
   .steps .active button{padding-right:12px}
   .step-head h2{font-size:21px}
-  .grid2,.var-grid{grid-template-columns:1fr}
+  .grid2,.var-grid,.forgot{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr 1fr}
   .r-money{grid-template-columns:1fr 1fr 40px}
-  .r-money .r-name,.r-debt .r-name,.r-goal .r-name{grid-column:1/-1}
+  .r-money .r-name,.r-debt .r-name,.r-goal .r-name,.r-fix .r-name{grid-column:1/-1}
   .r-debt{grid-template-columns:1fr 1fr 1fr 40px}
   .r-goal{grid-template-columns:1fr 1fr 40px}
+  .r-fix,.r-fix.has-who{grid-template-columns:1fr 1fr 40px}
+  .r-fix .who{grid-column:1/3;grid-row:3}
+  .r-fix .icon-btn{grid-column:3;grid-row:2}
+  .fsec,.car{padding:12px;margin-left:-4px;margin-right:-4px}
   .row{padding-bottom:10px;border-bottom:1px solid var(--border)}
   .row-head{display:none}
   .hero h1{font-size:25px}
@@ -354,7 +401,7 @@ dialog::backdrop{background:rgba(10,12,16,.45)}
     <div class="actions" id="actions"></div>
   </header>
   <main id="view"></main>
-  <p class="foot">Das Finanzcockpit arbeitet mit allgemeinen Faustregeln (z. B. 50/30/20-Regel, Notgroschen von 3–6 Monatsausgaben) und ersetzt keine individuelle Finanz-, Steuer-, Rechts- oder Anlageberatung. Renditen sind Beispielwerte und nicht garantiert. Alle Daten bleiben ausschließlich lokal auf diesem Gerät.</p>
+  <p class="foot">Das Finanzcockpit arbeitet mit allgemeinen Faustregeln und groben Richtwerten (z. B. 50/30/20-Regel, Notgroschen von 3–6 Monatsausgaben, typische Autokosten) und ersetzt keine individuelle Finanz-, Steuer-, Versicherungs- oder Anlageberatung. Renditen sind Beispielwerte und nicht garantiert. Alle Daten bleiben ausschließlich lokal auf diesem Gerät.</p>
   <input type="file" id="importFile" accept="application/json,.json" class="hidden">
 </div>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
@@ -399,51 +446,150 @@ function getPath(o, path) { return path.split('.').reduce((t, k) => (t == null ?
 
 /* ---------- Stammdaten ---------- */
 const INTERVALS = [['m', 'monatlich'], ['q', 'vierteljährlich'], ['y', 'jährlich']];
+
+const INS = {
+  haftpflicht: { l: 'Privathaftpflicht', r: 'wichtig' },
+  hausrat: { l: 'Hausrat', r: 'sinnvoll' },
+  bu: { l: 'Berufs-/Dienstunfähigkeit (BU/DU)', r: 'wichtig' },
+  risikoleben: { l: 'Risikolebensversicherung', r: 'sinnvoll' },
+  rechtsschutz: { l: 'Rechtsschutz', r: 'optional' },
+  zahn: { l: 'Zahn-/Krankenzusatz', r: 'optional' },
+  auslandskranken: { l: 'Auslandskrankenversicherung', r: 'sinnvoll' },
+  tier: { l: 'Tierhalterhaftpflicht / Tier-OP', r: 'sinnvoll' },
+  wohngebaeude: { l: 'Wohngebäude (Eigentum)', r: 'wichtig' },
+  kranken: { l: 'Kranken-/Pflegeversicherung (selbst gezahlt)', r: 'pflicht' },
+  unfall: { l: 'Unfallversicherung', r: 'pruefen' },
+  kapital: { l: 'Kapitallebens-/private Rentenversicherung', r: 'pruefen', d: 'Nicht vorschnell kündigen – Rückkaufswert und eine Beitragsfreistellung unabhängig prüfen lassen (z. B. Verbraucherzentrale).' },
+  elektronik: { l: 'Handy-/Elektronikversicherung', r: 'verzichtbar' },
+  reisegepaeck: { l: 'Reisegepäckversicherung', r: 'verzichtbar' },
+  kfz: { l: 'Kfz-Versicherung', r: 'pflicht' },
+  sonstige: { l: 'Andere Versicherung …', r: null },
+  sammel: { l: 'Mehrere / Sammelbetrag', r: null },
+};
+const INS_TAG = { pflicht: ['neutral', 'Pflicht'], wichtig: ['ok', 'Wichtig'], sinnvoll: ['ok', 'Sinnvoll'], optional: ['neutral', 'Optional'], pruefen: ['warn', 'Prüfen'], verzichtbar: ['warn', 'Oft verzichtbar'] };
+const INS_CHIPS = ['haftpflicht', 'hausrat', 'bu', 'risikoleben', 'rechtsschutz', 'zahn', 'auslandskranken'];
+
+const FIX_SECTIONS = [
+  { cat: 'wohnen', t: 'Wohnen', h: 'Miete inkl. Nebenkosten, Hausgeld', chips: [['Miete (warm)'], ['Nebenkosten-Abschlag'], ['Hausgeld'], ['Garage / Stellplatz']] },
+  { cat: 'energie', t: 'Strom & Heizung', h: 'Monatliche Abschläge', chips: [['Strom'], ['Gas'], ['Fernwärme'], ['Heizöl / Pellets', 'y']] },
+  { cat: 'kommunikation', t: 'Internet, Handy & TV', chips: [['Internet'], ['Handyvertrag'], ['Rundfunkbeitrag'], ['Pay-TV']] },
+  { cat: 'versicherung', t: 'Versicherungen', h: 'Art auswählen – das Cockpit prüft Lücken und Doppelungen. Die Kfz-Versicherung trägst du beim Auto im Schritt „Mobilität“ ein.' },
+  { cat: 'abo', t: 'Abos & Mitgliedschaften', h: 'Auch Jahresabos (Prime, ADAC, Software) – Intervall „jährlich“ wählen', chips: [['Streaming'], ['Musik'], ['Cloud-Speicher'], ['Fitnessstudio'], ['Verein'], ['Gewerkschaft'], ['Zeitung / Magazin'], ['Gaming'], ['Amazon Prime', 'y']] },
+  { cat: 'kinder', t: 'Kinder', h: 'Betreuung, Schule, feste Kurse', show: P => P.kids > 0, chips: [['Kita / Krippe'], ['Hort / Ganztag'], ['Musikschule / Sportverein'], ['Schulgeld'], ['Nachhilfe'], ['Kinder-Sparplan']] },
+  { cat: 'unterhalt', t: 'Unterhalt', h: 'Gezahlter Unterhalt hat Vorrang und wird fest eingeplant', show: P => P.payAlimony === 'ja', chips: [['Kindesunterhalt'], ['Ehegattenunterhalt']] },
+  { cat: 'sonstiges', t: 'Sonstiges', chips: [['Haustier-Versicherung / Hundesteuer', 'y'], ['Spenden'], ['Haushaltshilfe'], ['Sonstiges']] },
+  { cat: 'mobilitaet', t: 'Tickets & Mobilitäts-Abos', h: 'ÖPNV, Bahncard, Carsharing, Stellplatz', step: 'mobil', chips: [['Deutschlandticket'], ['BahnCard', 'y'], ['Carsharing-Abo'], ['Fahrrad-Leasing'], ['Stellplatz']] },
+];
+const secOf = f => (FIX_SECTIONS.some(x => x.cat === f.cat) ? f.cat : 'sonstiges');
 const FIXED_PRESETS = [
-  { cat: 'wohnen', name: 'Miete / Wohnkosten (warm)' },
-  { cat: 'energie', name: 'Strom & Gas' },
-  { cat: 'kommunikation', name: 'Internet & Handy' },
-  { cat: 'sonstiges', name: 'Rundfunkbeitrag' },
-  { cat: 'versicherung', name: 'Versicherungen (Haftpflicht, Hausrat, BU …)' },
-  { cat: 'mobilitaet', name: 'Mobilität (ÖPNV-Ticket, Kfz-Versicherung, Leasing)' },
-  { cat: 'abo', name: 'Streaming & Abos (Netflix, Spotify, Cloud …)' },
-  { cat: 'freizeit', name: 'Fitnessstudio & Vereine' },
+  { cat: 'wohnen', name: 'Miete (warm)' },
+  { cat: 'energie', name: 'Strom' },
+  { cat: 'kommunikation', name: 'Internet' },
+  { cat: 'kommunikation', name: 'Handyvertrag' },
+  { cat: 'kommunikation', name: 'Rundfunkbeitrag' },
+  { cat: 'versicherung', sub: 'haftpflicht', name: 'Privathaftpflicht' },
+  { cat: 'abo', name: 'Streaming' },
 ];
-const FIXED_CHIPS = [
-  { cat: 'abo', name: 'Weiteres Abo' },
-  { cat: 'versicherung', name: 'Weitere Versicherung', interval: 'y' },
-  { cat: 'mobilitaet', name: 'Kfz-Steuer', interval: 'y' },
-  { cat: 'kinder', name: 'Kita / Schule / Betreuung' },
-  { cat: 'unterhalt', name: 'Unterhalt (gezahlt)' },
-  { cat: 'sonstiges', name: 'Haustier' },
-  { cat: 'sonstiges', name: 'Sonstiges' },
-];
+const WHO_DEFAULT = { wohnen: 'beide', energie: 'beide', kommunikation: 'beide', sonstiges: 'beide', versicherung: 'ich', mobilitaet: 'ich', abo: 'ich', kinder: 'kinder', unterhalt: 'ich' };
+
+const FUEL = {
+  benzin: { l: 'Benzin', unit: 'l', price: 1.75 },
+  diesel: { l: 'Diesel', unit: 'l', price: 1.65 },
+  hybrid: { l: 'Hybrid', unit: 'l', price: 1.75 },
+  elektro: { l: 'Elektro', unit: 'kWh', price: 0.40 },
+  lpg: { l: 'Autogas', unit: 'l', price: 1.05 },
+};
+const CAR_BASE = {
+  klein: { l: 'Kleinwagen', wartung: 280, reifen: 220, reparatur: 300, pflege: 100, steuer: 80, vers: 600, ersatz: 1800, cons: { benzin: 5.8, diesel: 4.6, hybrid: 4.6, elektro: 15, lpg: 7.5 } },
+  kompakt: { l: 'Kompaktklasse', wartung: 380, reifen: 320, reparatur: 420, pflege: 130, steuer: 140, vers: 800, ersatz: 2700, cons: { benzin: 6.8, diesel: 5.4, hybrid: 5.2, elektro: 17, lpg: 9 } },
+  gross: { l: 'Mittelklasse / SUV', wartung: 520, reifen: 480, reparatur: 600, pflege: 160, steuer: 240, vers: 1050, ersatz: 3800, cons: { benzin: 8.5, diesel: 6.8, hybrid: 6.5, elektro: 21, lpg: 11 } },
+};
+const CAR_AGE = { neu: { rep: 0.4, hu: 45, ers: 1.2, w: 1 }, mittel: { rep: 1, hu: 70, ers: 1, w: 1 }, alt: { rep: 1.8, hu: 75, ers: 0.8, w: 1.15 } };
+const CAR_SUG_KEYS = ['cons', 'price', 'vers', 'steuer', 'wartung', 'reifen', 'reparatur', 'hu', 'pflege', 'panne', 'ersatz'];
+function carSuggest(c) {
+  const b = CAR_BASE[c.cls] || CAR_BASE.kompakt, a = CAR_AGE[c.age] || CAR_AGE.mittel, ev = c.fuel === 'elektro';
+  return {
+    cons: b.cons[c.fuel] || b.cons.benzin, price: (FUEL[c.fuel] || FUEL.benzin).price,
+    vers: b.vers, steuer: ev ? 0 : r10(b.steuer * (c.fuel === 'diesel' ? 2.2 : 1)),
+    wartung: r10(b.wartung * (ev ? 0.65 : 1) * a.w), reifen: b.reifen, reparatur: r10(b.reparatur * a.rep * (ev ? 0.7 : 1)),
+    hu: a.hu, pflege: b.pflege, panne: 60, ersatz: (c.leasing || 0) > 0 ? 0 : r100(b.ersatz * a.ers),
+  };
+}
+function applySuggest(c) { const s = carSuggest(c); c.touched = c.touched || {}; CAR_SUG_KEYS.forEach(k => { if (!c.touched[k]) c[k] = s[k]; }); return c; }
+function newCar() { return applySuggest({ id: uid(), name: S.cars.length ? `Auto ${S.cars.length + 1}` : 'Mein Auto', fuel: 'benzin', cls: 'kompakt', age: 'mittel', km: 0, leasing: 0, parken: 0, who: '', touched: {} }); }
+function carCost(c) {
+  const fuelM = (c.km || 0) / 12 * (c.cons || 0) / 100 * (c.price || 0);
+  const fixY = (c.vers || 0) + (c.steuer || 0);
+  const fixM = (c.leasing || 0) + (c.parken || 0);
+  const resY = (c.wartung || 0) + (c.reifen || 0) + (c.reparatur || 0) + (c.hu || 0) + (c.pflege || 0) + (c.panne || 0);
+  const ersY = c.ersatz || 0;
+  const total = fuelM + fixM + (fixY + resY + ersY) / 12;
+  return { fuelM, fixY, fixM, resY, ersY, total, ctkm: c.km ? total * 12 / c.km * 100 : 0 };
+}
+
 const VAR_CATS = [
-  { key: 'lebensmittel', name: 'Lebensmittel & Supermarkt', type: 'basic' },
-  { key: 'drogerie', name: 'Drogerie & Haushalt', type: 'basic' },
-  { key: 'mobil', name: 'Tanken & Fahrten', type: 'basic' },
+  { key: 'lebensmittel', name: 'Lebensmittel & Getränke (Supermarkt, Getränkemarkt)', type: 'basic' },
+  { key: 'drogerie', name: 'Drogerie & Haushaltsbedarf', type: 'basic' },
   { key: 'kinder', name: 'Kinder (Kleidung, Schulbedarf, Hobbys, Taschengeld)', type: 'basic', kidsOnly: true },
-  { key: 'essen', name: 'Essen gehen, Lieferdienste, Coffee to go', type: 'wants' },
-  { key: 'shopping', name: 'Shopping, Kleidung, Online-Bestellungen', type: 'wants' },
-  { key: 'freizeit', name: 'Freizeit, Ausgehen, Hobbys, Urlaub', type: 'wants' },
-  { key: 'sonstiges', name: 'Sonstiges & Spontankäufe', type: 'wants' },
+  { key: 'haustier', name: 'Haustier (Futter, Streu, Zubehör)', type: 'basic' },
+  { key: 'mobil', name: 'Bahn, Bus-Einzeltickets, Taxi, Leihräder', type: 'basic', step: 'mobil' },
+  { key: 'snacks', name: 'Bäcker, Kantine, Coffee to go, Snacks', type: 'wants' },
+  { key: 'essen', name: 'Restaurant & Lieferdienste', type: 'wants' },
+  { key: 'ausgehen', name: 'Ausgehen: Bars, Clubs, Kino, Konzerte', type: 'wants' },
+  { key: 'freizeit', name: 'Hobbys & Freizeit', type: 'wants' },
+  { key: 'kleidung', name: 'Kleidung & Schuhe', type: 'wants' },
+  { key: 'shopping', name: 'Online-Shopping & sonstige Einkäufe', type: 'wants' },
+  { key: 'friseur', name: 'Friseur, Kosmetik, Pflege', type: 'wants' },
+  { key: 'genuss', name: 'Zigaretten, Alkohol, Lotto & Wetten', type: 'wants' },
+  { key: 'sonstiges', name: 'Bargeld ohne Zuordnung & Spontankäufe', type: 'wants' },
+];
+function varGuides(net, H) {
+  return {
+    lebensmittel: r10(280 + 200 * (H.adults - 1) + 160 * H.kids),
+    drogerie: r10(40 + 25 * (H.persons - 1)),
+    snacks: r10(0.025 * net), essen: r10(0.05 * net), ausgehen: r10(0.035 * net), freizeit: r10(0.04 * net),
+    kleidung: r10(Math.min(Math.max(0.03 * net, 50 * H.adults + 40 * H.kids), 0.06 * net || 9e9)), shopping: r10(0.03 * net),
+    friseur: r10(25 * H.adults + 10 * H.kids), sonstiges: r10(0.03 * net),
+  };
+}
+const YEARLY_CATS = [
+  { key: 'urlaub', name: 'Urlaub & Reisen', type: 'wants', ph: 'z. B. 1.500' },
+  { key: 'geschenke', name: 'Geschenke (Weihnachten, Geburtstage, Ostern)', type: 'wants', ph: 'z. B. 500' },
+  { key: 'feiern', name: 'Feiern, Hochzeiten, Junggesellenabschiede, Festivals', type: 'wants', ph: 'z. B. 300' },
+  { key: 'technik', name: 'Technik (Handy, Laptop, Konsole, Fernseher)', type: 'wants', ph: 'z. B. 400' },
+  { key: 'hobbyausr', name: 'Hobby- & Sportausrüstung', type: 'wants', ph: 'z. B. 200' },
+  { key: 'bildung', name: 'Weiterbildung, Kurse, Bücher', type: 'wants', ph: 'z. B. 150' },
+  { key: 'gesundheit', name: 'Gesundheit (Brille, Zahnarzt, Medikamente, Zuzahlungen)', type: 'basic', ph: 'z. B. 250' },
+  { key: 'haushalt', name: 'Haushalt (Geräte, Möbel, Reparaturen)', type: 'basic', ph: 'z. B. 400' },
+  { key: 'kinderjahr', name: 'Kinder: Klassenfahrten, Geburtstage, Schulstart, Ferienbetreuung', type: 'basic', ph: 'z. B. 600', kidsOnly: true },
+  { key: 'tierarzt', name: 'Haustier: Tierarzt, Impfungen, Tierpension', type: 'basic', ph: '0' },
+  { key: 'gebuehren', name: 'Kontoführung, Kreditkarte, sonstige Gebühren', type: 'basic', ph: 'z. B. 100' },
+  { key: 'steuer', name: 'Steuerberatung / Lohnsteuerhilfe, Nachzahlungen', type: 'basic', ph: '0' },
+  { key: 'sonstjahr', name: 'Sonstiges Unregelmäßiges', type: 'wants', ph: 'z. B. 300' },
 ];
 const TIPS = {
   lebensmittel: 'Wochenplan + Einkaufsliste, Eigenmarken statt Marken, nie hungrig einkaufen, Reste verwerten.',
   drogerie: 'Eigenmarken, Vorrat nur bei Aktionen, keine Spontankäufe an der Kasse.',
-  essen: 'Meal Prep für die Arbeit, Lieferdienst nur 1× pro Woche als bewusstes Highlight, Kaffee von zu Hause.',
+  snacks: 'Kaffee im Thermobecher mitnehmen, Pausenbrot statt Bäcker – 5 € am Tag sind über 100 € im Monat.',
+  essen: 'Meal Prep, Lieferdienst nur 1× pro Woche als bewusstes Highlight.',
+  ausgehen: 'Vorher Budget in bar mitnehmen, Vorglühen statt Cocktails, Happy Hour nutzen.',
+  freizeit: 'Festes Monatsbudget für Freizeit, kostenlose Alternativen, Vereinsangebote statt Einzeltickets.',
+  kleidung: 'Saisonweise mit Liste kaufen, Second Hand, nicht aus Langeweile shoppen.',
   shopping: 'Shopping-Apps löschen, Newsletter abbestellen, Wunschliste statt Sofortkauf, 24-Stunden-Regel.',
-  freizeit: 'Festes Monatsbudget für Freizeit, kostenlose Alternativen, Urlaub als eigenes Sparziel planen statt spontan buchen.',
+  friseur: 'Termine etwas strecken, Pflegeprodukte gezielt statt auf Vorrat kaufen.',
   sonstiges: 'Das ist meist das „versickerte“ Geld. Einen Monat lang jede Ausgabe notieren – danach wird es greifbar.',
 };
 const JOBS = [['angestellt', 'Angestellt'], ['beamter', 'Verbeamtet'], ['selbststaendig', 'Selbstständig / Freiberuflich'], ['student', 'Studium / Ausbildung'], ['rentner', 'Rente / Pension'], ['sonstiges', 'Sonstiges']];
 const STEPS = [
   { key: 'profil', title: 'Über dich', sub: 'Damit die Auswertung zu deiner Lebenssituation passt.' },
   { key: 'einnahmen', title: 'Einnahmen', sub: 'Was kommt netto auf dem Konto an? Nur echte Zahlungseingänge.' },
-  { key: 'fixkosten', title: 'Fixkosten', sub: 'Alles, was regelmäßig und automatisch abgebucht wird. Unregelmäßiges einfach als vierteljährlich/jährlich eintragen.' },
-  { key: 'alltag', title: 'Alltag & Lifestyle', sub: 'Die variablen Ausgaben pro Monat – hier versickert bei den meisten das Geld.' },
+  { key: 'fixkosten', title: 'Fixkosten', sub: 'Alles, was regelmäßig abgebucht wird – sortiert nach Bereichen. Unregelmäßiges einfach als vierteljährlich/jährlich eintragen.' },
+  { key: 'mobilitaet', title: 'Mobilität', sub: 'Auto, Tickets, Fahrten – inklusive der Kosten, die man gern vergisst.' },
+  { key: 'alltag', title: 'Alltag', sub: 'Variable Ausgaben pro Monat – hier versickert bei den meisten das Geld. Richtwerte helfen beim Schätzen.' },
+  { key: 'jaehrlich', title: 'Jährliches', sub: 'Ausgaben, die nicht jeden Monat anfallen – aber jedes Jahr sicher kommen. Beträge pro Jahr eintragen.' },
   { key: 'vermoegen', title: 'Vermögen & Schulden', sub: 'Wo stehst du heute? Grobe Werte reichen.' },
   { key: 'ziele', title: 'Sparziele', sub: 'Worauf möchtest du in den nächsten Jahren sparen? (optional)' },
+  { key: 'check', title: 'Check', sub: 'Gehen deine Zahlen auf? Ehrliche Zahlen = eine Auswertung, die dir wirklich hilft.' },
 ];
 const PHASE_META = {
   defizit: { t: 'Spielraum schaffen', d: 'Ausgaben senken oder Einnahmen erhöhen, bis jeden Monat etwas übrig bleibt.' },
@@ -455,14 +601,17 @@ const PHASE_META = {
 /* ---------- State ---------- */
 function defaultState() {
   return {
-    version: 2, completed: false, view: 'wizard', step: 0, maxStep: 0,
-    profile: { name: '', age: 0, rel: 'allein', fin: 'gemeinsam', kids: 0, payAlimony: 'nein', getAlimony: 'nein', job: 'angestellt' },
+    version: 3, completed: false, view: 'wizard', step: 0, maxStep: 0,
+    profile: { name: '', partnerName: '', age: 0, rel: 'allein', fin: 'gemeinsam', kids: 0, payAlimony: 'nein', getAlimony: 'nein', job: 'angestellt' },
     income: [{ id: uid(), name: 'Nettogehalt', amount: 0, interval: 'm' }],
-    fixed: FIXED_PRESETS.map(p => ({ id: uid(), name: p.name, cat: p.cat, amount: 0, interval: 'm' })),
+    fixed: FIXED_PRESETS.map(p => ({ id: uid(), name: p.name, cat: p.cat, ...(p.sub ? { sub: p.sub } : {}), amount: 0, interval: 'm' })),
+    cars: [],
     variable: Object.fromEntries(VAR_CATS.map(c => [c.key, 0])),
+    yearly: Object.fromEntries(YEARLY_CATS.map(c => [c.key, 0])),
     varSource: 'schaetzung',
     assets: { giro: 0, tagesgeld: 0, depot: 0, saving: 0 },
     debts: [], goals: [], tasksDone: {}, auto: {},
+    flags: { leak: '', neg: '' },
     etf: { rate: null, ret: 6, years: 25 },
     debtSim: { extra: null, roll: false },
     installHidden: false, updated: null,
@@ -470,8 +619,21 @@ function defaultState() {
 }
 function normalize(p) {
   const d = defaultState();
-  for (const k of ['profile', 'assets', 'variable', 'etf', 'debtSim', 'auto', 'tasksDone']) p[k] = Object.assign({}, d[k], p[k] || {});
-  return Object.assign(d, p);
+  for (const k of ['profile', 'assets', 'variable', 'yearly', 'etf', 'debtSim', 'auto', 'tasksDone', 'flags']) p[k] = Object.assign({}, d[k], p[k] || {});
+  if (Array.isArray(p.fixed)) p.fixed = p.fixed.map(f => {
+    const g = { ...f };
+    if (g.cat === 'freizeit') g.cat = 'abo';
+    if (g.cat === 'familie') g.cat = 'kinder';
+    if (g.cat === 'sonstiges' && /rundfunk/i.test(g.name || '')) g.cat = 'kommunikation';
+    if (g.cat === 'versicherung' && !INS[g.sub]) g.sub = /^(privat\s*)?haftpflicht$/i.test((g.name || '').trim()) ? 'haftpflicht' : 'sammel';
+    return g;
+  });
+  if (Array.isArray(p.cars)) p.cars = p.cars.map(c => ({ touched: {}, ...c }));
+  if ((p.version || 1) < 3 && p.step > 1) p.step = Math.min(p.step + 1, STEPS.length - 1); // Mobilität-Schritt eingefügt
+  const out = Object.assign(d, p);
+  out.version = 3;
+  out.maxStep = Math.min(out.maxStep || 0, STEPS.length - 1);
+  return out;
 }
 function load() {
   try { const raw = localStorage.getItem(KEY); if (raw) return normalize(JSON.parse(raw)); } catch (e) { /* ignore */ }
@@ -486,15 +648,31 @@ function household(P = S.profile) {
   const kids = Math.max(0, Math.round(P.kids || 0));
   return { adults, kids, persons: adults + kids };
 }
+function whoOptions(P = S.profile) {
+  const o = [['ich', 'Ich']];
+  const pn = esc(String(P.partnerName || '').trim()) || 'Partner:in';
+  if (P.rel !== 'allein') { o.push(['partner', pn]); o.push(['beide', P.fin === 'getrennt' ? 'Gemeinsam (mein Anteil)' : 'Gemeinsam']); }
+  if (P.kids > 0) { o.push(['kinder', 'Kinder']); if (P.rel !== 'allein') o.push(['familie', 'Ganze Familie']); }
+  return o;
+}
+function whoOf(f, opts = whoOptions()) {
+  const ok = v => opts.some(o => o[0] === v);
+  if (ok(f.who)) return f.who;
+  const d = WHO_DEFAULT[f.cat] || 'ich';
+  if (ok(d)) return d;
+  if (d === 'beide' && ok('familie')) return 'familie';
+  return 'ich';
+}
+const whoLabel = (f, opts) => (opts.find(o => o[0] === whoOf(f, opts)) || ['', ''])[1];
 function ensurePresets() {
   const P = S.profile, F = S.auto;
   const once = (key, list, item, at) => { if (F[key]) return; F[key] = true; const it = { id: uid(), amount: 0, interval: 'm', ...item }; if (at != null) S[list].splice(at, 0, it); else S[list].push(it); };
   if (P.rel !== 'allein' && P.fin === 'gemeinsam') once('incPartner', 'income', { name: 'Nettogehalt Partner:in' }, 1);
   if (P.kids > 0) {
     once('incKG', 'income', { name: 'Kindergeld' });
-    once('fixKita', 'fixed', { name: 'Kita / Schule / Betreuung', cat: 'kinder' });
+    once('fixKita', 'fixed', { name: 'Kita / Krippe', cat: 'kinder' });
   }
-  if (P.payAlimony === 'ja') once('fixUnt', 'fixed', { name: 'Unterhalt (gezahlt)', cat: 'unterhalt' }, 1);
+  if (P.payAlimony === 'ja') once('fixUnt', 'fixed', { name: 'Kindesunterhalt', cat: 'unterhalt' });
   if (P.getAlimony === 'ja') once('incUnt', 'income', { name: 'Unterhalt / Unterhaltsvorschuss (erhalten)' });
 }
 
@@ -516,7 +694,7 @@ function simDebts(debts, extra, roll, cap = 600) {
     for (const d of order) { if (d.paid != null || pool <= 0) continue; const p = Math.min(pool, d.rest); d.rest -= p; pool -= p; }
     for (const d of ds) if (d.paid == null && d.rest <= 0.01) { d.paid = t; d.rest = 0; freed += d.rate; }
     series.push(sum(ds.map(d => d.rest)));
-    if (t > 24 && series[t] >= series[t - 12] - 0.01 && !extra) break; // wächst nur noch
+    if (t > 24 && series[t] >= series[t - 12] - 0.01 && !extra) break;
   }
   return { ds, series, months: t, done: ds.every(d => d.paid != null), interest: sum(ds.map(d => d.interestSum)) };
 }
@@ -530,11 +708,31 @@ function analyze(s) {
   const incExtraY = sum(s.income.filter(i => i.interval !== 'm').map(i => (i.interval === 'y' ? i.amount : i.amount * 4)));
   const net = incM;
 
+  // Autos → virtuelle Fixkosten-Zeilen + Sprit + Rücklagen
+  const cars = (s.cars || []).map(c => ({ c, k: carCost(c) }));
+  const carRows = [];
+  cars.forEach(({ c }) => {
+    const nm = esc(c.name || 'Auto');
+    if (c.vers) carRows.push({ id: 'cv-' + c.id, virtual: true, cat: 'versicherung', sub: 'kfz', name: `Kfz-Versicherung (${nm})`, amount: c.vers, interval: 'y', who: c.who });
+    if (c.steuer) carRows.push({ id: 'cs-' + c.id, virtual: true, cat: 'mobilitaet', name: `Kfz-Steuer (${nm})`, amount: c.steuer, interval: 'y', who: c.who });
+    if (c.leasing) carRows.push({ id: 'cl-' + c.id, virtual: true, cat: 'mobilitaet', name: `Leasing (${nm})`, amount: c.leasing, interval: 'm', who: c.who });
+    if (c.parken) carRows.push({ id: 'cp-' + c.id, virtual: true, cat: 'mobilitaet', name: `Parken / Garage (${nm})`, amount: c.parken, interval: 'm', who: c.who });
+  });
+  const fuel = sum(cars.map(x => x.k.fuelM));
+  const carReserve = sum(cars.map(x => (x.k.resY + x.k.ersY) / 12));
+  const carTotal = sum(cars.map(x => x.k.total));
+  const fixedList = [...s.fixed, ...carRows];
+
   const fixedByCat = {};
-  s.fixed.forEach(f => { fixedByCat[f.cat] = (fixedByCat[f.cat] || 0) + monthly(f); });
-  const fixed = sum(s.fixed.map(monthly));
-  const fixedIrr = sum(s.fixed.filter(f => f.interval !== 'm').map(monthly));
+  fixedList.forEach(f => { fixedByCat[f.cat] = (fixedByCat[f.cat] || 0) + monthly(f); });
+  const fixed = sum(fixedList.map(monthly));
+  const fixedIrr = sum(fixedList.filter(f => f.interval !== 'm').map(monthly));
   const alimony = fixedByCat.unterhalt || 0;
+  const insRows = fixedList.filter(f => f.cat === 'versicherung');
+  const insOf = t => insRows.filter(f => f.sub === t && f.amount > 0);
+  const insHas = t => insOf(t).length > 0;
+  const kfzIns = sum(insOf('kfz').map(monthly));
+  const insCore = sum(insRows.filter(f => f.sub !== 'kranken').map(monthly));
 
   const debts = s.debts.filter(d => d.rest > 0 || d.rate > 0);
   const debtRates = sum(debts.map(d => d.rate));
@@ -544,20 +742,30 @@ function analyze(s) {
   const expensiveRates = sum(expensive.map(d => d.rate));
 
   const varVal = c => (c.kidsOnly && H.kids === 0 ? 0 : s.variable[c.key] || 0);
-  const basic = sum(VAR_CATS.filter(c => c.type === 'basic').map(varVal));
+  const yrVal = c => (c.kidsOnly && H.kids === 0 ? 0 : s.yearly[c.key] || 0);
+  const basicVar = sum(VAR_CATS.filter(c => c.type === 'basic').map(varVal));
+  const basic = basicVar + fuel;
   const wants = sum(VAR_CATS.filter(c => c.type === 'wants').map(varVal));
-  const needs = fixed + debtRates + basic;
+  const yBasic = sum(YEARLY_CATS.filter(c => c.type === 'basic').map(yrVal));
+  const yWants = sum(YEARLY_CATS.filter(c => c.type === 'wants').map(yrVal));
+  const rBasic = yBasic / 12 + carReserve;
+  const rWants = yWants / 12;
+  const needs = fixed + debtRates + basic + rBasic;
+  const wantsAll = wants + rWants;
   const saving = s.assets.saving || 0;
-  const unassigned = net - needs - wants - saving;
+  const unassigned = net - needs - wantsAll - saving;
   const free = net - needs;
 
   // Empfehlung (50/30/20, an Fixkosten angepasst)
   const wantsCap = free > 0 ? Math.min(0.30 * net, 0.6 * free) : 0;
-  let wantsBudget = wants > 0 ? Math.min(wants, wantsCap) : wantsCap;
-  wantsBudget = Math.max(0, f10(wantsBudget));
+  const wantsBudgetAll = wantsAll > 0 ? Math.min(wantsAll, wantsCap) : wantsCap;
+  const share = wantsAll > 0 ? wants / wantsAll : 1;
+  const wantsBudget = Math.max(0, f10(wantsBudgetAll * share));
+  const rWantsBudget = free > 0 ? Math.max(0, r10(wantsBudgetAll - wantsBudget)) : 0;
   const taschengeld = free > 0 ? c10(basic + wantsBudget) : c10(basic);
-  const puffer = free > 0 ? Math.min(clamp(r10(0.03 * net), 30, 150), Math.max(0, f10((free - wantsBudget) * 0.25))) : 0;
-  const saveTotal = Math.max(0, Math.floor(net - fixed - debtRates - taschengeld - puffer));
+  const reserveT = c10(rBasic + rWantsBudget);
+  const puffer = free > 0 ? Math.min(clamp(r10(0.03 * net), 30, 150), Math.max(0, f10((free - wantsBudgetAll) * 0.25))) : 0;
+  const saveTotal = Math.max(0, Math.floor(net - fixed - debtRates - taschengeld - reserveT - puffer));
   const gap = Math.max(0, needs - net);
 
   // Notgroschen
@@ -631,17 +839,13 @@ function analyze(s) {
   }
 
   // Kategorien-Check
-  const guide = {
-    lebensmittel: 230 + 170 * (H.adults - 1) + 120 * H.kids,
-    drogerie: 35 + 20 * (H.persons - 1),
-    mobil: null, kinder: null,
-    essen: 0.05 * net, shopping: 0.05 * net, freizeit: 0.08 * net, sonstiges: 0.03 * net,
-  };
+  const guide = varGuides(net, H);
   const cats = VAR_CATS.filter(c => !c.kidsOnly || H.kids > 0).map(c => {
-    const v = varVal(c), g = guide[c.key];
+    const v = varVal(c), g = guide[c.key] ?? null;
     const over = g != null && v > g * 1.15 ? v - g : 0;
     return { ...c, v, g, over };
-  });
+  }).filter(c => c.v > 0 || c.g != null);
+  if (fuel > 0) cats.splice(2, 0, { key: 'fuel', name: 'Sprit / Laden (aus Auto-Rechner)', type: 'basic', v: fuel, g: null, over: 0 });
 
   // Fixkosten-Check
   const checks = [];
@@ -654,15 +858,34 @@ function analyze(s) {
     const wq = fx('wohnen') / net;
     if (wq > 0.35) checks.push({ id: 'wohnen', lvl: wq > 0.45 ? 'bad' : 'warn', t: `Wohnkosten bei ${pct(wq)} deines Einkommens`, d: 'Richtwert: höchstens 30–35 % vom Netto. Langfristig dein größter Hebel – z. B. beim nächsten Umzug, über Untervermietung oder einen günstigeren Energietarif.' });
     else if (fx('wohnen') > 0) checks.push({ lvl: 'ok', t: `Wohnkosten im Rahmen (${pct(wq)})`, d: 'Unter 35 % vom Netto – sehr gut.' });
-    if (alimony > 0) checks.push({ lvl: 'info', t: `Unterhalt: ${eur(alimony)} pro Monat (${pct(alimony / net)})`, d: 'Unterhalt hat Vorrang und ist fest eingeplant – hier wird nicht gespart. Ändert sich dein Einkommen deutlich (nach oben oder unten), kann eine Neuberechnung nötig sein.' });
-    if (fx('energie') > 55 + 35 * (H.persons - 1)) checks.push({ id: 'strom', lvl: 'warn', t: `Strom & Gas: ${eur(fx('energie'))} pro Monat`, d: 'Wirkt hoch für deine Haushaltsgröße. Tarife vergleichen und Abschlag an den echten Verbrauch anpassen.' });
-    if (fx('kommunikation') > 45 + 15 * (H.persons - 1)) checks.push({ id: 'handy', lvl: 'warn', t: `Internet & Handy: ${eur(fx('kommunikation'))} pro Monat`, d: 'Alte Verträge sind oft deutlich teurer als aktuelle Angebote. Kündigen oder mit Kündigung drohen und neu verhandeln.' });
-    if (fx('abo') > 40) checks.push({ id: 'abo', lvl: 'warn', t: `Abos: ${eur(fx('abo'))} pro Monat = ${eur(fx('abo') * 12)} im Jahr`, d: 'Welche nutzt ihr wirklich jede Woche? Rotieren statt alles gleichzeitig abonnieren.' });
-    if (fx('versicherung') === 0) checks.push({ id: 'haftpflicht', lvl: 'bad', t: 'Keine Versicherungen angegeben', d: 'Eine private Haftpflichtversicherung ist die wichtigste Versicherung überhaupt und kostet meist nur wenige Euro im Monat.' });
-    else if (fx('versicherung') / net > 0.08) checks.push({ id: 'vers', lvl: 'warn', t: `Versicherungen bei ${pct(fx('versicherung') / net)} deines Einkommens`, d: 'Auf Doppelungen und unnötige Policen prüfen (z. B. Handy-, Brillen-, Reisegepäckversicherung).' });
-    if (fx('mobilitaet') / net > 0.15) checks.push({ id: 'mobil', lvl: 'warn', t: `Mobilität bei ${pct(fx('mobilitaet') / net)} deines Einkommens`, d: 'Auto-Kosten sind oft der zweitgrößte Posten. Lohnt sich ein günstigeres Fahrzeug, Carsharing oder ein ÖPNV-Abo?' });
+    if (alimony > 0) checks.push({ lvl: 'info', t: `Unterhalt: ${eur(alimony)} pro Monat (${pct(alimony / net)})`, d: 'Unterhalt hat Vorrang und ist fest eingeplant – hier wird nicht gespart. Ändert sich dein Einkommen deutlich, kann eine Neuberechnung nötig sein.' });
+    if (fx('energie') > 55 + 35 * (H.persons - 1)) checks.push({ id: 'strom', lvl: 'warn', t: `Strom & Heizung: ${eur(fx('energie'))} pro Monat`, d: 'Wirkt hoch für deine Haushaltsgröße. Tarife vergleichen und Abschlag an den echten Verbrauch anpassen.' });
+    if (fx('kommunikation') > 65 + 20 * (H.adults - 1)) checks.push({ id: 'handy', lvl: 'warn', t: `Internet, Handy & TV: ${eur(fx('kommunikation'))} pro Monat`, d: 'Alte Verträge sind oft deutlich teurer als aktuelle Angebote. Kündigen oder mit Kündigung drohen und neu verhandeln.' });
+    if (fx('abo') > 60) checks.push({ id: 'abo', lvl: 'warn', t: `Abos & Mitgliedschaften: ${eur(fx('abo'))} pro Monat = ${eur(fx('abo') * 12)} im Jahr`, d: 'Welche nutzt ihr wirklich jede Woche? Rotieren statt alles gleichzeitig abonnieren.' });
+    if (insCore / net > 0.08) checks.push({ id: 'vers', lvl: 'warn', t: `Versicherungen bei ${pct(insCore / net)} deines Einkommens`, d: 'Auf Doppelungen und unnötige Policen prüfen – Details im Versicherungs-Check.' });
+    const mob = fx('mobilitaet') - kfzIns * 0 + kfzIns + fuel + carReserve + sum(VAR_CATS.filter(c => c.step === 'mobil').map(varVal));
+    if (mob / net > 0.15) checks.push({ id: 'mobil', lvl: 'warn', t: `Mobilität gesamt bei ${pct(mob / net)} deines Einkommens (${eur(mob)} / Monat)`, d: 'Inklusive Sprit, Versicherung, Steuer, Werkstatt und Rücklagen. Auto-Kosten sind oft der zweitgrößte Posten – lohnt sich ein günstigeres Fahrzeug, Carsharing oder ein ÖPNV-Abo?' });
   }
-  const topFixed = [...s.fixed].filter(f => f.amount > 0).sort((a, b) => monthly(b) - monthly(a)).slice(0, 6);
+
+  // Versicherungs-Check
+  const insChecks = [];
+  const sammel = insHas('sammel');
+  if (insHas('haftpflicht')) insChecks.push({ lvl: 'ok', t: 'Privathaftpflicht vorhanden', d: 'Die wichtigste Absicherung steht.' });
+  else if (!sammel) insChecks.push({ id: 'haftpflicht', lvl: 'bad', t: 'Keine Privathaftpflicht eingetragen', d: 'Die wichtigste Versicherung überhaupt – sie schützt vor existenzbedrohenden Schadenersatzforderungen und kostet meist nur wenige Euro im Monat.' });
+  if (sammel) insChecks.push({ id: 'ins-einzeln', lvl: 'info', t: 'Versicherungen teilweise als Sammelbetrag eingetragen', d: `Trag sie einzeln mit ihrer Art ein – dann prüft das Cockpit, ob ${insHas('haftpflicht') ? '' : 'die Privathaftpflicht, '}Berufsunfähigkeit oder Risikoleben dabei sind und ob es Doppelungen gibt.` });
+  const earner = ['angestellt', 'selbststaendig', 'beamter', 'student'].includes(P.job);
+  if (earner && !insHas('bu') && !sammel) insChecks.push({ id: 'bu', lvl: 'info', t: P.job === 'beamter' ? 'Keine Dienstunfähigkeitsversicherung eingetragen' : 'Keine Berufsunfähigkeitsversicherung eingetragen', d: 'Deine Arbeitskraft ist dein größtes Vermögen. Je jünger und gesünder beim Abschluss, desto günstiger – unabhängig beraten lassen und Gesundheitsfragen ehrlich beantworten.' });
+  if ((H.kids > 0 || alimony > 0 || (married && debtTotal > 20000)) && !insHas('risikoleben') && !sammel) insChecks.push({ id: 'rlv', lvl: 'info', t: 'Keine Risikolebensversicherung eingetragen', d: 'Wenn Familie, Unterhaltsberechtigte oder ein Kredit von deinem Einkommen abhängen, sichert sie diese im Todesfall ab – meist für wenig Geld.' });
+  const verz = insRows.filter(f => f.amount > 0 && INS[f.sub] && INS[f.sub].r === 'verzichtbar');
+  if (verz.length) insChecks.push({ id: 'verzicht', lvl: 'warn', t: `${eur(sum(verz.map(monthly)) * 12)} im Jahr für oft verzichtbare Versicherungen`, d: verz.map(f => INS[f.sub].l).join(', ') + ' – meist teuer im Verhältnis zur Leistung, oft schon über Hausrat o. Ä. abgedeckt.' });
+  if (insHas('unfall') && !insHas('bu') && earner) insChecks.push({ id: 'unfall', lvl: 'warn', t: 'Unfall- statt Berufsunfähigkeitsversicherung', d: 'Die meisten Fälle von Berufsunfähigkeit entstehen durch Krankheit, nicht durch Unfälle. Eine BU deckt deutlich mehr ab.' });
+  if (insHas('kapital')) insChecks.push({ id: 'kapital', lvl: 'info', t: 'Kapitallebens-/Rentenversicherung vorhanden', d: INS.kapital.d });
+  const insList = insRows.filter(f => f.amount > 0).sort((x, y) => monthly(y) - monthly(x));
+  const whoOpts = whoOptions(P);
+  const whoSum = {};
+  fixedList.forEach(f => { if (!f.amount) return; const w = whoOf(f, whoOpts); whoSum[w] = (whoSum[w] || 0) + monthly(f); });
+  const topFixed = [...fixedList].filter(f => f.amount > 0).sort((a, b) => monthly(b) - monthly(a)).slice(0, 6);
+  const yearlyItems = YEARLY_CATS.filter(c => yrVal(c) > 0).map(c => ({ name: c.name, y: yrVal(c), type: c.type }));
 
   // Score
   const needsRatio = net > 0 ? needs / net : 1;
@@ -676,21 +899,23 @@ function analyze(s) {
   score.total = score.spar + score.ef + score.fix + score.debt;
 
   return {
-    H, married, net, incExtraY, fixed, fixedIrr, fixedByCat, alimony, debts, debtRates, debtTotal, expensive, expensiveTotal, expensiveRates,
-    basic, wants, needs, saving, unassigned, free, wantsCap, wantsBudget, taschengeld, puffer, saveTotal, gap,
+    H, married, net, incExtraY, fixed, fixedIrr, fixedByCat, fixedList, alimony, debts, debtRates, debtTotal, expensive, expensiveTotal, expensiveRates,
+    cars, fuel, carReserve, carTotal, basic, basicVar, wants, rBasic, rWants, wantsAll, needs, saving, unassigned, free, wantsCap, wantsBudgetAll, wantsBudget, rWantsBudget,
+    taschengeld, reserveT, puffer, saveTotal, gap,
     efMonths, efReasons, monthlyNeed, efTarget, efHave, efGap, efCover, goals, goalsMonthly, phase, alloc, allocAufbau, phases,
-    cats, checks, topFixed, score, sr, needsRatio,
+    cats, checks, topFixed, score, sr, needsRatio, insChecks, insList, insCore, whoOpts, whoSum, yearlyItems,
     weekly: taschengeld * 12 / 52, hauptBleibt: fixed + debtRates + puffer,
   };
 }
 
 /* ---------- UI-Bausteine ---------- */
 const field = (label, inner, cls = '') => `<div class="field ${cls}"><label>${label}</label>${inner}</div>`;
-const seg = (bind, opts, cur) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" class="${String(cur) === v ? 'on' : ''}" data-seg="${bind}" data-val="${v}" aria-pressed="${String(cur) === v}">${l}</button>`).join('')}</div>`;
+const seg = (bind, opts, cur, attr = 'data-seg') => `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" class="${String(cur) === v ? 'on' : ''}" ${attr}="${bind}" data-val="${v}" aria-pressed="${String(cur) === v}">${l}</button>`).join('')}</div>`;
 const sel = (attrs, opts, cur) => `<select ${attrs}>${opts.map(([v, l]) => `<option value="${v}" ${String(cur) === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
 const money = (attrs, val, suffix = '€', ph = '0') => `<div class="money"><input type="text" inputmode="decimal" autocomplete="off" data-num ${attrs} value="${numIn(val)}" placeholder="${ph}" style="padding-right:${Math.round(20 + suffix.length * 7)}px"><span>${suffix}</span></div>`;
 const removeBtn = '<button type="button" class="icon-btn" data-remove aria-label="Entfernen" title="Entfernen">×</button>';
 const stepper = (bind, val) => `<div class="stepper"><button type="button" data-stepbind="${bind}" data-delta="-1" aria-label="weniger">−</button><b>${val}</b><button type="button" data-stepbind="${bind}" data-delta="1" aria-label="mehr">+</button></div>`;
+const checkLi = c => `<li><span class="ic ${c.lvl}">${c.lvl === 'ok' ? '✓' : c.lvl === 'info' ? 'i' : '!'}</span><div><b>${c.t}</b><p>${c.d}</p></div></li>`;
 
 function rowMoney(list, it) {
   return `<div class="row r-money" data-list="${list}" data-id="${it.id}">
@@ -699,6 +924,30 @@ function rowMoney(list, it) {
     ${sel('data-field="interval" aria-label="Intervall"', INTERVALS, it.interval)}
     ${removeBtn}
   </div>`;
+}
+function rowFix(it, opts) {
+  const showWho = opts.length > 1;
+  const isIns = it.cat === 'versicherung';
+  const insOpts = Object.entries(INS).filter(([k]) => k !== 'kfz' || it.sub === 'kfz').map(([k, v]) => [k, v.l]);
+  const nameCell = isIns
+    ? `<div class="r-name">${sel('data-field="sub" aria-label="Art der Versicherung"', insOpts, it.sub || 'sammel')}${it.sub === 'sonstige' ? `<input type="text" data-field="name" value="${esc(it.name)}" placeholder="Welche Versicherung?" aria-label="Bezeichnung">` : ''}</div>`
+    : `<input type="text" class="r-name" data-field="name" value="${esc(it.name)}" placeholder="Bezeichnung" aria-label="Bezeichnung">`;
+  return `<div class="row r-fix ${showWho ? 'has-who' : ''}" data-list="fixed" data-id="${it.id}">
+    ${nameCell}
+    ${money('data-field="amount" aria-label="Betrag"', it.amount)}
+    ${sel('data-field="interval" aria-label="Intervall"', INTERVALS, it.interval)}
+    ${showWho ? `<div class="who">${sel('data-field="who" aria-label="Für wen"', opts.map(([v, l]) => [v, 'Für: ' + l]), whoOf(it, opts))}</div>` : ''}
+    ${removeBtn}
+  </div>`;
+}
+function fixSection(sec, opts) {
+  const rows = S.fixed.filter(f => secOf(f) === sec.cat);
+  const tot = sum(rows.map(monthly));
+  const chips = sec.cat === 'versicherung'
+    ? INS_CHIPS.map(k => chip('fixed', { cat: 'versicherung', sub: k, name: INS[k].l }, INS[k].l)).join('') + chip('fixed', { cat: 'versicherung', sub: 'sonstige', name: '' }, 'Andere …')
+    : (sec.chips || []).map(([n, iv]) => chip('fixed', { cat: sec.cat, name: n, interval: iv || 'm' }, n)).join('') + chip('fixed', { cat: sec.cat, name: '' }, 'Eigener Eintrag');
+  return `<div class="fsec" data-sec="${sec.cat}"><div class="fsec-h"><div><h3>${sec.t}</h3>${sec.h ? `<span class="hint">${sec.h}</span>` : ''}</div><span class="fsec-sum">${tot ? eur(tot) + ' / Monat' : ''}</span></div>
+    ${rows.length ? `<div class="rows">${rows.map(r => rowFix(r, opts)).join('')}</div>` : ''}<div class="chips">${chips}</div></div>`;
 }
 function rowDebt(it) {
   return `<div class="row r-debt" data-list="debts" data-id="${it.id}">
@@ -718,6 +967,62 @@ function rowGoal(it) {
   </div>`;
 }
 const chip = (list, preset, label) => `<button type="button" class="chip" data-add="${list}" data-preset="${esc(JSON.stringify(preset))}">+ ${label}</button>`;
+function varItem(c, guide) {
+  const g = guide[c.key];
+  const v = S.variable[c.key] || 0;
+  const sug = g ? (v ? `<span class="sug-note">Richtwert für deinen Haushalt: ≈ ${eur(g)}${v > g * 1.15 ? ' – du liegst darüber' : ''}</span>` : `<button type="button" class="sug" data-sugbind="variable.${c.key}" data-val="${g}">Richtwert für deinen Haushalt: ≈ ${eur(g)} – übernehmen</button>`) : '';
+  return `<div class="var-item"><label><span class="dot" style="background:var(${c.type === 'basic' ? '--grund' : '--tasch'})"></span>${c.name}</label>
+    ${money(`data-bind="variable.${c.key}" aria-label="${c.name}"`, v, '€ / Monat')}${sug}</div>`;
+}
+function tcoHtml(c) {
+  const k = carCost(c), sug = carSuggest(c);
+  const missing = CAR_SUG_KEYS.filter(x => !['cons', 'price', 'ersatz', 'steuer'].includes(x) && !c[x] && sug[x]);
+  return `<div><span>Sprit / Strom</span><b>${eur(k.fuelM)}</b><span>pro Monat</span></div>
+    <div><span>Auto komplett</span><b>${eur(k.total)}</b><span>pro Monat · ${eur(k.total * 12)} / Jahr</span></div>
+    ${c.km ? `<div><span>pro Kilometer</span><b>${Math.round(k.ctkm)} ct</b><span>alles eingerechnet</span></div>` : ''}
+    ${!c.km ? '<div class="warnline">Trag die Kilometer pro Jahr ein, sonst fehlen die Spritkosten.</div>' : ''}
+    ${missing.length ? `<div class="warnline">${missing.length} Posten stehen auf 0 € – stimmt das wirklich?</div>` : ''}`;
+}
+function carBlock(c, opts) {
+  const F = FUEL[c.fuel] || FUEL.benzin, sug = carSuggest(c);
+  const f = (k, label, suffix, ph) => field(label, money(`data-cf="${k}" aria-label="${label}"`, c[k], suffix, ph ?? numIn(sug[k]) ?? '0'));
+  return `<div class="car" data-car="${c.id}">
+    <div class="car-h"><input type="text" data-cf="name" value="${esc(c.name)}" placeholder="z. B. Golf" aria-label="Name des Autos">
+      ${opts.length > 1 ? `<div style="min-width:140px">${sel('data-cf="who" aria-label="Wessen Auto"', opts.map(([v, l]) => [v, 'Für: ' + l]), whoOf({ cat: 'mobilitaet', who: c.who }, opts))}</div>` : ''}
+      <button type="button" class="icon-btn" data-act="remove-car" aria-label="Auto entfernen" title="Auto entfernen">×</button></div>
+    ${field('Antrieb', seg('fuel', Object.entries(FUEL).map(([k, v]) => [k, v.l]), c.fuel, 'data-carseg'))}
+    <div class="grid2">
+      ${field('Fahrzeugklasse', seg('cls', Object.entries(CAR_BASE).map(([k, v]) => [k, v.l]), c.cls, 'data-carseg'))}
+      ${field('Alter', seg('age', [['neu', 'bis 3 J.'], ['mittel', '4–8 J.'], ['alt', 'älter']], c.age, 'data-carseg'))}
+    </div>
+    <p class="sub-h">Sprit / Strom</p>
+    <div class="grid3">
+      ${f('km', 'Kilometer pro Jahr', 'km', 'z. B. 12000')}
+      ${f('cons', `Verbrauch ${F.unit}/100 km`, F.unit)}
+      ${f('price', `Preis pro ${F.unit}`, '€')}
+    </div>
+    <p class="hint">Kilometer: Tachostand heute minus vor einem Jahr – oder Arbeitsweg × 2 × 220 Tage + Freizeit. Preis an der Tankstelle bzw. Ladesäule anpassen.</p>
+    <p class="sub-h">Feste Kosten</p>
+    <div class="grid3">
+      ${f('vers', 'Versicherung', '€ / Jahr')}
+      ${f('steuer', 'Kfz-Steuer', '€ / Jahr')}
+      ${f('leasing', 'Leasing-/Abo-Rate', '€ / Mon.', '0')}
+      ${f('parken', 'Parken / Garage', '€ / Mon.', '0')}
+    </div>
+    <p class="sub-h">Was man gern vergisst</p>
+    <div class="grid3">
+      ${f('wartung', 'Inspektion & Ölwechsel', '€ / Jahr')}
+      ${f('reifen', 'Reifen (Wechsel, Lagern, neu)', '€ / Jahr')}
+      ${f('reparatur', 'Reparaturen & Verschleiß', '€ / Jahr')}
+      ${f('hu', 'HU/TÜV (anteilig)', '€ / Jahr')}
+      ${f('pflege', 'Wäsche, Pflege, AdBlue', '€ / Jahr')}
+      ${f('panne', 'Pannenhilfe (z. B. ADAC)', '€ / Jahr')}
+      ${f('ersatz', 'Rücklage fürs nächste Auto', '€ / Jahr')}
+    </div>
+    <p class="hint">Vorgefüllt mit groben Richtwerten für ${CAR_BASE[c.cls].l}, ${F.l}. Ersetze sie mit deinen echten Zahlen (Versicherungsschein, Steuerbescheid, letzte Werkstattrechnungen). Rücklage fürs nächste Auto: bei Leasing 0, sonst ehrlich ansparen statt später neu finanzieren. Läuft noch ein Autokredit, trag ihn unter „Vermögen &amp; Schulden“ ein.</p>
+    <div class="tco" data-tco>${tcoHtml(c)}</div>
+  </div>`;
+}
 
 /* ---------- Wizard ---------- */
 const STEP_RENDER = {
@@ -725,13 +1030,16 @@ const STEP_RENDER = {
     const P = S.profile, H = household(P);
     const hhTxt = `${H.persons} ${H.persons === 1 ? 'Person' : 'Personen'} im Haushalt` + (H.kids ? ` · ${H.adults} Erw. + ${H.kids} ${H.kids === 1 ? 'Kind' : 'Kinder'}` : '');
     return `
-    ${!S.completed ? `<div class="intro"><b>In ca. 10 Minuten zu deinem Finanzplan.</b>Halte am besten deine Kontoauszüge der letzten Monate bereit. Je ehrlicher die Zahlen, desto hilfreicher die Auswertung. Alles bleibt lokal auf deinem Gerät.</div>` : ''}
+    ${!S.completed ? `<div class="intro"><b>In ca. 15 Minuten zu deinem ehrlichen Finanzplan.</b>Halte am besten deine Kontoauszüge der letzten 3 Monate bereit. Je ehrlicher die Zahlen, desto hilfreicher die Auswertung. Alles bleibt lokal auf deinem Gerät.</div>` : ''}
     <div class="grid2">
       ${field('Dein Name', `<input type="text" data-bind="profile.name" value="${esc(P.name)}" placeholder="z. B. Alex" autocomplete="given-name">`)}
       ${field('Alter<span class="opt">optional</span>', `<input type="text" inputmode="numeric" data-num data-bind="profile.age" value="${numIn(P.age)}" placeholder="z. B. 28">`)}
     </div>
     ${field('Beziehung', seg('profile.rel', [['allein', 'Alleinstehend'], ['partner', 'In Partnerschaft'], ['verheiratet', 'Verheiratet']], P.rel))}
-    ${P.rel !== 'allein' ? field('Wie organisiert ihr eure Finanzen?', seg('profile.fin', [['gemeinsam', 'Gemeinsame Kasse'], ['getrennt', 'Getrennt – ich plane nur meinen Teil']], P.fin)) : ''}
+    ${P.rel !== 'allein' ? `<div class="grid2">
+      ${field('Name Partner:in<span class="opt">optional</span>', `<input type="text" data-bind="profile.partnerName" value="${esc(P.partnerName || '')}" placeholder="z. B. Sam">`)}
+      ${field('Wie organisiert ihr eure Finanzen?', seg('profile.fin', [['gemeinsam', 'Gemeinsame Kasse'], ['getrennt', 'Getrennt']], P.fin))}
+    </div>` : ''}
     <div class="grid2">
       ${field('Kinder im eigenen Haushalt', stepper('profile.kids', P.kids || 0))}
       ${field('Beschäftigung', sel('data-bind="profile.job"', JOBS, P.job))}
@@ -741,8 +1049,8 @@ const STEP_RENDER = {
       ${field('Erhältst du Unterhalt?', seg('profile.getAlimony', [['nein', 'Nein'], ['ja', 'Ja']], P.getAlimony))}
     </div>
     <div class="hh"><span>${hhTxt}</span>${P.payAlimony === 'ja' ? '<span>Unterhalt wird als Fixkosten berücksichtigt</span>' : ''}</div>
-    ${P.rel !== 'allein' && P.fin === 'getrennt' ? '<div class="callout info">Trag in den nächsten Schritten nur <b>dein</b> Einkommen und <b>deinen Anteil</b> an gemeinsamen Kosten (z. B. halbe Miete) ein.</div>' : ''}
-    ${P.rel !== 'allein' && P.fin === 'gemeinsam' ? '<div class="callout info">Trag eure <b>gemeinsamen</b> Einnahmen und Ausgaben ein. Wir legen dir im nächsten Schritt eine Zeile für das Gehalt deines Partners bzw. deiner Partnerin an.</div>' : ''}`;
+    ${P.rel !== 'allein' && P.fin === 'getrennt' ? '<div class="callout info">Getrennte Kassen: Trag in den nächsten Schritten nur <b>dein</b> Einkommen und <b>deinen Anteil</b> an gemeinsamen Kosten (z. B. halbe Miete) ein.</div>' : ''}
+    ${P.rel !== 'allein' && P.fin === 'gemeinsam' ? '<div class="callout info">Trag eure <b>gemeinsamen</b> Einnahmen und Ausgaben ein. Bei jedem Posten kannst du später angeben, für wen er ist.</div>' : ''}`;
   },
 
   einnahmen: () => `
@@ -754,27 +1062,57 @@ const STEP_RENDER = {
       ${chip('income', { name: 'Unterhalt (erhalten)', interval: 'm' }, 'Unterhalt erhalten')}
       ${chip('income', { name: 'Weihnachtsgeld / 13. Gehalt', interval: 'y' }, 'Weihnachtsgeld (jährlich)')}
       ${chip('income', { name: 'Urlaubsgeld', interval: 'y' }, 'Urlaubsgeld (jährlich)')}
+      ${chip('income', { name: 'Steuererstattung', interval: 'y' }, 'Steuererstattung (jährlich)')}
       ${chip('income', { name: 'Sonstige Einnahme', interval: 'm' }, 'Sonstiges')}
     </div>
     <div class="callout info"><b>Tipp:</b> Dein Plan basiert auf den <b>monatlichen</b> Einnahmen. Jährliche Sonderzahlungen wie Weihnachtsgeld behandeln wir separat – sie sind ein Bonus, kein Budget.</div>`,
 
-  fixkosten: () => `
-    <div class="rows">${S.fixed.map(f => rowMoney('fixed', f)).join('')}</div>
-    <div class="chips">${FIXED_CHIPS.map(c => chip('fixed', c, c.name)).join('')}</div>
-    <div class="callout info"><b>Kredite &amp; Finanzierungen</b> (Auto, Ratenkauf, Dispo …) trägst du im Schritt „Vermögen &amp; Schulden“ ein – dort berechnen wir, wann sie abbezahlt sind. Bestehende Sparpläne gehören ebenfalls dorthin.</div>`,
+  fixkosten: () => {
+    const P = S.profile, opts = whoOptions(P);
+    const secs = FIX_SECTIONS.filter(sec => sec.step !== 'mobil' && (!sec.show || sec.show(P) || S.fixed.some(f => secOf(f) === sec.cat)));
+    return `${opts.length > 1 ? '<p class="hint" style="margin:-8px 0 14px">Bei jedem Posten kannst du angeben, <b>für wen</b> er ist – in der Auswertung siehst du dann, wie sich die Fixkosten verteilen.</p>' : ''}
+      ${secs.map(sec => fixSection(sec, opts)).join('')}
+      <div class="callout info"><b>Kredite &amp; Finanzierungen</b> (Ratenkauf, Dispo, Autokredit …) kommen in „Vermögen &amp; Schulden“, alles rund ums <b>Auto</b> in „Mobilität“.</div>`;
+  },
+
+  mobilitaet: () => {
+    const opts = whoOptions(), H = household();
+    return `
+      <div class="group-title first"><h3>Auto</h3><span class="hint">mit allen Kosten – auch die, die man gern vergisst</span></div>
+      ${S.cars.map(c => carBlock(c, opts)).join('')}
+      <div class="chips"><button type="button" class="chip solid" data-act="add-car">+ ${S.cars.length ? 'Weiteres Auto' : 'Auto hinzufügen'}</button></div>
+      ${S.cars.length ? '' : '<p class="hint" style="margin-top:6px">Kein Auto? Dann einfach weiter zu Tickets &amp; Fahrten.</p>'}
+      <div class="group-title"><h3>Tickets &amp; Abos</h3><span class="hint">feste monatliche Kosten</span></div>
+      ${fixSection(FIX_SECTIONS.find(x => x.cat === 'mobilitaet'), opts)}
+      <div class="group-title"><h3>Variable Fahrtkosten</h3></div>
+      <div class="var-grid">${varItem(VAR_CATS.find(c => c.key === 'mobil'), {})}</div>
+      ${S.cars.length ? '<p class="hint" style="margin-top:8px">Tanken/Laden hier <b>nicht</b> nochmal eintragen – das steckt schon im Auto-Rechner oben.</p>' : ''}`;
+  },
 
   alltag: () => {
-    const H = household();
-    const grp = type => VAR_CATS.filter(c => c.type === type && (!c.kidsOnly || H.kids > 0)).map(c => `
-      <div class="var-item"><label><span class="dot" style="background:var(${type === 'basic' ? '--grund' : '--tasch'})"></span>${c.name}</label>
-      ${money(`data-bind="variable.${c.key}" aria-label="${c.name}"`, S.variable[c.key], '€ / Monat')}</div>`).join('');
+    const H = household(), net = analyze(S).net, guide = varGuides(net, H);
+    const grp = type => VAR_CATS.filter(c => c.type === type && c.step !== 'mobil' && (!c.kidsOnly || H.kids > 0)).map(c => varItem(c, guide)).join('');
     return `
       ${field('Wie sicher sind diese Zahlen?', seg('varSource', [['schaetzung', 'Grob geschätzt'], ['auszug', 'Aus Kontoauszügen ermittelt']], S.varSource))}
       <div class="group-title"><h3>Grundbedarf</h3><span class="hint">brauchst du zum Leben</span></div>
       <div class="var-grid">${grp('basic')}</div>
       <div class="group-title"><h3>Lifestyle</h3><span class="hint">schön, aber verhandelbar</span></div>
       <div class="var-grid">${grp('wants')}</div>
-      <div class="callout info"><b>Ehrlich bleiben:</b> Die meisten unterschätzen diesen Bereich deutlich. Wenn du unsicher bist, schätze lieber etwas höher – oder rechne einen typischen Wochenbetrag × 4,3.</div>`;
+      <div class="callout info"><b>So schätzt du realistisch:</b> Typischen Wochenbetrag × 4,3 rechnen. Die Richtwerte sind grobe Durchschnittswerte für deinen Haushalt – nur ein Anhaltspunkt. Die meisten unterschätzen vor allem Bäcker, Lieferdienste, Online-Shopping und Bargeld.</div>`;
+  },
+
+  jaehrlich: () => {
+    const H = household();
+    const grp = type => YEARLY_CATS.filter(c => c.type === type && (!c.kidsOnly || H.kids > 0)).map(c => `
+      <div class="var-item"><label><span class="dot" style="background:var(--res)"></span>${c.name}</label>
+      ${money(`data-bind="yearly.${c.key}" aria-label="${c.name}"`, S.yearly[c.key], '€ / Jahr', c.ph)}</div>`).join('');
+    return `
+      <div class="group-title first"><h3>Notwendiges</h3><span class="hint">kommt sicher – nur nicht jeden Monat</span></div>
+      <div class="var-grid">${grp('basic')}</div>
+      <div class="group-title"><h3>Schönes</h3><span class="hint">Urlaub, Geschenke, Anschaffungen</span></div>
+      <div class="var-grid">${grp('wants')}</div>
+      <div class="callout ok" id="yearSum"></div>
+      <div class="callout info">Diese Ausgaben sparst du im Plan monatlich auf einem <b>Rücklagen-Unterkonto</b> beim Tagesgeld an. So ist das Geld da, wenn Urlaub, Geschenke oder die Zahnarztrechnung kommen – ohne Dispo.</div>`;
   },
 
   vermoegen: () => `
@@ -793,6 +1131,7 @@ const STEP_RENDER = {
       ${chip('debts', { name: 'Ratenkredit', interest: 7 }, 'Ratenkredit')}
       ${chip('debts', { name: 'Autofinanzierung', interest: 4 }, 'Autofinanzierung')}
       ${chip('debts', { name: 'Ratenkauf / Buy now pay later', interest: 10 }, 'Ratenkauf')}
+      ${chip('debts', { name: 'Privat geliehen (Familie, Freunde)', interest: 0 }, 'Privat geliehen')}
       ${chip('debts', { name: 'BAföG / Studienkredit', interest: 0 }, 'BAföG')}
     </div>
     <p class="hint" style="margin-top:8px">${S.debts.length ? 'Restschuld und Zins findest du im Kreditvertrag oder Online-Banking. Ohne Monatsrate (z. B. Dispo) planen wir die Tilgung aus deiner Sparrate.' : 'Keine Schulden? Perfekt – einfach weiter.'}</p>`,
@@ -801,27 +1140,70 @@ const STEP_RENDER = {
     ${S.goals.length ? `<div class="row r-goal row-head"><span>Sparziel</span><span>Betrag</span><span>in Monaten</span><span></span></div>` : ''}
     <div class="rows">${S.goals.map(rowGoal).join('')}</div>
     <div class="chips">
-      ${chip('goals', { name: 'Urlaub', months: 12 }, 'Urlaub')}
       ${chip('goals', { name: 'Neues Auto', months: 36 }, 'Auto')}
       ${chip('goals', { name: 'Umzug / Kaution', months: 12 }, 'Umzug')}
-      ${chip('goals', { name: 'Neuer Laptop / Handy', months: 10 }, 'Technik')}
       ${chip('goals', { name: 'Hochzeit', months: 24 }, 'Hochzeit')}
+      ${chip('goals', { name: 'Eigenkapital Wohnung', months: 60 }, 'Eigenkapital')}
       ${chip('goals', { name: 'Weiterbildung', months: 12 }, 'Weiterbildung')}
+      ${chip('goals', { name: 'Großer Urlaub', months: 18 }, 'Großer Urlaub')}
     </div>
-    <div class="callout info">Kurz- und mittelfristige Ziele (bis ca. 5 Jahre) sparst du auf dem <b>Tagesgeld</b> an – getrennt vom Notgroschen, am besten in einem Unterkonto. Langfristiges gehört ins <b>Depot</b>.</div>`,
+    <div class="callout info">Regelmäßiges wie der jährliche Urlaub steht schon im Schritt „Jährliches“. Hier kommen <b>besondere Ziele</b> hin. Bis ca. 5 Jahre: Tagesgeld (eigenes Unterkonto). Langfristiges gehört ins <b>Depot</b>.</div>`,
+
+  check: () => {
+    const a = analyze(S), net = a.net;
+    const thr = Math.max(50, 0.05 * net);
+    const L = S.flags;
+    const row = (l, v, cls = '') => `<div class="sum-row ${cls}"><span>${l}</span><span>${v}</span></div>`;
+    let status;
+    if (a.unassigned > thr) status = `
+      <div class="callout warn"><b>${eur(a.unassigned)} pro Monat sind noch nirgends zugeordnet.</b> Das sind ${eur(a.unassigned * 12)} im Jahr. Wo landet das Geld wirklich?</div>
+      <div class="opts">
+        <button class="opt-btn" data-act="leak-save"><b>Das spare oder investiere ich bereits</b><span>→ wird als bestehende Sparrate übernommen</span></button>
+        <button class="opt-btn" data-act="leak-misc"><b>Das geht für Kleinkram, Bargeld & Spontankäufe drauf</b><span>→ wird unter „Bargeld & Spontankäufe“ eingetragen</span></button>
+        <button class="opt-btn ${L.leak === 'unknown' ? 'on' : ''}" data-act="leak-unknown"><b>Ehrlich gesagt: keine Ahnung</b><span>→ Du bekommst eine Aufgabe, einen Monat lang alles zu tracken. Das ist der wichtigste Schritt!</span></button>
+        <button class="opt-btn" data-goto="4"><b>Ich habe im Alltag etwas zu niedrig geschätzt</b><span>→ zurück zu „Alltag“</span></button>
+      </div>`;
+    else if (a.unassigned < -thr) status = `
+      <div class="callout bad"><b>Laut deinen Angaben gibst du ${eur(-a.unassigned)} pro Monat mehr aus, als reinkommt.</b> Das geht auf Dauer nur mit Dispo, Kreditkarte oder Erspartem.</div>
+      <div class="opts">
+        <button class="opt-btn ${L.neg === 'dispo' ? 'on' : ''}" data-act="neg-dispo"><b>Stimmt – mein Dispo/Kreditkarte wächst oder das Ersparte schrumpft</b><span>→ Die Auswertung setzt den Fokus auf „Spielraum schaffen“</span></button>
+        <button class="opt-btn" data-goto="4"><b>Ich habe einige Ausgaben zu hoch geschätzt</b><span>→ zurück zu „Alltag“</span></button>
+        <button class="opt-btn" data-goto="1"><b>Es fehlen Einnahmen</b><span>→ zurück zu „Einnahmen“</span></button>
+      </div>`;
+    else status = `<div class="callout ok"><b>Deine Angaben gehen ziemlich genau auf</b> – Einnahmen und Ausgaben passen zusammen. Das ist die beste Grundlage für einen ehrlichen Plan.</div>`;
+    const forgot = [
+      [2, 'Fixkosten', 'Rundfunkbeitrag, Jahresbeiträge (Verein, Gewerkschaft, Prime), Versicherungen mit jährlicher Zahlung, App-Store-Abos'],
+      [3, 'Mobilität', 'Werkstatt, Reifen, TÜV, Parkgebühren, Waschanlage, Knöllchen, Bahnfahrten'],
+      [4, 'Alltag', 'Bäcker & Kantine, Bargeld-Abhebungen, Lieferdienste, Zigaretten, Friseur, Drogerie'],
+      [5, 'Jährliches', 'Geschenke, Urlaub, Brille & Zahnarzt, Tierarzt, Klassenfahrten, neues Handy'],
+    ];
+    return `
+      <div class="card" style="box-shadow:none;margin-bottom:16px">
+        ${row('Einnahmen pro Monat', '<b>' + eur(net) + '</b>')}
+        ${row('Fixkosten' + (a.cars.length ? ' (inkl. Auto-Versicherung & -Steuer)' : ''), '− ' + eur(a.fixed))}
+        ${a.debtRates ? row('Kreditraten', '− ' + eur(a.debtRates)) : ''}
+        ${row('Grundbedarf' + (a.fuel ? ' (inkl. Sprit)' : ''), '− ' + eur(a.basic))}
+        ${row('Lifestyle', '− ' + eur(a.wants))}
+        ${row('Rücklagen: Jährliches' + (a.carReserve ? ' & Auto-Werkstatt' : '') + ' (anteilig)', '− ' + eur(a.rBasic + a.rWants))}
+        ${a.saving ? row('Bereits gespart', '− ' + eur(a.saving)) : ''}
+        ${row(a.unassigned >= 0 ? 'Nicht zugeordnet' : 'Fehlbetrag', `<span class="${a.unassigned >= 0 ? 'pos' : 'neg'}">${eur(a.unassigned)}</span>`, 'total')}
+      </div>
+      ${status}
+      <div class="group-title"><h3>Hast du an alles gedacht?</h3><span class="hint">die Klassiker, die gern fehlen</span></div>
+      <div class="forgot">${forgot.map(([st, t, d]) => `<div><h4>${t}</h4><p>${d}</p><button type="button" class="sug" data-goto="${st}">→ „${t}“ nochmal ansehen</button></div>`).join('')}</div>`;
+  },
 };
 
 /* ---------- Install (PWA) ---------- */
 let installEvt = null;
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; render(); });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; renderActions(); });
 window.addEventListener('appinstalled', () => { installEvt = null; render(); });
 function showInstallHelp() {
   const local = location.protocol === 'file:';
   $('#dlgBody').innerHTML = `
     <h3>Als App auf dem Homescreen</h3>
-    ${local ? '<div class="callout warn">Du hast die Datei gerade direkt vom Computer geöffnet. Zum Installieren muss das Cockpit über eine Web-Adresse (https://…) aufgerufen werden – z. B. nach dem Hochladen auf GitHub Pages oder Netlify.</div>' : ''}
+    ${local ? '<div class="callout warn">Du hast die Datei gerade direkt vom Computer geöffnet. Zum Installieren muss das Cockpit über eine Web-Adresse (https://…) aufgerufen werden.</div>' : ''}
     <p class="small muted"><b>iPhone / iPad (Safari)</b></p>
     <ol><li>Unten auf das <b>Teilen</b>-Symbol (Quadrat mit Pfeil) tippen</li><li><b>„Zum Home-Bildschirm“</b> wählen</li><li>„Hinzufügen“ – fertig</li></ol>
     <p class="small muted"><b>Android (Chrome)</b></p>
@@ -835,11 +1217,10 @@ function showInstallHelp() {
 
 function renderActions() {
   const dash = S.view === 'dash' && S.completed;
-  const canInstall = !isStandalone();
   $('#actions').innerHTML = `
     ${dash ? '<button class="btn" data-act="edit">✎<span class="btn-label"> Daten bearbeiten</span></button>' : (S.completed ? '<button class="btn" data-act="dash" style="white-space:nowrap">Auswertung →</button>' : '')}
     <details class="menu"><summary aria-label="Menü">⋯</summary><div class="menu-pop">
-      ${canInstall ? '<button data-act="install">📲 Als App installieren</button><hr>' : ''}
+      ${!isStandalone() ? '<button data-act="install">📲 Als App installieren</button><hr>' : ''}
       <button data-act="export">Daten exportieren (Backup)</button>
       <button data-act="import">Daten importieren</button>
       ${dash ? '<button data-act="print">Drucken / als PDF</button>' : ''}
@@ -872,10 +1253,16 @@ function renderWizard() {
 }
 
 function updateSummary() {
+  document.querySelectorAll('.fsec').forEach(el => {
+    const tot = sum(S.fixed.filter(f => secOf(f) === el.dataset.sec).map(monthly));
+    const t = el.querySelector('.fsec-sum'); if (t) t.textContent = tot ? eur(tot) + ' / Monat' : '';
+  });
+  const ys = $('#yearSum');
+  if (ys) { const y = sum(Object.values(S.yearly)); ys.innerHTML = y ? `Zusammen <b>${eur(y)} pro Jahr</b> – das sind <b>${eur(y / 12)} pro Monat</b>, die du einplanen musst.` : 'Trag ein, was ungefähr pro Jahr anfällt – lieber grob als gar nicht.'; }
   const el = $('#summary'); if (!el) return;
   const a = analyze(S);
   const rest = a.unassigned;
-  const tot = Math.max(a.net, a.fixed + a.debtRates + a.basic + a.wants + a.saving, 1);
+  const tot = Math.max(a.net, a.fixed + a.debtRates + a.basic + a.wants + a.rBasic + a.rWants + a.saving, 1);
   const w = v => (Math.max(0, v) / tot * 100).toFixed(2) + '%';
   el.innerHTML = `
     <p class="eyebrow" style="margin-bottom:12px">Live-Überblick / Monat</p>
@@ -883,19 +1270,22 @@ function updateSummary() {
       <div class="s c-fix" style="width:${w(a.fixed + a.debtRates)}"></div>
       <div class="s c-grund" style="width:${w(a.basic)}"></div>
       <div class="s c-life" style="width:${w(a.wants)}"></div>
+      <div class="s c-res" style="width:${w(a.rBasic + a.rWants)}"></div>
       <div class="s c-spar" style="width:${w(a.saving)}"></div>
     </div>
     <div class="sum-row"><span>Einnahmen</span><b>${eur(a.net)}</b></div>
     <div class="sum-row"><span><span class="dot" style="background:var(--haupt)"></span> Fixkosten</span><span>− ${eur(a.fixed)}</span></div>
     ${a.debtRates ? `<div class="sum-row"><span><span class="dot" style="background:var(--haupt)"></span> Kreditraten</span><span>− ${eur(a.debtRates)}</span></div>` : ''}
-    <div class="sum-row"><span><span class="dot" style="background:var(--grund)"></span> Grundbedarf</span><span>− ${eur(a.basic)}</span></div>
+    <div class="sum-row"><span><span class="dot" style="background:var(--grund)"></span> Grundbedarf${a.fuel ? ' + Sprit' : ''}</span><span>− ${eur(a.basic)}</span></div>
     <div class="sum-row"><span><span class="dot" style="background:var(--tasch)"></span> Lifestyle</span><span>− ${eur(a.wants)}</span></div>
+    ${a.rBasic + a.rWants ? `<div class="sum-row"><span><span class="dot" style="background:var(--res)"></span> Rücklagen (Jährliches${a.carReserve ? ', Auto' : ''})</span><span>− ${eur(a.rBasic + a.rWants)}</span></div>` : ''}
     ${a.saving ? `<div class="sum-row"><span><span class="dot" style="background:var(--tages)"></span> Bereits gespart</span><span>− ${eur(a.saving)}</span></div>` : ''}
     <div class="sum-row total"><span>${rest >= 0 ? 'Nicht zugeordnet' : 'Fehlbetrag'}</span><span class="${rest >= 0 ? 'pos' : 'neg'}">${eur(rest)}</span></div>
-    ${a.incExtraY ? `<p class="hint" style="margin-top:8px">+ ${eur(a.incExtraY)} Sonderzahlungen pro Jahr</p>` : ''}
+    ${a.carTotal ? `<p class="hint" style="margin-top:8px">Davon Auto gesamt: ${eur(a.carTotal)} / Monat</p>` : ''}
+    ${a.incExtraY ? `<p class="hint" style="margin-top:4px">+ ${eur(a.incExtraY)} Sonderzahlungen pro Jahr</p>` : ''}
     <p class="hint" style="margin-top:12px">${rest > 50 ? 'Geld, das jeden Monat übrig sein müsste. Landet es nicht auf einem Sparkonto, versickert es meist unbemerkt.' : rest < -10 ? 'Laut deinen Angaben gibst du mehr aus, als reinkommt. Prüf die Werte – oder wächst gerade dein Dispo?' : 'Trag deine Zahlen ein – die Summe aktualisiert sich live.'}</p>`;
-  const fr = $('#footRest');
-  if (fr && !$('#err').textContent) fr.innerHTML = S.step === 0 ? '' : `${rest >= 0 ? 'Nicht zugeordnet' : 'Fehlbetrag'}<b class="${rest >= 0 ? 'pos' : 'neg'}">${eur(rest)}</b>`;
+  const fr = $('#footRest'), er = $('#err');
+  if (fr && er && !er.textContent) fr.innerHTML = S.step === 0 ? '' : `${rest >= 0 ? 'Nicht zugeordnet' : 'Fehlbetrag'}<b class="${rest >= 0 ? 'pos' : 'neg'}">${eur(rest)}</b>`;
 }
 
 function validate() {
@@ -910,10 +1300,11 @@ function transfers(a) {
   const list = [];
   if (a.H.adults > 1 && a.wantsBudget > 0) {
     const grund = a.taschengeld - a.wantsBudget, each = Math.floor(a.wantsBudget / 10) * 5;
-    list.push({ to: 'Gemeinsames Haushaltskonto / Karte (Grundbedarf)', amt: grund, c: '--grund' });
-    list.push({ to: 'Taschengeldkonto Person 1', amt: each, c: '--tasch' });
-    list.push({ to: 'Taschengeldkonto Person 2', amt: a.wantsBudget - each, c: '--tasch' });
+    list.push({ to: 'Gemeinsames Haushaltskonto / Karte (Grundbedarf' + (a.fuel ? ', Sprit' : '') + ')', amt: grund, c: '--grund' });
+    list.push({ to: 'Taschengeldkonto ' + (esc(String(S.profile.name || '').trim()) || 'Person 1'), amt: each, c: '--tasch' });
+    list.push({ to: 'Taschengeldkonto ' + (esc(String(S.profile.partnerName || '').trim()) || 'Person 2'), amt: a.wantsBudget - each, c: '--tasch' });
   } else list.push({ to: 'Taschengeldkonto', amt: a.taschengeld, c: '--tasch' });
+  list.push({ to: 'Tagesgeld-Unterkonto „Rücklagen“ (' + (a.carReserve ? 'Auto-Werkstatt, ' : '') + 'Urlaub, Geschenke …)', amt: a.reserveT, c: '--res' });
   list.push({ to: 'Tagesgeld (Notgroschen' + (a.alloc.tgGoal > 0 ? ' & Sparziele' : '') + ')', amt: tg, c: '--tages' });
   list.push({ to: 'Depot / Sparplan (z. B. Trade Republic)', amt: a.alloc.depot, c: '--depot' });
   list.push({ to: 'Sondertilgung ' + (a.expensive[0] ? '„' + esc(a.expensive[0].name) + '“' : ''), amt: a.alloc.tilg, c: '--debt' });
@@ -923,26 +1314,30 @@ function transfers(a) {
 function buildTasks(a) {
   const T = [];
   const add = (phase, id, title, detail) => T.push({ phase, id, title, detail });
-  const chk = id => a.checks.find(c => c.id === id);
+  const chk = id => a.checks.find(c => c.id === id) || a.insChecks.find(c => c.id === id);
   const P = S.profile, H = a.H;
   const singleParent = P.rel === 'allein' && H.kids > 0;
 
   // Diese Woche
+  if (S.flags.neg === 'dispo') add('jetzt', 'dispo-waechst', 'Dispo-Spirale stoppen', 'Du gibst aktuell mehr aus, als reinkommt. Diese Woche: alle Lifestyle-Ausgaben auf das Nötigste, keine neuen Ratenkäufe, Kreditkarte zu Hause lassen. Dann die Fixkosten-Liste von oben nach unten durchgehen.');
   if (a.phase === 'defizit') add('jetzt', 'defizit', a.gap > 0 ? `Lücke von ${eur(a.gap)} pro Monat schließen` : 'Monatlichen Spielraum schaffen',
     'Geh deine Fixkosten von oben nach unten durch: Was lässt sich kündigen, wechseln oder neu verhandeln? Parallel Einnahmen prüfen: Gehaltsgespräch, Nebenjob, Anspruch auf Wohngeld oder Kinderzuschlag.');
-  if (S.varSource === 'schaetzung') add('jetzt', 'auszuege', 'Kontoauszüge der letzten 3 Monate auswerten',
-    'Ordne jede Ausgabe einer Kategorie zu und trage die echten Durchschnittswerte über „Daten bearbeiten“ ein. Geschätzte Werte liegen oft deutlich unter den tatsächlichen – vor allem bei Essen gehen, Lieferdiensten und Online-Shopping.');
+  if (S.flags.leak === 'unknown') add('jetzt', 'tracken', '30 Tage lang jede Ausgabe notieren', `Ca. ${eur(Math.max(0, a.unassigned))} pro Monat lassen sich nicht zuordnen. Jede Ausgabe – auch der Kaffee für 3 € – in eine Notiz-App oder die Kategorien deiner Banking-App. Danach die Werte hier aktualisieren.`);
+  else if (S.varSource === 'schaetzung') add('jetzt', 'auszuege', 'Kontoauszüge der letzten 3 Monate auswerten',
+    'Ordne jede Ausgabe einer Kategorie zu und trage die echten Durchschnittswerte über „Daten bearbeiten“ ein. Geschätzte Werte liegen oft deutlich unter den tatsächlichen – vor allem bei Bäcker, Lieferdiensten und Online-Shopping.');
   if (a.debts.some(d => /dispo/i.test(d.name) && d.rest > 0)) add('jetzt', 'dispo', 'Dispo ausgleichen – höchste Priorität',
     'Dispozinsen gehören zu den teuersten Krediten überhaupt. Wird er dauerhaft genutzt: in einen günstigeren Ratenkredit umschulden und den Dispo-Rahmen danach senken lassen.');
   if ((a.fixedByCat.abo || 0) > 0) add('jetzt', 'abos', 'Alle Abos auflisten und mindestens eins kündigen',
     `Aktuell ${eur(a.fixedByCat.abo)} pro Monat = <b>${eur(a.fixedByCat.abo * 12)} im Jahr</b>. Denk auch an App-Store-, Google-Play- und PayPal-Abbuchungen.`);
   add('jetzt', 'konto-tasch', H.adults > 1 ? 'Taschengeldkonten eröffnen – eins pro Person' : 'Taschengeldkonto eröffnen',
     H.adults > 1 ? `Bewährtes Paar-Modell: Das gemeinsame Konto ist euer Hauptkonto, der Grundbedarf läuft über eine gemeinsame Karte, und jede:r bekommt ein eigenes Taschengeldkonto mit <b>je ca. ${eur(a.wantsBudget / 2)}</b> Lifestyle-Budget – ohne Rechtfertigung, was davon gekauft wird.`
-      : 'Ein kostenloses zweites Girokonto oder Unterkonto mit eigener Karte. Ab sofort zahlst du <b>alles Variable</b> – Einkauf, Essen, Shopping, Freizeit – nur noch damit. Die Karte des Hauptkontos bleibt zu Hause.');
+      : 'Ein kostenloses zweites Girokonto oder Unterkonto mit eigener Karte. Ab sofort zahlst du <b>alles Variable</b> – Einkauf, Tanken, Essen, Shopping, Freizeit – nur noch damit. Die Karte des Hauptkontos bleibt zu Hause.');
 
   // Diesen Monat
-  if (a.efHave <= 0) add('monat', 'konto-tages', 'Tagesgeldkonto für den Notgroschen eröffnen',
-    'Auf gesetzliche Einlagensicherung (EU: 100.000 € pro Person und Bank) und tägliche Verfügbarkeit achten. Bewusst nicht als Unterkonto des Alltagskontos – damit du nicht „mal eben“ zugreifst.');
+  if (a.efHave <= 0) add('monat', 'konto-tages', 'Tagesgeldkonto für Notgroschen & Rücklagen eröffnen',
+    'Am besten eins mit Unterkonten (z. B. „Notgroschen“, „Rücklagen“, „Sparziele“). Auf gesetzliche Einlagensicherung (EU: 100.000 € pro Person und Bank) und tägliche Verfügbarkeit achten.');
+  if (a.reserveT > 0) add('monat', 'ruecklagen', `Rücklagen-Unterkonto einrichten: ${eur(a.reserveT)} pro Monat`,
+    `Daraus zahlst du alles Unregelmäßige – planbar statt Überraschung:<ul>${a.yearlyItems.slice(0, 6).map(y => `<li>${esc(y.name)}: ${eur(y.y)} / Jahr</li>`).join('')}${a.carReserve ? `<li>Auto (Werkstatt, Reifen, TÜV, Rücklage): ${eur(a.carReserve * 12)} / Jahr</li>` : ''}</ul>`);
   if (S.assets.depot <= 0 && a.allocAufbau.depot > 0 && a.phase !== 'defizit') add('monat', 'konto-depot', 'Depot für den langfristigen Vermögensaufbau eröffnen',
     'Zum Beispiel bei einem Neobroker wie Trade Republic oder einer günstigen Direktbank. Wichtig: keine Depotgebühren und kostenlose Sparpläne.');
   const tr = transfers(a).filter(t => t.amt > 0).map(t => `<li><b>${eur(t.amt)}</b> → ${t.to}</li>`).join('');
@@ -960,20 +1355,26 @@ function buildTasks(a) {
     add('monat', 'tilgung', `Sondertilgung: ${eur(a.alloc.tilg)} pro Monat auf „${esc(d.name)}“`,
       `Lawinen-Methode: Immer zuerst den Kredit mit dem höchsten Zins (${String(d.interest).replace('.', ',')} %) tilgen, alle anderen nur mit der Mindestrate bedienen. Prüfe, ob Sondertilgungen kostenlos möglich sind – sonst kann sich eine Umschuldung lohnen.`);
   }
-  if (chk('haftpflicht')) add('monat', 'haftpflicht', 'Private Haftpflichtversicherung prüfen', chk('haftpflicht').d + ' Falls schon vorhanden: in den Fixkosten nachtragen.');
+  if (chk('haftpflicht')) add('monat', 'haftpflicht', 'Private Haftpflichtversicherung abschließen oder nachtragen', chk('haftpflicht').d);
+  if (chk('ins-einzeln')) add('monat', 'ins-einzeln', 'Versicherungen einzeln erfassen', chk('ins-einzeln').d);
   if (chk('strom')) add('monat', 'strom', 'Strom- & Gastarif vergleichen', chk('strom').d);
   if (chk('handy')) add('monat', 'handy', 'Handy- & Internetvertrag neu verhandeln', chk('handy').d);
-  if (a.fixedIrr > 0) add('monat', 'jahreskosten', `Jahreskosten-Rücklage: ${eur(a.fixedIrr)} pro Monat`,
-    'Jährliche und vierteljährliche Zahlungen sind als Monatsanteil in deinen Fixkosten eingerechnet. Dieser Anteil bleibt jeden Monat auf dem Hauptkonto (oder in einem Unterkonto „Jahreskosten“), damit die Abbuchung keinen Engpass verursacht.');
+  if (a.fixedIrr > 0) add('monat', 'jahreskosten', `Jahresbeiträge: ${eur(a.fixedIrr)} pro Monat auf dem Hauptkonto lassen`,
+    'Jährliche und vierteljährliche Abbuchungen (Versicherungen, Kfz-Steuer, Jahresabos …) sind als Monatsanteil eingerechnet. Dieser Anteil bleibt jeden Monat auf dem Hauptkonto, damit die Abbuchung keinen Engpass verursacht.');
 
   // Nächste 3 Monate
   a.cats.filter(c => c.over > 0).sort((x, y) => y.over - x.over).slice(0, 3).forEach(c =>
     add('quartal', 'kat-' + c.key, `${c.name}: ca. ${eur(c.over)} pro Monat einsparen`, (TIPS[c.key] || '') + ` Das sind <b>${eur(c.over * 12)} im Jahr</b>.`));
+  a.insChecks.filter(c => c.id && c.id.startsWith('dup-')).forEach(c => add('quartal', c.id, `Doppelte Versicherung zusammenlegen: ${INS[c.id.slice(4)].l}`, c.d));
+  if (chk('verzicht')) add('quartal', 'verzicht', 'Oft verzichtbare Versicherungen prüfen', `${chk('verzicht').t}. ${chk('verzicht').d}`);
+  if (chk('bu')) add('quartal', 'bu', P.job === 'beamter' ? 'Dienstunfähigkeit absichern' : 'Berufsunfähigkeit absichern', chk('bu').d);
+  if (chk('rlv')) add('quartal', 'rlv', 'Risikolebensversicherung prüfen', chk('rlv').d);
+  if (chk('unfall')) add('quartal', 'unfall', 'Unfall- vs. Berufsunfähigkeitsversicherung prüfen', chk('unfall').d);
   if (chk('wohnen')) add('quartal', 'wohnen', 'Wohnkosten-Strategie überlegen', chk('wohnen').d);
-  if (chk('vers')) add('quartal', 'vers', 'Versicherungen auf Doppelungen prüfen', chk('vers').d);
-  if (chk('mobil')) add('quartal', 'mobil', 'Mobilitätskosten durchrechnen', chk('mobil').d);
-  if (H.kids > 0 || a.alimony > 0 || (a.married && H.adults > 1)) add('quartal', 'absicherung', 'Familie absichern: Risikoleben & Berufsunfähigkeit prüfen',
-    'Wenn andere von deinem Einkommen abhängen (Partner:in, Kinder, Unterhaltsberechtigte), sollte es abgesichert sein. Eine Risikolebensversicherung ist meist günstig; die BU sichert deine Arbeitskraft. Vorher unabhängig beraten lassen.');
+  if (chk('vers')) add('quartal', 'vers', 'Versicherungen durchsehen', chk('vers').d);
+  if (chk('mobil')) add('quartal', 'mobil', 'Mobilitätskosten durchrechnen', `${chk('mobil').t}. ${chk('mobil').d}`);
+  if (a.cars.length) add('quartal', 'auto-check', 'Auto-Kosten senken: Versicherung & Werkstatt',
+    'Kfz-Versicherung jedes Jahr vergleichen (Stichtag meist 30.11.), freie Werkstatt statt Vertragswerkstatt nach Ablauf der Garantie, Reifendruck prüfen, vorausschauend fahren – spart Sprit.');
   if (singleParent) add('quartal', 'alleinerziehend', 'Ansprüche als Alleinerziehende:r prüfen',
     'Steuerklasse II (Entlastungsbetrag für Alleinerziehende), Unterhaltsvorschuss falls kein Unterhalt kommt, Kinderzuschlag und Wohngeld – oft werden Ansprüche verschenkt.');
   if (a.phase === 'aufbau' || a.phase === 'notgroschen') a.goals.forEach(g =>
@@ -1075,7 +1476,6 @@ function renderDebt() {
     marks: paidList.map(d => [d.paid, plan.series[d.paid], 'var(--ok)', `${d.name} abbezahlt (${addMonths(d.paid)})`]),
   });
 
-  // Ereignisse
   let cum = 0;
   const lifestyleShare = v => (a.wantsBudget < 0.3 * a.net ? r10(v * 0.3) : 0);
   const ev = paidList.map((d, i) => {
@@ -1118,6 +1518,26 @@ function renderDebt() {
 }
 
 /* ---------- Dashboard ---------- */
+function carCard(a) {
+  if (!a.cars.length) return '';
+  const rowsFor = ({ c, k }) => {
+    const items = [
+      ['Sprit / Strom', k.fuelM], ['Versicherung', (c.vers || 0) / 12], ['Kfz-Steuer', (c.steuer || 0) / 12], ['Leasing', c.leasing || 0], ['Parken / Garage', c.parken || 0],
+      ['Inspektion & Ölwechsel', (c.wartung || 0) / 12], ['Reifen', (c.reifen || 0) / 12], ['Reparaturen', (c.reparatur || 0) / 12], ['HU/TÜV', (c.hu || 0) / 12],
+      ['Pflege & Wäsche', (c.pflege || 0) / 12], ['Pannenhilfe', (c.panne || 0) / 12], ['Rücklage nächstes Auto', (c.ersatz || 0) / 12],
+    ].filter(r => r[1] > 0);
+    return `<div><h3 style="font-size:15px;margin-bottom:6px">${esc(c.name || 'Auto')} <span class="muted small">· ${FUEL[c.fuel].l}, ${c.km ? (c.km).toLocaleString('de-DE') + ' km/Jahr' : 'km fehlen'}</span></h3>
+      <div class="table-wrap"><table><tbody>${items.map(r => `<tr><td>${r[0]}</td><td class="n">${eur(r[1])}</td></tr>`).join('')}
+      <tr class="tot"><td>Gesamt pro Monat</td><td class="n">${eur(k.total)}</td></tr></tbody></table></div>
+      <p class="small muted" style="margin-top:6px">${eur(k.total * 12)} pro Jahr${c.km ? ` · <b>${Math.round(k.ctkm)} ct pro km</b>` : ''} · ${pct(a.net ? k.total / a.net : 0)} deines Einkommens</p></div>`;
+  };
+  return `<section class="card">
+    <div class="sec-head"><div><h2>Was ${a.cars.length > 1 ? 'eure Autos' : 'dein Auto'} wirklich ${a.cars.length > 1 ? 'kosten' : 'kostet'}</h2><p>Nicht nur Tanken: Versicherung, Steuer, Werkstatt, Reifen, TÜV und die Rücklage fürs nächste Auto. Gesamt: <b>${eur(a.carTotal)} pro Monat</b>.</p></div></div>
+    <div class="cars">${a.cars.map(rowsFor).join('')}</div>
+    <p class="hint" style="margin-top:12px">Im Plan: Sprit läuft übers Taschengeld, Versicherung & Steuer übers Hauptkonto, Werkstatt/Reifen/TÜV/Rücklage über das Rücklagen-Unterkonto.</p>
+  </section>`;
+}
+
 function renderDash() {
   const a = A = analyze(S);
   const name = esc(String(S.profile.name).trim() || 'du');
@@ -1138,22 +1558,24 @@ function renderDash() {
 
   // Insights
   const ins = [];
-  if (a.unassigned > 30) ins.push({ tone: 'warn', big: eur(a.unassigned), t: 'pro Monat ohne Ziel', p: `Einnahmen minus alle Ausgaben und Sparraten. Ist dein Konto am Monatsende trotzdem leer, versickert genau dieser Betrag – ${eur(a.unassigned * 12)} im Jahr.` });
-  if (a.unassigned < -30) ins.push({ tone: 'bad', big: eur(a.unassigned), t: 'Fehlbetrag pro Monat', p: 'Laut deinen Angaben gibst du mehr aus, als reinkommt. Entweder sind Schätzungen zu hoch – oder Dispo/Kreditkarte fangen das gerade auf.' });
-  if (a.wants > a.wantsBudget + 10) { const d = a.wants - a.wantsBudget; ins.push({ tone: 'warn', big: '+' + eur(d), t: 'Lifestyle über Empfehlung', p: `Das sind ${eur(d * 12)} im Jahr. Als Sparplan über 20 Jahre (6 % p. a.) würden daraus ca. ${eur(etfSeries(0, d, 6, 20).pop().v)}.` }); }
+  if (S.flags.neg === 'dispo' || a.unassigned < -30) ins.push({ tone: 'bad', big: eur(Math.min(a.unassigned, 0)), t: 'Fehlbetrag pro Monat', p: 'Laut deinen Angaben gibst du mehr aus, als reinkommt. Das geht nur mit Dispo, Kreditkarte oder Erspartem – hier liegt die oberste Priorität.' });
+  if (a.unassigned > 30) ins.push({ tone: 'warn', big: eur(a.unassigned), t: 'pro Monat ohne Ziel', p: `Einnahmen minus alle Ausgaben, Rücklagen und Sparraten. Ist dein Konto am Monatsende trotzdem leer, versickert genau dieser Betrag – ${eur(a.unassigned * 12)} im Jahr.` });
+  if (a.wantsAll > a.wantsBudgetAll + 10) { const d = a.wantsAll - a.wantsBudgetAll; ins.push({ tone: 'warn', big: '+' + eur(d), t: 'Lifestyle über Empfehlung', p: `Inkl. Urlaub & Co. Das sind ${eur(d * 12)} im Jahr. Als Sparplan über 20 Jahre (6 % p. a.) würden daraus ca. ${eur(etfSeries(0, d, 6, 20).pop().v)}.` }); }
+  if (a.carTotal > 0) ins.push({ tone: a.carTotal / a.net > 0.15 ? 'warn' : 'good', big: eur(a.carTotal), t: `Auto pro Monat (${pct(a.net ? a.carTotal / a.net : 0)} vom Netto)`, p: `Alles eingerechnet – nicht nur Tanken. Das sind ${eur(a.carTotal * 12)} im Jahr.` });
   if (debtPlan && debtPlan.done) ins.push({ tone: 'good', big: addMonths(debtPlan.months), t: 'komplett schuldenfrei', p: `Danach sind jeden Monat ${eur(sum(openDebts.map(d => d.rate)) + (S.debtSim.extra ?? a.alloc.tilg))} zusätzlich frei – für Taschengeld und Sparen.` });
   if (a.saveTotal > 0) ins.push({ tone: 'good', big: eur(a.saveTotal), t: 'Sparpotenzial pro Monat', p: `Aktuell sparst du ${eur(a.saving)} (${pct(a.sr)}). Mit dem 4-Konten-Plan sind es ${eur(a.saveTotal)} – ${pct(a.net ? a.saveTotal / a.net : 0)} deines Einkommens.` });
   ins.push({ tone: a.efCover >= a.efMonths ? 'good' : a.efCover >= 1 ? 'warn' : 'bad', big: (Math.floor(a.efCover * 10) / 10).toLocaleString('de-DE') + ' Mon.', t: 'reicht dein Notgroschen', p: `Empfohlen für dich: ${a.efMonths} Monatsausgaben = ${eur(a.efTarget)}.` });
 
   // Ist / Soll
-  const istTot = Math.max(a.net, a.fixed + a.debtRates + a.basic + a.wants + a.saving + Math.max(0, a.unassigned), 1);
-  const sollTot = Math.max(a.net, a.fixed + a.debtRates + a.taschengeld + a.puffer + a.saveTotal, 1);
+  const istTot = Math.max(a.net, a.fixed + a.debtRates + a.basic + a.wants + a.rBasic + a.rWants + a.saving + Math.max(0, a.unassigned), 1);
+  const sollTot = Math.max(a.net, a.fixed + a.debtRates + a.taschengeld + a.reserveT + a.puffer + a.saveTotal, 1);
   const wd = (v, t) => (Math.max(0, v) / t * 100).toFixed(2) + '%';
   const grundSoll = a.taschengeld - a.wantsBudget;
   const rowsCmp = [
     ['Fixkosten & Kreditraten', 'c-fix', a.fixed + a.debtRates, a.fixed + a.debtRates],
-    ['Grundbedarf (Lebensmittel, Drogerie, Fahrten' + (a.H.kids ? ', Kinder' : '') + ')', 'c-grund', a.basic, grundSoll],
+    ['Grundbedarf (Lebensmittel, Drogerie' + (a.fuel ? ', Sprit' : '') + (a.H.kids ? ', Kinder' : '') + ')', 'c-grund', a.basic, grundSoll],
     ['Lifestyle (Essen gehen, Shopping, Freizeit …)', 'c-life', a.wants, a.wantsBudget],
+    ['Rücklagen (Jährliches' + (a.carReserve ? ', Auto-Werkstatt' : '') + ')', 'c-res', a.rBasic + a.rWants, a.reserveT],
     ['Puffer auf dem Hauptkonto', 'c-puf', 0, a.puffer],
     ['Sparen & Sondertilgung', 'c-spar', a.saving, a.saveTotal],
     ['Nicht zugeordnet / versickert', 'c-leak', Math.max(0, a.unassigned), 0],
@@ -1161,10 +1583,11 @@ function renderDash() {
 
   const efPct = clamp(a.efHave / a.efTarget, 0, 1);
   const efEta = a.efGap > 0 && a.alloc.tgEF > 0 ? Math.ceil(a.efGap / a.alloc.tgEF) : null;
-  const tgTotal = a.alloc.tgEF + a.alloc.tgGoal;
+  const tgTotal = a.alloc.tgEF + a.alloc.tgGoal + a.reserveT;
   const groups = [['jetzt', 'Diese Woche'], ['monat', 'Diesen Monat'], ['quartal', 'Nächste 3 Monate'], ['routine', 'Gewohnheiten – dauerhaft']];
   const couple = a.H.adults > 1;
   const showInstall = !isStandalone() && !S.installHidden;
+  const insTotal = sum(a.insList.map(monthly));
 
   $('#view').innerHTML = `
   <div class="dash">
@@ -1177,7 +1600,7 @@ function renderDash() {
         <div class="kpis">
           <div class="kpi"><span>Einnahmen / Monat</span><b>${eur(a.net)}</b>${a.incExtraY ? `<small>+ ${eur(a.incExtraY)} / Jahr extra</small>` : '<small>netto</small>'}</div>
           <div class="kpi"><span>Fixkosten + Raten</span><b>${eur(a.fixed + a.debtRates)}</b><small>${pct(a.net ? (a.fixed + a.debtRates) / a.net : 0)} vom Netto</small></div>
-          <div class="kpi"><span>Alltag & Lifestyle</span><b>${eur(a.basic + a.wants)}</b><small>Empfehlung: ${eur(a.taschengeld)}</small></div>
+          <div class="kpi"><span>Alltag, Lifestyle, Rücklagen</span><b>${eur(a.basic + a.wants + a.rBasic + a.rWants)}</b><small>Empfehlung: ${eur(a.taschengeld + a.reserveT)}</small></div>
           <div class="kpi"><span>Sparrate Plan</span><b style="color:var(--ok)">${eur(a.saveTotal)}</b><small>aktuell ${eur(a.saving)}</small></div>
         </div>
       </div>
@@ -1220,7 +1643,7 @@ function renderDash() {
     <section class="card">
       <div class="sec-head"><div><h2>Dein 4-Konten-Modell</h2>
       <p>Jedes Konto hat genau eine Aufgabe. Das Gehalt läuft durch das Hauptkonto und wird direkt nach Eingang automatisch verteilt – so siehst du jederzeit, was du wirklich ausgeben darfst.</p></div></div>
-      ${a.phase === 'defizit' ? `<div class="callout warn" style="margin:0 0 16px"><b>Achtung:</b> Momentan reicht das Einkommen nicht für Fixkosten und Grundbedarf${a.gap > 0 ? ` (Lücke: ${eur(a.gap)} / Monat)` : ''}. Die Aufteilung unten greift voll, sobald Spielraum geschaffen ist.</div>` : ''}
+      ${a.phase === 'defizit' ? `<div class="callout warn" style="margin:0 0 16px"><b>Achtung:</b> Momentan reicht das Einkommen nicht für Fixkosten, Grundbedarf und Rücklagen${a.gap > 0 ? ` (Lücke: ${eur(a.gap)} / Monat)` : ''}. Die Aufteilung unten greift voll, sobald Spielraum geschaffen ist.</div>` : ''}
       <div class="flow">
         <div class="flow-in"><span class="muted">Gehaltseingang</span><strong>${eur(a.net)}</strong></div>
         <div class="flow-arrow"></div>
@@ -1228,8 +1651,8 @@ function renderDash() {
           <div class="acc-head"><span class="acc-no">1</span><div><h3>Hauptkonto</h3><p>${couple ? 'Gemeinsames Girokonto' : 'Durchlauferkonto · dein Girokonto'}</p><span class="acc-pct">${pct(a.net ? a.hauptBleibt / a.net : 0)}</span></div>
             <div class="acc-amt">${eur(a.hauptBleibt)}<small>bleiben hier / Monat</small></div></div>
           <ul class="acc-list">
-            <li><span>Fixkosten${a.alimony ? ' inkl. Unterhalt' : ''}</span><span>${eur(a.fixed - a.fixedIrr)}</span></li>
-            ${a.fixedIrr ? `<li><span>Rücklage für Jahres-/Quartalskosten</span><span>${eur(a.fixedIrr)}</span></li>` : ''}
+            <li><span>Monatliche Fixkosten${a.alimony ? ' inkl. Unterhalt' : ''}</span><span>${eur(a.fixed - a.fixedIrr)}</span></li>
+            ${a.fixedIrr ? `<li><span>Anteil Jahresbeiträge (Versicherungen, Kfz-Steuer …)</span><span>${eur(a.fixedIrr)}</span></li>` : ''}
             ${a.debtRates ? `<li><span>Kreditraten</span><span>${eur(a.debtRates)}</span></li>` : ''}
             <li><span>Puffer für Unvorhergesehenes</span><span>${eur(a.puffer)}</span></li>
           </ul>
@@ -1242,19 +1665,20 @@ function renderDash() {
             <div class="acc-head"><span class="acc-no">2</span><div><h3>Taschengeld${couple ? 'konten' : 'konto'}</h3><p>Alltag & Lifestyle</p><span class="acc-pct">${pct(a.net ? a.taschengeld / a.net : 0)}</span></div>
               <div class="acc-amt">${eur(a.taschengeld)}<small>≈ ${eur(a.weekly)} / Woche</small></div></div>
             <ul class="acc-list">
-              <li><span>Grundbedarf${couple ? ' (gemeinsam)' : ''}</span><span>${eur(grundSoll)}</span></li>
+              <li><span>Grundbedarf${couple ? ' (gemeinsam)' : ''}${a.fuel ? ' inkl. Sprit' : ''}</span><span>${eur(grundSoll)}</span></li>
               <li><span>Lifestyle-Budget${couple ? ' je Person' : ''}</span><span>${eur(couple ? a.wantsBudget / 2 : a.wantsBudget)}</span></li>
             </ul>
             <p class="acc-rule"><b>Regel:</b> Was weg ist, ist weg. Kein Nachschießen vom Hauptkonto – Rest am Monatsende darf aufs Tagesgeld.</p>
           </div>
           <div class="acc acc-tages">
-            <div class="acc-head"><span class="acc-no">3</span><div><h3>Tagesgeldkonto</h3><p>Notgroschen & Sparziele</p><span class="acc-pct">${pct(a.net ? tgTotal / a.net : 0)}</span></div>
+            <div class="acc-head"><span class="acc-no">3</span><div><h3>Tagesgeldkonto</h3><p>Notgroschen, Rücklagen & Ziele</p><span class="acc-pct">${pct(a.net ? tgTotal / a.net : 0)}</span></div>
               <div class="acc-amt">${eur(tgTotal)}<small>pro Monat</small></div></div>
             <ul class="acc-list">
+              ${a.reserveT ? `<li><span>Rücklagen (${a.carReserve ? 'Auto, ' : ''}Urlaub, Geschenke …)</span><span>${eur(a.reserveT)}</span></li>` : ''}
               <li><span>Notgroschen (Ziel ${eur(a.efTarget)})</span><span>${a.efGap <= 0 ? '✓ voll' : eur(a.alloc.tgEF)}</span></li>
               ${a.goals.length ? `<li><span>Sparziele</span><span>${a.alloc.tgGoal ? eur(a.alloc.tgGoal) : 'pausiert'}</span></li>` : ''}
             </ul>
-            <p class="acc-rule"><b>Regel:</b> Nur für echte Notfälle (Reparatur, Jobverlust, kaputte Waschmaschine). Nach Entnahme wieder auffüllen.</p>
+            <p class="acc-rule"><b>Regel:</b> Unterkonten trennen. Notgroschen nur für echte Notfälle, Rücklagen für das, was sicher kommt.</p>
           </div>
           <div class="acc acc-depot">
             <div class="acc-head"><span class="acc-no">4</span><div><h3>Sparkonto / Depot</h3><p>z. B. Trade Republic · langfristig</p><span class="acc-pct">${pct(a.net ? a.alloc.depot / a.net : 0)}</span></div>
@@ -1277,7 +1701,7 @@ function renderDash() {
     <div class="two">
       <section class="card">
         <div class="sec-head"><div><h2>Taschengeld-Check</h2>
-        <p>Wie viel ist okay? Bei ${eur(a.net)} netto sind bis zu <b>${eur(0.3 * a.net)}</b> (30 %) für Lifestyle vertretbar – solange Fixkosten und Grundbedarf unter 50 % bleiben.${a.wantsCap < 0.3 * a.net - 5 ? ` Bei deinen Fixkosten sind es realistisch <b>${eur(a.wantsCap)}</b>.` : ''}${couple ? ` Für euch zu zweit: je ca. <b>${eur(a.wantsBudget / 2)}</b> pro Person.` : ''}</p></div></div>
+        <p>Wie viel ist okay? Bei ${eur(a.net)} netto sind bis zu <b>${eur(0.3 * a.net)}</b> (30 %) für Lifestyle inkl. Urlaub vertretbar – solange Notwendiges unter 50 % bleibt.${a.wantsCap < 0.3 * a.net - 5 ? ` Bei deinen Fixkosten sind es realistisch <b>${eur(a.wantsCap)}</b>.` : ''}${couple ? ` Monatlich für euch zu zweit: je ca. <b>${eur(a.wantsBudget / 2)}</b> pro Person.` : ''}</p></div></div>
         <div class="bigcmp">
           <div><span>Heute (Alltag + Lifestyle)</span><b>${eur(a.basic + a.wants)}</b></div>
           <div><span>Empfohlen</span><b style="color:var(--tasch)">${eur(a.taschengeld)}</b></div>
@@ -1309,6 +1733,8 @@ function renderDash() {
         <p class="hint" style="margin-top:6px">Monatsabschluss: Kontostände hier eintragen und Fortschritt verfolgen.</p>
       </section>
     </div>
+
+    ${carCard(a)}
 
     <section class="card">
       <div class="sec-head"><div><h2>Deine Roadmap</h2><p>Die Reihenfolge ist entscheidend: Sicherheit vor Rendite, teure Schulden vor Vermögensaufbau.</p></div></div>
@@ -1348,22 +1774,33 @@ function renderDash() {
     <div class="two">
       <section class="card">
         <div class="sec-head"><div><h2>Fixkosten-Check</h2><p>Fixkosten wirken jeden Monat – hier lohnt sich jede Optimierung doppelt.</p></div></div>
-        <ul class="checks">${a.checks.map(c => `<li><span class="ic ${c.lvl}">${c.lvl === 'ok' ? '✓' : c.lvl === 'info' ? 'i' : '!'}</span><div><b>${c.t}</b><p>${c.d}</p></div></li>`).join('') || '<li class="muted">Keine Fixkosten angegeben.</li>'}</ul>
-        ${a.topFixed.length ? `<h3 style="font-size:14px;margin:16px 0 4px">Größte Posten</h3><div class="table-wrap"><table><tbody>${a.topFixed.map(f => `<tr><td>${esc(f.name)}</td><td class="n">${eur(monthly(f))}</td><td class="n muted">${pct(a.net ? monthly(f) / a.net : 0)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+        <ul class="checks">${a.checks.map(checkLi).join('') || '<li class="muted">Keine Fixkosten angegeben.</li>'}</ul>
+        ${a.topFixed.length ? `<h3 style="font-size:14px;margin:16px 0 4px">Größte Posten</h3><div class="table-wrap"><table><tbody>${a.topFixed.map(f => `<tr><td>${f.virtual ? f.name : esc(f.name)}</td><td class="n">${eur(monthly(f))}</td><td class="n muted">${pct(a.net ? monthly(f) / a.net : 0)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+        ${a.whoOpts.length > 1 && a.fixed ? `<h3 style="font-size:14px;margin:16px 0 4px">Fixkosten nach Person</h3><div class="table-wrap"><table><tbody>${a.whoOpts.filter(([v]) => a.whoSum[v]).map(([v, l]) => `<tr><td>${l}</td><td class="n">${eur(a.whoSum[v])}</td><td class="n muted">${pct(a.whoSum[v] / a.fixed)}</td></tr>`).join('')}</tbody></table></div>` : ''}
       </section>
 
       <section class="card">
-        <div class="sec-head"><div><h2>Vermögensaufbau</h2><p>Was aus einem regelmäßigen ETF-Sparplan werden kann. Beispielrechnung vor Steuern, Kosten und Inflation – Renditen sind nicht garantiert.</p></div></div>
-        <div class="ctrl">
-          <div><label>Sparrate <b id="etfRateL"></b></label><input type="range" id="etfRate" min="0" max="${Math.max(1000, c10(etfDefault() * 2))}" step="5" value="${S.etf.rate ?? etfDefault()}"></div>
-          <div><label>Rendite p. a. <b id="etfRetL"></b></label><input type="range" id="etfRet" min="1" max="9" step="0.5" value="${S.etf.ret}"></div>
-          <div><label>Zeitraum <b id="etfYearsL"></b></label><input type="range" id="etfYears" min="5" max="40" step="1" value="${S.etf.years}"></div>
-        </div>
-        <div class="chart" id="etfChart"></div>
-        <div class="legend"><span><i style="background:var(--depot)"></i>Depotwert</span><span><i style="background:var(--grund)"></i>Eingezahlt</span></div>
-        <div class="out" id="etfOut"></div>
+        <div class="sec-head"><div><h2>Versicherungs-Check</h2><p>Was ist wichtig, was doppelt, was oft verzichtbar?${insTotal ? ` Zusammen <b>${eur(insTotal)} pro Monat</b>.` : ''} Allgemeine Einschätzung – keine Versicherungsberatung.</p></div></div>
+        <ul class="checks">${a.insChecks.map(checkLi).join('')}</ul>
+        ${a.insList.length ? `<div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Versicherung</th>${a.whoOpts.length > 1 ? '<th>Für</th>' : ''}<th class="n">Monat</th><th class="n">Einschätzung</th></tr></thead><tbody>${a.insList.map(f => {
+          const m = INS[f.sub] || INS.sonstige, tg = m.r ? INS_TAG[m.r] : null;
+          const nm = f.virtual ? f.name : (f.sub === 'sonstige' && f.name ? esc(f.name) : m.l);
+          return `<tr><td>${nm}</td>${a.whoOpts.length > 1 ? `<td class="muted">${whoLabel(f, a.whoOpts)}</td>` : ''}<td class="n">${eur(monthly(f))}</td><td class="n">${tg ? `<span class="tag ${tg[0]}">${tg[1]}</span>` : '<span class="tag neutral">–</span>'}</td></tr>`;
+        }).join('')}</tbody></table></div>` : ''}
       </section>
     </div>
+
+    <section class="card">
+      <div class="sec-head"><div><h2>Vermögensaufbau</h2><p>Was aus einem regelmäßigen ETF-Sparplan werden kann. Beispielrechnung vor Steuern, Kosten und Inflation – Renditen sind nicht garantiert.</p></div></div>
+      <div class="ctrl">
+        <div><label>Sparrate <b id="etfRateL"></b></label><input type="range" id="etfRate" min="0" max="${Math.max(1000, c10(etfDefault() * 2))}" step="5" value="${S.etf.rate ?? etfDefault()}"></div>
+        <div><label>Rendite p. a. <b id="etfRetL"></b></label><input type="range" id="etfRet" min="1" max="9" step="0.5" value="${S.etf.ret}"></div>
+        <div><label>Zeitraum <b id="etfYearsL"></b></label><input type="range" id="etfYears" min="5" max="40" step="1" value="${S.etf.years}"></div>
+      </div>
+      <div class="chart" id="etfChart"></div>
+      <div class="legend"><span><i style="background:var(--depot)"></i>Depotwert</span><span><i style="background:var(--grund)"></i>Eingezahlt</span></div>
+      <div class="out" id="etfOut"></div>
+    </section>
   </div>`;
   renderEtf();
   renderDebt();
@@ -1375,6 +1812,7 @@ function render() {
   if (S.view === 'dash' && S.completed) renderDash(); else renderWizard();
 }
 const closeMenus = () => document.querySelectorAll('details.menu[open]').forEach(d => d.removeAttribute('open'));
+const carOf = el => { const box = el.closest('[data-car]'); return box ? S.cars.find(c => c.id === box.dataset.car) : null; };
 
 document.addEventListener('input', e => {
   const el = e.target;
@@ -1386,13 +1824,21 @@ document.addEventListener('input', e => {
   if (el.id === 'dExtra') { S.debtSim.extra = parseFloat(el.value); save(); renderDebt(); return; }
   if (!el.closest('#stepBody')) return;
   const val = el.hasAttribute('data-num') ? parseNum(el.value) : el.value;
+  const er = $('#err'); if (er) er.textContent = '';
+  if (el.dataset.cf) {
+    const c = carOf(el); if (!c) return;
+    c[el.dataset.cf] = val; c.touched = c.touched || {}; c.touched[el.dataset.cf] = true;
+    const t = el.closest('[data-car]').querySelector('[data-tco]'); if (t) t.innerHTML = tcoHtml(c);
+    save(); updateSummary(); return;
+  }
   if (el.dataset.bind) setPath(S, el.dataset.bind, val);
   else if (el.dataset.field) {
     const row = el.closest('[data-list]');
     const it = row && S[row.dataset.list].find(x => x.id === row.dataset.id);
-    if (it) it[el.dataset.field] = val;
+    if (!it) return;
+    it[el.dataset.field] = val;
+    if (el.dataset.field === 'sub') { it.name = val === 'sonstige' ? '' : INS[val].l; save(); renderWizard(); return; }
   } else return;
-  const er = $('#err'); if (er) er.textContent = '';
   save(); updateSummary();
 });
 
@@ -1415,33 +1861,45 @@ document.addEventListener('change', e => {
 document.addEventListener('click', e => {
   if (!e.target.closest('details.menu')) closeMenus();
   const b = e.target.closest('button'); if (!b) return;
+  const keepY = () => { const y = window.scrollY; return () => window.scrollTo(0, y); };
 
   if (b.dataset.seg) {
     setPath(S, b.dataset.seg, b.dataset.val);
-    save(); renderWizard(); return;
+    const r = keepY(); save(); renderWizard(); r(); return;
+  }
+  if (b.dataset.carseg) {
+    const c = carOf(b); if (!c) return;
+    c[b.dataset.carseg] = b.dataset.val; applySuggest(c);
+    const r = keepY(); save(); renderWizard(); r(); return;
+  }
+  if (b.dataset.sugbind) {
+    setPath(S, b.dataset.sugbind, parseFloat(b.dataset.val));
+    const r = keepY(); save(); renderWizard(); r(); return;
   }
   if (b.dataset.stepbind) {
     const cur = +getPath(S, b.dataset.stepbind) || 0;
     setPath(S, b.dataset.stepbind, clamp(cur + +b.dataset.delta, 0, 12));
-    save(); renderWizard(); return;
+    const r = keepY(); save(); renderWizard(); r(); return;
   }
   if (b.hasAttribute('data-remove')) {
     const row = b.closest('[data-list]'); const list = row.dataset.list;
     S[list] = S[list].filter(x => x.id !== row.dataset.id);
-    save(); renderWizard(); return;
+    const r = keepY(); save(); renderWizard(); r(); return;
   }
   if (b.dataset.add) {
     const list = b.dataset.add; const p = JSON.parse(b.dataset.preset || '{}');
     let it;
     if (list === 'debts') it = { id: uid(), name: p.name || '', rest: 0, interest: p.interest ?? 0, rate: p.rate ?? 0 };
     else if (list === 'goals') it = { id: uid(), name: p.name || '', amount: 0, months: p.months || 12 };
-    else it = { id: uid(), name: p.name || '', amount: 0, interval: p.interval || 'm', cat: p.cat || 'sonstiges' };
-    S[list].push(it); save(); renderWizard();
-    const inp = document.querySelector(`[data-id="${it.id}"] [data-field="${list === 'debts' ? 'rest' : 'amount'}"]`);
-    if (inp) inp.focus({ preventScroll: false });
+    else it = { id: uid(), name: p.name || '', amount: 0, interval: p.interval || 'm', cat: p.cat || 'sonstiges', ...(p.sub ? { sub: p.sub } : {}) };
+    S[list].push(it);
+    const r = keepY(); save(); renderWizard(); r();
+    const fld = list === 'debts' ? 'rest' : (!it.name && list !== 'goals' ? 'name' : 'amount');
+    const inp = document.querySelector(`[data-id="${it.id}"] [data-field="${fld}"]`) || document.querySelector(`[data-id="${it.id}"] [data-field="amount"]`);
+    if (inp) inp.focus({ preventScroll: true });
     return;
   }
-  if (b.dataset.goto != null) { S.step = +b.dataset.goto; save(); renderWizard(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (b.dataset.goto != null) { S.step = +b.dataset.goto; S.view = 'wizard'; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
 
   const act = b.dataset.act; if (!act) return;
   closeMenus();
@@ -1455,6 +1913,12 @@ document.addEventListener('click', e => {
       break;
     }
     case 'back': if (S.step > 0) { S.step--; save(); renderWizard(); window.scrollTo({ top: 0, behavior: 'smooth' }); } break;
+    case 'add-car': { S.cars.push(newCar()); save(); renderWizard(); const boxes = document.querySelectorAll('.car'); if (boxes.length) boxes[boxes.length - 1].scrollIntoView({ behavior: 'smooth', block: 'start' }); break; }
+    case 'remove-car': { const c = carOf(b); if (c && confirm(`„${c.name || 'Auto'}“ mit allen Kosten entfernen?`)) { S.cars = S.cars.filter(x => x !== c); const r = keepY(); save(); renderWizard(); r(); } break; }
+    case 'leak-save': { const a = analyze(S); S.assets.saving = Math.round((S.assets.saving || 0) + Math.max(0, a.unassigned)); S.flags.leak = 'save'; const r = keepY(); save(); renderWizard(); r(); break; }
+    case 'leak-misc': { const a = analyze(S); S.variable.sonstiges = Math.round((S.variable.sonstiges || 0) + Math.max(0, a.unassigned)); S.flags.leak = 'misc'; const r = keepY(); save(); renderWizard(); r(); break; }
+    case 'leak-unknown': { S.flags.leak = S.flags.leak === 'unknown' ? '' : 'unknown'; const r = keepY(); save(); renderWizard(); r(); break; }
+    case 'neg-dispo': { S.flags.neg = S.flags.neg === 'dispo' ? '' : 'dispo'; const r = keepY(); save(); renderWizard(); r(); break; }
     case 'edit': S.view = 'wizard'; S.step = 0; save(); render(); window.scrollTo({ top: 0 }); break;
     case 'dash': S.view = 'dash'; save(); render(); window.scrollTo({ top: 0 }); break;
     case 'print': window.print(); break;
