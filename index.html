@@ -1,0 +1,1501 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Finanzcockpit</title>
+<meta name="description" content="Dein persönliches Finanzcockpit nach dem 4-Konten-Modell.">
+<meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Finanzen">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f4f5f8; --surface:#ffffff; --surface-2:#f0f2f5; --surface-3:#e6e9ee;
+  --text:#14171c; --muted:#5d6673; --faint:#8b939f; --border:#e1e4ea;
+  --primary:#2b62d9; --primary-ink:#ffffff; --primary-soft:#e9effd;
+  --haupt:#2b62d9; --tasch:#d9861a; --tages:#13926c; --depot:#7350d0; --grund:#7a889b; --debt:#cc3b3b;
+  --danger:#cc3b3b; --danger-soft:#fdeeee; --warn:#a86e06; --warn-soft:#fdf5e4; --ok:#13926c; --ok-soft:#e6f5ef;
+  --radius:16px; --shadow:0 1px 2px rgba(16,24,40,.04),0 2px 8px rgba(16,24,40,.05);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1014; --surface:#171a20; --surface-2:#1d2129; --surface-3:#272c35;
+    --text:#e9ecf1; --muted:#a2aab6; --faint:#767e8b; --border:#2a2f38;
+    --primary:#5c8dff; --primary-ink:#0b0d11; --primary-soft:#1a2440;
+    --haupt:#5c8dff; --tasch:#efa53f; --tages:#2fc196; --depot:#9d80f2; --grund:#8b98ab; --debt:#ef6666;
+    --danger:#ef6666; --danger-soft:#381c1e; --warn:#e2a634; --warn-soft:#342914; --ok:#2fc196; --ok-soft:#11302a;
+    --shadow:none; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.money input,td.n,.kpi b,.acc-amt,.bigcmp b{font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.01em}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select{font:inherit;color:var(--text)}
+.app{max-width:1140px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+
+/* Header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:17px}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px;background:var(--surface);border:1px solid var(--border);flex:none}
+.logo i{border-radius:3px;display:block}
+.logo i:nth-child(1){background:var(--haupt)}.logo i:nth-child(2){background:var(--tasch)}.logo i:nth-child(3){background:var(--tages)}.logo i:nth-child(4){background:var(--depot)}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--border);background:var(--surface);padding:8px 14px;border-radius:10px;font-size:14px;font-weight:550;transition:background .15s,border-color .15s;min-height:40px}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{background:var(--surface-2);color:var(--text)}
+.btn.lg{padding:11px 20px;font-size:15px;min-height:46px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.chip:focus-visible,summary:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.menu{position:relative}
+.menu summary{list-style:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--surface);cursor:pointer;font-size:20px;line-height:1;color:var(--muted)}
+.menu summary::-webkit-details-marker{display:none}
+.menu[open] summary{background:var(--surface-2)}
+.menu-pop{position:absolute;right:0;top:46px;z-index:20;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.14);padding:6px;min-width:220px}
+.menu-pop button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:8px;font-size:14px}
+.menu-pop button:hover{background:var(--surface-2)}
+.menu-pop hr{border:0;border-top:1px solid var(--border);margin:4px 0}
+.menu-pop .danger{color:var(--danger)}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.eyebrow{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.hint{font-size:13px;color:var(--muted)}
+.opt{font-weight:400;color:var(--faint);font-size:12px;margin-left:4px}
+
+/* Wizard */
+.wiz{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.steps{list-style:none;margin:0 0 16px;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+.steps button{display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:5px 12px 5px 5px;font-size:13px;color:var(--muted);white-space:nowrap}
+.steps button:disabled{opacity:.55;cursor:default}
+.steps .num{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);font-size:12px;font-weight:650}
+.steps .active button{border-color:var(--primary);color:var(--text);font-weight:600}
+.steps .active .num{background:var(--primary);color:var(--primary-ink)}
+.steps .done .num{background:var(--ok-soft);color:var(--ok)}
+.progress{height:4px;background:var(--surface-3);border-radius:4px;overflow:hidden;margin-bottom:22px}
+.progress i{display:block;height:100%;background:var(--primary);border-radius:4px;transition:width .3s}
+.step-head h2{font-size:24px;margin-bottom:4px}
+.step-head p{color:var(--muted);margin-bottom:22px}
+.intro{background:var(--primary-soft);border-radius:12px;padding:14px 16px;margin-bottom:22px;font-size:14px}
+.intro b{display:block;margin-bottom:2px}
+.field{margin-bottom:18px}
+.field>label,.lbl{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+input[type=text],select{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 11px;min-height:44px;font-size:16px}
+input[type=text]::placeholder{color:var(--faint)}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 19px,calc(100% - 11px) 19px;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px}
+.money{position:relative}
+.money input{padding-right:50px;text-align:right}
+.money span{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:13px;pointer-events:none}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--surface-2);border-radius:11px;padding:3px;gap:3px;max-width:100%}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:8px;font-size:14px;color:var(--muted);min-height:38px}
+.seg button.on{background:var(--surface);color:var(--text);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.stepper{display:inline-flex;align-items:center;gap:4px;background:var(--surface-2);border-radius:11px;padding:3px}
+.stepper button{width:40px;height:38px;border:0;border-radius:8px;background:var(--surface);font-size:20px;line-height:1;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.stepper b{min-width:36px;text-align:center;font-size:16px}
+.rows{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.row{display:grid;gap:8px;align-items:center}
+.r-money{grid-template-columns:minmax(0,1fr) 130px 150px 40px}
+.r-debt{grid-template-columns:minmax(0,1fr) 120px 92px 112px 40px}
+.r-goal{grid-template-columns:minmax(0,1fr) 130px 110px 40px}
+.row-head{font-size:12px;color:var(--faint);font-weight:600}
+.icon-btn{width:40px;height:40px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--faint);font-size:22px;line-height:1}
+.icon-btn:hover{background:var(--danger-soft);color:var(--danger)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.chip{border:1px dashed var(--border);background:transparent;padding:7px 12px;border-radius:999px;font-size:13px;color:var(--muted)}
+.chip:hover{border-style:solid;border-color:var(--primary);color:var(--primary)}
+.group-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.group-title h3{font-size:15px}
+.var-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.var-item label{font-size:13px;font-weight:550;display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.wiz-foot{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:26px -22px -22px;padding:14px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:var(--surface);border-radius:0 0 var(--radius) var(--radius)}
+.foot-mid{flex:1;text-align:center;min-width:0}
+.foot-rest{display:none;font-size:12px;color:var(--muted)}
+.foot-rest b{display:block;font-size:15px}
+.err{color:var(--danger);font-size:13px;font-weight:550}
+.callout{border-radius:12px;padding:12px 14px;font-size:14px;margin-top:10px}
+.callout.warn{background:var(--warn-soft)}
+.callout.info{background:var(--surface-2)}
+.hh{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 18px}
+.hh span{font-size:12px;background:var(--surface-2);border-radius:999px;padding:3px 10px;color:var(--muted)}
+
+.side{position:sticky;top:16px}
+.sum-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px}
+.sum-row span:first-child{color:var(--muted)}
+.sum-row.total{border-top:1px solid var(--border);margin-top:6px;padding-top:10px;font-weight:650;font-size:16px}
+.sum-row.total span:first-child{color:var(--text)}
+.pos{color:var(--ok)} .neg{color:var(--danger)}
+
+/* Dashboard */
+.dash{display:flex;flex-direction:column;gap:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px;align-items:center}
+.hero h1{font-size:30px;margin:6px 0}
+.lead{font-size:17px;color:var(--muted);max-width:56ch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.kpi{background:var(--surface-2);border-radius:12px;padding:12px 14px;min-width:0}
+.kpi span{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.kpi b{font-size:19px;font-weight:650}
+.kpi small{display:block;font-size:12px;color:var(--faint)}
+.score{text-align:center}
+.score svg{display:block;margin:0 auto}
+.score .lab{font-weight:650;margin-top:6px}
+.score .sub{font-size:12px;color:var(--muted)}
+.score-bd{margin-top:12px;font-size:12px;color:var(--muted);text-align:left}
+.score-bd div{display:flex;justify-content:space-between;padding:2px 0}
+
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.sec-head h2{font-size:20px}
+.sec-head p{color:var(--muted);font-size:14px;margin-top:4px;max-width:70ch}
+
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ins{border-radius:14px;padding:16px;border:1px solid var(--border);background:var(--surface)}
+.ins .big{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.ins .t{font-weight:600;font-size:14px;margin:2px 0 6px}
+.ins p{font-size:13px;color:var(--muted)}
+.ins.bad{background:var(--danger-soft);border-color:transparent}.ins.bad .big{color:var(--danger)}
+.ins.warn{background:var(--warn-soft);border-color:transparent}.ins.warn .big{color:var(--warn)}
+.ins.good{background:var(--ok-soft);border-color:transparent}.ins.good .big{color:var(--ok)}
+
+.bars{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+.bar-l{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
+.stack{display:flex;height:30px;border-radius:9px;overflow:hidden;background:var(--surface-3);gap:2px}
+.stack .s{height:100%;min-width:3px}
+.c-fix{background:var(--haupt)} .c-grund{background:var(--grund)} .c-life{background:var(--tasch)} .c-spar{background:var(--tages)} .c-puf{background:var(--haupt);opacity:.45}
+.c-leak{background:repeating-linear-gradient(135deg,var(--faint) 0 5px,transparent 5px 10px);opacity:.8}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:0}
+th.n,td.n{text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}.tag.warn{background:var(--warn-soft);color:var(--warn)}.tag.bad{background:var(--danger-soft);color:var(--danger)}.tag.neutral{background:var(--surface-2);color:var(--muted)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* 4 Konten */
+.flow{display:flex;flex-direction:column;align-items:stretch}
+.flow-in{align-self:center;display:flex;gap:10px;align-items:baseline;background:var(--surface-2);border-radius:999px;padding:8px 18px;font-size:14px}
+.flow-in strong{font-size:18px}
+.flow-arrow{align-self:center;width:2px;height:22px;background:var(--border);position:relative;margin:2px 0 8px}
+.flow-arrow::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--border);border-bottom:0}
+.acc{border:1px solid var(--border);border-radius:14px;padding:16px 16px 16px 20px;background:var(--surface);position:relative;overflow:hidden}
+.acc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.acc-haupt{--c:var(--haupt)} .acc-tasch{--c:var(--tasch)} .acc-tages{--c:var(--tages)} .acc-depot{--c:var(--depot)}
+.acc-head{display:flex;gap:12px;align-items:flex-start}
+.acc-no{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;background:var(--c);flex:none}
+.acc-head h3{font-size:16px}
+.acc-head p{font-size:12px;color:var(--muted)}
+.acc-amt{margin-left:auto;text-align:right;font-size:22px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.acc-amt small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
+.acc-list{list-style:none;margin:12px 0 0;padding:0;font-size:13px}
+.acc-list li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px dashed var(--border)}
+.acc-list li span:first-child{color:var(--muted)}
+.acc-list li span:last-child{white-space:nowrap}
+.acc-rule{margin-top:10px;font-size:12px;background:var(--surface-2);border-radius:8px;padding:7px 10px;color:var(--muted)}
+.acc-rule b{color:var(--text)}
+.acc-pct{display:inline-block;margin-top:4px;font-size:11px;font-weight:650;padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.acc-haupt-wrap{max-width:560px;width:100%;align-self:center}
+.flow-split{height:30px;width:100%}
+.flow-split svg{width:100%;height:100%;display:block}
+.acc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.transfers{margin-top:18px;background:var(--surface-2);border-radius:14px;padding:16px 18px}
+.transfers h3{font-size:15px;margin-bottom:8px}
+.tr{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px;border-top:1px solid var(--border)}
+.transfers h3+.tr{border-top:0}
+.tr .amt{margin-left:auto;font-weight:650;white-space:nowrap}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.two>.card{min-width:0}
+.meter{height:10px;background:var(--surface-3);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:6px}
+.bigcmp{display:flex;gap:10px 22px;flex-wrap:wrap;margin-bottom:14px}
+.bigcmp div span{display:block;font-size:12px;color:var(--muted)}
+.bigcmp div b{font-size:22px;letter-spacing:-.02em}
+.mini-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:16px}
+.mini-form label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ph{border:1px solid var(--border);border-radius:14px;padding:14px;position:relative}
+.ph.now{border-color:var(--primary);background:var(--primary-soft)}
+.ph .when{font-size:12px;font-weight:600;color:var(--muted);padding-right:48px}
+.ph h4{font-size:15px;margin:4px 0}
+.ph p{font-size:13px;color:var(--muted)}
+.ph .badge{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;background:var(--primary);color:var(--primary-ink);border-radius:999px;padding:2px 8px}
+
+/* Schulden */
+.ctrl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:14px;align-items:end}
+.ctrl label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.ctrl label b{color:var(--text)}
+input[type=range]{width:100%;accent-color:var(--primary);height:28px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--primary);flex:none;margin:0}
+.events{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.events li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--border);font-size:14px}
+.events li:first-child{border-top:0}
+.events .d{font-weight:650;font-size:13px;color:var(--muted)}
+.events .b{font-weight:600}
+.events p{font-size:13px;color:var(--muted);margin-top:2px}
+.events .free{display:inline-block;margin-top:4px;font-size:12px;font-weight:650;background:var(--ok-soft);color:var(--ok);border-radius:999px;padding:2px 9px}
+.events li.final .b{color:var(--ok)}
+
+.tasks-prog{display:flex;align-items:center;gap:12px;min-width:200px}
+.tasks-prog .meter{flex:1}
+.tgroup{margin-top:18px}
+.tgroup h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:8px;cursor:pointer;transition:background .15s}
+.task:hover{background:var(--surface-2)}
+.task input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--faint);margin:0;flex:none;display:grid;place-items:center;cursor:pointer;background:var(--surface)}
+.task input:checked{background:var(--ok);border-color:var(--ok)}
+.task input:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.task .tt{font-weight:600;font-size:14px}
+.task .td{font-size:13px;color:var(--muted);margin-top:2px}
+.task .td ul{margin:6px 0 0;padding-left:18px}
+.task.is-done .tt{text-decoration:line-through;color:var(--muted)}
+.task.is-done{background:var(--surface-2)}
+
+.checks{list-style:none;margin:0;padding:0}
+.checks li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--border);font-size:14px}
+.checks li:first-child{border-top:0}
+.checks .ic{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700}
+.checks .ic.warn{background:var(--warn-soft);color:var(--warn)}.checks .ic.ok{background:var(--ok-soft);color:var(--ok)}.checks .ic.bad{background:var(--danger-soft);color:var(--danger)}.checks .ic.info{background:var(--surface-2);color:var(--muted)}
+.checks p{font-size:13px;color:var(--muted)}
+
+.out{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:12px}
+.out div span{display:block;font-size:12px;color:var(--muted)}
+.out div b{font-size:20px}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--faint);font-size:11px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+
+.install{display:flex;gap:14px;align-items:center;background:var(--primary-soft);border-radius:14px;padding:12px 14px;font-size:14px}
+.install b{display:block}
+.install .x{margin-left:auto;display:flex;gap:6px;flex:none}
+dialog{border:0;border-radius:18px;padding:0;max-width:440px;width:calc(100% - 32px);background:var(--surface);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,12,16,.45)}
+.dlg{padding:22px}
+.dlg h3{font-size:18px;margin-bottom:10px}
+.dlg ol{padding-left:20px;margin:8px 0 14px;font-size:14px}
+.dlg ol li{margin-bottom:6px}
+.dlg .callout{margin:0 0 14px}
+
+.foot{font-size:12px;color:var(--faint);text-align:center;margin:28px auto 0;max-width:80ch}
+.hidden{display:none!important}
+
+@media (max-width:900px){
+  .wiz{grid-template-columns:minmax(0,1fr)}
+  .wiz>*{min-width:0}
+  .side{position:static}
+  .hero{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .two{grid-template-columns:1fr}
+  .acc-row{grid-template-columns:1fr;margin-top:12px}
+  .flow-split{display:none}
+  .foot-rest{display:block}
+}
+@media (max-width:620px){
+  body{font-size:15px}
+  .card{padding:16px;border-radius:14px}
+  .wiz-foot{margin:22px -16px -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-radius:0 0 14px 14px}
+  .steps{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px 2px;scrollbar-width:none}
+  .steps::-webkit-scrollbar{display:none}
+  .steps li:not(.active) button span:last-child{display:none}
+  .steps button{padding:5px}
+  .steps .active button{padding-right:12px}
+  .step-head h2{font-size:21px}
+  .grid2,.var-grid{grid-template-columns:1fr}
+  .r-money{grid-template-columns:1fr 1fr 40px}
+  .r-money .r-name,.r-debt .r-name,.r-goal .r-name{grid-column:1/-1}
+  .r-debt{grid-template-columns:1fr 1fr 1fr 40px}
+  .r-goal{grid-template-columns:1fr 1fr 40px}
+  .row{padding-bottom:10px;border-bottom:1px solid var(--border)}
+  .row-head{display:none}
+  .hero h1{font-size:25px}
+  .lead{font-size:15px}
+  .kpi b{font-size:17px}
+  .ctrl{grid-template-columns:1fr}
+  .mini-form{grid-template-columns:1fr 1fr}
+  .mini-form .btn{grid-column:1/-1}
+  .acc-head{flex-wrap:wrap}
+  .acc-head>div{flex:1;min-width:0}
+  .acc-amt{order:3;width:100%;margin-left:40px;text-align:left;font-size:21px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .acc-amt small{display:inline}
+  .events li{grid-template-columns:1fr;gap:2px}
+  .btn-label{display:none}
+  .sec-head h2{font-size:18px}
+}
+@media print{
+  body{background:#fff}
+  .actions,.mini-form,.ctrl,.install,.no-print{display:none!important}
+  .card{box-shadow:none;break-inside:avoid}
+  .app{max-width:none;padding:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Finanzcockpit</div>
+    <div class="actions" id="actions"></div>
+  </header>
+  <main id="view"></main>
+  <p class="foot">Das Finanzcockpit arbeitet mit allgemeinen Faustregeln (z. B. 50/30/20-Regel, Notgroschen von 3–6 Monatsausgaben) und ersetzt keine individuelle Finanz-, Steuer-, Rechts- oder Anlageberatung. Renditen sind Beispielwerte und nicht garantiert. Alle Daten bleiben ausschließlich lokal auf diesem Gerät.</p>
+  <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+</div>
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- Helpers ---------- */
+const KEY = 'finanzcockpit.v1';
+const $ = (s, r = document) => r.querySelector(s);
+const uid = () => Math.random().toString(36).slice(2, 9);
+const sum = a => a.reduce((x, y) => x + (+y || 0), 0);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const r5 = v => Math.round(v / 5) * 5;
+const r10 = v => Math.round(v / 10) * 10;
+const f10 = v => Math.floor(v / 10) * 10;
+const c10 = v => Math.ceil(v / 10) * 10;
+const r100 = v => Math.round(v / 100) * 100;
+const EUR = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+const eur = v => EUR.format(Math.round(v || 0));
+const pct = v => (isFinite(v) ? Math.round(v * 100) : 0) + ' %';
+const MONTH = new Intl.DateTimeFormat('de-DE', { month: 'short', year: 'numeric' });
+const DATE = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function parseNum(v) {
+  if (typeof v === 'number') return v;
+  let s = String(v || '').trim().replace(/[€%\s]/g, '');
+  if (!s) return 0;
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  const n = parseFloat(s);
+  return isFinite(n) ? n : 0;
+}
+const numIn = v => (v ? String(Math.round(v * 100) / 100).replace('.', ',') : '');
+const monthly = it => (it.interval === 'y' ? it.amount / 12 : it.interval === 'q' ? it.amount / 3 : it.amount);
+const dateAt = n => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + n); return d; };
+const addMonths = n => MONTH.format(dateAt(n));
+const durTxt = m => m < 12 ? `${m} Mon.` : (m % 12 ? `${Math.floor(m / 12)} J. ${m % 12} Mon.` : `${m / 12} J.`);
+function setPath(o, path, val) { const k = path.split('.'); let t = o; for (let i = 0; i < k.length - 1; i++) t = t[k[i]]; t[k[k.length - 1]] = val; }
+function getPath(o, path) { return path.split('.').reduce((t, k) => (t == null ? t : t[k]), o); }
+
+/* ---------- Stammdaten ---------- */
+const INTERVALS = [['m', 'monatlich'], ['q', 'vierteljährlich'], ['y', 'jährlich']];
+const FIXED_PRESETS = [
+  { cat: 'wohnen', name: 'Miete / Wohnkosten (warm)' },
+  { cat: 'energie', name: 'Strom & Gas' },
+  { cat: 'kommunikation', name: 'Internet & Handy' },
+  { cat: 'sonstiges', name: 'Rundfunkbeitrag' },
+  { cat: 'versicherung', name: 'Versicherungen (Haftpflicht, Hausrat, BU …)' },
+  { cat: 'mobilitaet', name: 'Mobilität (ÖPNV-Ticket, Kfz-Versicherung, Leasing)' },
+  { cat: 'abo', name: 'Streaming & Abos (Netflix, Spotify, Cloud …)' },
+  { cat: 'freizeit', name: 'Fitnessstudio & Vereine' },
+];
+const FIXED_CHIPS = [
+  { cat: 'abo', name: 'Weiteres Abo' },
+  { cat: 'versicherung', name: 'Weitere Versicherung', interval: 'y' },
+  { cat: 'mobilitaet', name: 'Kfz-Steuer', interval: 'y' },
+  { cat: 'kinder', name: 'Kita / Schule / Betreuung' },
+  { cat: 'unterhalt', name: 'Unterhalt (gezahlt)' },
+  { cat: 'sonstiges', name: 'Haustier' },
+  { cat: 'sonstiges', name: 'Sonstiges' },
+];
+const VAR_CATS = [
+  { key: 'lebensmittel', name: 'Lebensmittel & Supermarkt', type: 'basic' },
+  { key: 'drogerie', name: 'Drogerie & Haushalt', type: 'basic' },
+  { key: 'mobil', name: 'Tanken & Fahrten', type: 'basic' },
+  { key: 'kinder', name: 'Kinder (Kleidung, Schulbedarf, Hobbys, Taschengeld)', type: 'basic', kidsOnly: true },
+  { key: 'essen', name: 'Essen gehen, Lieferdienste, Coffee to go', type: 'wants' },
+  { key: 'shopping', name: 'Shopping, Kleidung, Online-Bestellungen', type: 'wants' },
+  { key: 'freizeit', name: 'Freizeit, Ausgehen, Hobbys, Urlaub', type: 'wants' },
+  { key: 'sonstiges', name: 'Sonstiges & Spontankäufe', type: 'wants' },
+];
+const TIPS = {
+  lebensmittel: 'Wochenplan + Einkaufsliste, Eigenmarken statt Marken, nie hungrig einkaufen, Reste verwerten.',
+  drogerie: 'Eigenmarken, Vorrat nur bei Aktionen, keine Spontankäufe an der Kasse.',
+  essen: 'Meal Prep für die Arbeit, Lieferdienst nur 1× pro Woche als bewusstes Highlight, Kaffee von zu Hause.',
+  shopping: 'Shopping-Apps löschen, Newsletter abbestellen, Wunschliste statt Sofortkauf, 24-Stunden-Regel.',
+  freizeit: 'Festes Monatsbudget für Freizeit, kostenlose Alternativen, Urlaub als eigenes Sparziel planen statt spontan buchen.',
+  sonstiges: 'Das ist meist das „versickerte“ Geld. Einen Monat lang jede Ausgabe notieren – danach wird es greifbar.',
+};
+const JOBS = [['angestellt', 'Angestellt'], ['beamter', 'Verbeamtet'], ['selbststaendig', 'Selbstständig / Freiberuflich'], ['student', 'Studium / Ausbildung'], ['rentner', 'Rente / Pension'], ['sonstiges', 'Sonstiges']];
+const STEPS = [
+  { key: 'profil', title: 'Über dich', sub: 'Damit die Auswertung zu deiner Lebenssituation passt.' },
+  { key: 'einnahmen', title: 'Einnahmen', sub: 'Was kommt netto auf dem Konto an? Nur echte Zahlungseingänge.' },
+  { key: 'fixkosten', title: 'Fixkosten', sub: 'Alles, was regelmäßig und automatisch abgebucht wird. Unregelmäßiges einfach als vierteljährlich/jährlich eintragen.' },
+  { key: 'alltag', title: 'Alltag & Lifestyle', sub: 'Die variablen Ausgaben pro Monat – hier versickert bei den meisten das Geld.' },
+  { key: 'vermoegen', title: 'Vermögen & Schulden', sub: 'Wo stehst du heute? Grobe Werte reichen.' },
+  { key: 'ziele', title: 'Sparziele', sub: 'Worauf möchtest du in den nächsten Jahren sparen? (optional)' },
+];
+const PHASE_META = {
+  defizit: { t: 'Spielraum schaffen', d: 'Ausgaben senken oder Einnahmen erhöhen, bis jeden Monat etwas übrig bleibt.' },
+  schulden: { t: 'Teure Schulden tilgen', d: 'Dispo & Konsumkredite mit hohem Zins zuerst – jeder getilgte Euro ist eine garantierte Rendite.' },
+  notgroschen: { t: 'Notgroschen auffüllen', d: 'Ein Polster auf dem Tagesgeld schützt dich vor neuen Schulden.' },
+  aufbau: { t: 'Vermögen aufbauen', d: 'Die Sparrate fließt überwiegend ins Depot und arbeitet langfristig für dich.' },
+};
+
+/* ---------- State ---------- */
+function defaultState() {
+  return {
+    version: 2, completed: false, view: 'wizard', step: 0, maxStep: 0,
+    profile: { name: '', age: 0, rel: 'allein', fin: 'gemeinsam', kids: 0, payAlimony: 'nein', getAlimony: 'nein', job: 'angestellt' },
+    income: [{ id: uid(), name: 'Nettogehalt', amount: 0, interval: 'm' }],
+    fixed: FIXED_PRESETS.map(p => ({ id: uid(), name: p.name, cat: p.cat, amount: 0, interval: 'm' })),
+    variable: Object.fromEntries(VAR_CATS.map(c => [c.key, 0])),
+    varSource: 'schaetzung',
+    assets: { giro: 0, tagesgeld: 0, depot: 0, saving: 0 },
+    debts: [], goals: [], tasksDone: {}, auto: {},
+    etf: { rate: null, ret: 6, years: 25 },
+    debtSim: { extra: null, roll: false },
+    installHidden: false, updated: null,
+  };
+}
+function normalize(p) {
+  const d = defaultState();
+  for (const k of ['profile', 'assets', 'variable', 'etf', 'debtSim', 'auto', 'tasksDone']) p[k] = Object.assign({}, d[k], p[k] || {});
+  return Object.assign(d, p);
+}
+function load() {
+  try { const raw = localStorage.getItem(KEY); if (raw) return normalize(JSON.parse(raw)); } catch (e) { /* ignore */ }
+  return defaultState();
+}
+function save() { S.updated = new Date().toISOString(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+let S = load();
+let A = null;
+
+function household(P = S.profile) {
+  const adults = 1 + (P.rel !== 'allein' && P.fin === 'gemeinsam' ? 1 : 0);
+  const kids = Math.max(0, Math.round(P.kids || 0));
+  return { adults, kids, persons: adults + kids };
+}
+function ensurePresets() {
+  const P = S.profile, F = S.auto;
+  const once = (key, list, item, at) => { if (F[key]) return; F[key] = true; const it = { id: uid(), amount: 0, interval: 'm', ...item }; if (at != null) S[list].splice(at, 0, it); else S[list].push(it); };
+  if (P.rel !== 'allein' && P.fin === 'gemeinsam') once('incPartner', 'income', { name: 'Nettogehalt Partner:in' }, 1);
+  if (P.kids > 0) {
+    once('incKG', 'income', { name: 'Kindergeld' });
+    once('fixKita', 'fixed', { name: 'Kita / Schule / Betreuung', cat: 'kinder' });
+  }
+  if (P.payAlimony === 'ja') once('fixUnt', 'fixed', { name: 'Unterhalt (gezahlt)', cat: 'unterhalt' }, 1);
+  if (P.getAlimony === 'ja') once('incUnt', 'income', { name: 'Unterhalt / Unterhaltsvorschuss (erhalten)' });
+}
+
+/* ---------- Schulden-Simulation ---------- */
+function simDebts(debts, extra, roll, cap = 600) {
+  const ds = debts.filter(d => d.rest > 0).map(d => ({ id: d.id, name: d.name, rest: d.rest, interest: d.interest || 0, rate: d.rate || 0, paid: null, interestSum: 0 }));
+  const order = [...ds].sort((a, b) => b.interest - a.interest);
+  const series = [sum(ds.map(d => d.rest))];
+  let freed = 0, t = 0;
+  while (t < cap && ds.some(d => d.paid == null)) {
+    t++;
+    let pool = extra + (roll ? freed : 0);
+    for (const d of ds) {
+      if (d.paid != null) continue;
+      const i = d.rest * d.interest / 1200; d.interestSum += i; d.rest += i;
+      const p = Math.min(d.rate, d.rest); d.rest -= p;
+      if (roll && d.rate > p) pool += d.rate - p;
+    }
+    for (const d of order) { if (d.paid != null || pool <= 0) continue; const p = Math.min(pool, d.rest); d.rest -= p; pool -= p; }
+    for (const d of ds) if (d.paid == null && d.rest <= 0.01) { d.paid = t; d.rest = 0; freed += d.rate; }
+    series.push(sum(ds.map(d => d.rest)));
+    if (t > 24 && series[t] >= series[t - 12] - 0.01 && !extra) break; // wächst nur noch
+  }
+  return { ds, series, months: t, done: ds.every(d => d.paid != null), interest: sum(ds.map(d => d.interestSum)) };
+}
+
+/* ---------- Analyse ---------- */
+function analyze(s) {
+  const P = s.profile;
+  const H = household(P);
+  const married = P.rel === 'verheiratet';
+  const incM = sum(s.income.filter(i => i.interval === 'm').map(i => i.amount));
+  const incExtraY = sum(s.income.filter(i => i.interval !== 'm').map(i => (i.interval === 'y' ? i.amount : i.amount * 4)));
+  const net = incM;
+
+  const fixedByCat = {};
+  s.fixed.forEach(f => { fixedByCat[f.cat] = (fixedByCat[f.cat] || 0) + monthly(f); });
+  const fixed = sum(s.fixed.map(monthly));
+  const fixedIrr = sum(s.fixed.filter(f => f.interval !== 'm').map(monthly));
+  const alimony = fixedByCat.unterhalt || 0;
+
+  const debts = s.debts.filter(d => d.rest > 0 || d.rate > 0);
+  const debtRates = sum(debts.map(d => d.rate));
+  const debtTotal = sum(debts.map(d => d.rest));
+  const expensive = debts.filter(d => d.rest > 0 && d.interest >= 5).sort((a, b) => b.interest - a.interest);
+  const expensiveTotal = sum(expensive.map(d => d.rest));
+  const expensiveRates = sum(expensive.map(d => d.rate));
+
+  const varVal = c => (c.kidsOnly && H.kids === 0 ? 0 : s.variable[c.key] || 0);
+  const basic = sum(VAR_CATS.filter(c => c.type === 'basic').map(varVal));
+  const wants = sum(VAR_CATS.filter(c => c.type === 'wants').map(varVal));
+  const needs = fixed + debtRates + basic;
+  const saving = s.assets.saving || 0;
+  const unassigned = net - needs - wants - saving;
+  const free = net - needs;
+
+  // Empfehlung (50/30/20, an Fixkosten angepasst)
+  const wantsCap = free > 0 ? Math.min(0.30 * net, 0.6 * free) : 0;
+  let wantsBudget = wants > 0 ? Math.min(wants, wantsCap) : wantsCap;
+  wantsBudget = Math.max(0, f10(wantsBudget));
+  const taschengeld = free > 0 ? c10(basic + wantsBudget) : c10(basic);
+  const puffer = free > 0 ? Math.min(clamp(r10(0.03 * net), 30, 150), Math.max(0, f10((free - wantsBudget) * 0.25))) : 0;
+  const saveTotal = Math.max(0, Math.floor(net - fixed - debtRates - taschengeld - puffer));
+  const gap = Math.max(0, needs - net);
+
+  // Notgroschen
+  const efBase = { selbststaendig: 6, student: 2 }[P.job] || 3;
+  const efReasons = [];
+  let efMonths = efBase;
+  if (P.job === 'selbststaendig') efReasons.push('schwankendes Einkommen');
+  if (H.kids > 0) { efMonths++; efReasons.push('Kinder im Haushalt'); }
+  if (P.payAlimony === 'ja') { efMonths++; efReasons.push('Unterhaltspflicht läuft immer weiter'); }
+  if (P.job !== 'selbststaendig') efMonths = Math.min(efMonths, 6);
+  const monthlyNeed = fixed + debtRates + basic;
+  const efTarget = Math.max(1000, r100(efMonths * monthlyNeed));
+  const efHave = s.assets.tagesgeld || 0;
+  const efGap = Math.max(0, efTarget - efHave);
+  const efCover = monthlyNeed > 0 ? efHave / monthlyNeed : 0;
+
+  const goals = s.goals.filter(g => g.amount > 0);
+  const goalsMonthly = sum(goals.map(g => g.amount / Math.max(1, g.months || 12)));
+
+  function allocate(phase, save, ef) {
+    const a = { tgEF: 0, tgGoal: 0, depot: 0, tilg: 0 };
+    if (save <= 0) return a;
+    if (phase === 'defizit') { a.tgEF = Math.round(save); return a; }
+    if (phase === 'schulden') {
+      a.tilg = r5(save * (ef < 1000 ? 0.6 : 0.85));
+      a.tgEF = save - a.tilg;
+    } else if (phase === 'notgroschen') {
+      a.tgGoal = Math.min(goalsMonthly, 0.3 * save);
+      const rest = save - a.tgGoal;
+      a.depot = r5(0.3 * rest);
+      a.tgEF = rest - a.depot;
+    } else {
+      a.tgGoal = Math.min(goalsMonthly, 0.5 * save);
+      a.depot = r5(save - a.tgGoal);
+      a.tgGoal = Math.max(0, save - a.depot);
+    }
+    a.tgEF = Math.round(a.tgEF); a.tgGoal = Math.round(a.tgGoal);
+    return a;
+  }
+
+  const phase = (free <= 0 || saveTotal < 25) ? 'defizit' : expensive.length ? 'schulden' : efGap > 0 ? 'notgroschen' : 'aufbau';
+  const alloc = allocate(phase, saveTotal, efHave);
+  const allocAufbau = allocate('aufbau', saveTotal + expensiveRates, efTarget);
+
+  // Roadmap
+  const phases = [];
+  if (phase === 'defizit') {
+    phases.push({ key: 'defizit', start: 0, end: null });
+    if (expensive.length) phases.push({ key: 'schulden', start: null, end: null });
+    if (efGap > 0) phases.push({ key: 'notgroschen', start: null, end: null });
+    phases.push({ key: 'aufbau', start: null, end: null });
+  } else {
+    let ef = efHave, freed = 0, cur = null, t = 0;
+    const ds = expensive.map(d => ({ ...d }));
+    for (; t <= 480; t++) {
+      const left = sum(ds.map(d => Math.max(0, d.rest)));
+      const ph = left > 0.5 ? 'schulden' : ef < efTarget - 0.5 ? 'notgroschen' : 'aufbau';
+      if (ph !== cur) { phases.push({ key: ph, start: t }); cur = ph; }
+      if (ph === 'aufbau') break;
+      const a = allocate(ph, saveTotal + freed, ef);
+      ef += a.tgEF;
+      let extra = a.tilg;
+      ds.forEach(d => { if (d.rest > 0) d.rest = d.rest * (1 + d.interest / 1200) - d.rate; });
+      for (const d of ds) { if (d.rest <= 0 || extra <= 0) continue; const p = Math.min(extra, d.rest); d.rest -= p; extra -= p; }
+      ef += extra;
+      ds.forEach(d => { if (d.rest <= 0 && !d.done) { d.done = true; d.rest = 0; freed += d.rate; } });
+    }
+    phases.forEach((p, i) => { p.end = phases[i + 1] ? phases[i + 1].start : null; });
+    if (t > 480 && phases.length) phases[phases.length - 1].stuck = true;
+    if (!phases.some(p => p.key === 'aufbau')) phases.push({ key: 'aufbau', start: null, end: null });
+  }
+
+  // Kategorien-Check
+  const guide = {
+    lebensmittel: 230 + 170 * (H.adults - 1) + 120 * H.kids,
+    drogerie: 35 + 20 * (H.persons - 1),
+    mobil: null, kinder: null,
+    essen: 0.05 * net, shopping: 0.05 * net, freizeit: 0.08 * net, sonstiges: 0.03 * net,
+  };
+  const cats = VAR_CATS.filter(c => !c.kidsOnly || H.kids > 0).map(c => {
+    const v = varVal(c), g = guide[c.key];
+    const over = g != null && v > g * 1.15 ? v - g : 0;
+    return { ...c, v, g, over };
+  });
+
+  // Fixkosten-Check
+  const checks = [];
+  const fx = k => fixedByCat[k] || 0;
+  if (net > 0) {
+    const ratio = (fixed + debtRates) / net;
+    if (ratio > 0.6) checks.push({ lvl: 'bad', t: `Fixkostenquote ${pct(ratio)}`, d: 'Mehr als 60 % deines Einkommens sind fest verplant. Ziel: unter 50 %, damit genug Luft für Alltag und Sparen bleibt.' });
+    else if (ratio > 0.5) checks.push({ lvl: 'warn', t: `Fixkostenquote ${pct(ratio)}`, d: 'Etwas über dem Richtwert von 50 %. Jeder gekündigte Vertrag wirkt jeden Monat.' });
+    else checks.push({ lvl: 'ok', t: `Fixkostenquote ${pct(ratio)}`, d: 'Unter 50 % – gute Basis.' });
+    const wq = fx('wohnen') / net;
+    if (wq > 0.35) checks.push({ id: 'wohnen', lvl: wq > 0.45 ? 'bad' : 'warn', t: `Wohnkosten bei ${pct(wq)} deines Einkommens`, d: 'Richtwert: höchstens 30–35 % vom Netto. Langfristig dein größter Hebel – z. B. beim nächsten Umzug, über Untervermietung oder einen günstigeren Energietarif.' });
+    else if (fx('wohnen') > 0) checks.push({ lvl: 'ok', t: `Wohnkosten im Rahmen (${pct(wq)})`, d: 'Unter 35 % vom Netto – sehr gut.' });
+    if (alimony > 0) checks.push({ lvl: 'info', t: `Unterhalt: ${eur(alimony)} pro Monat (${pct(alimony / net)})`, d: 'Unterhalt hat Vorrang und ist fest eingeplant – hier wird nicht gespart. Ändert sich dein Einkommen deutlich (nach oben oder unten), kann eine Neuberechnung nötig sein.' });
+    if (fx('energie') > 55 + 35 * (H.persons - 1)) checks.push({ id: 'strom', lvl: 'warn', t: `Strom & Gas: ${eur(fx('energie'))} pro Monat`, d: 'Wirkt hoch für deine Haushaltsgröße. Tarife vergleichen und Abschlag an den echten Verbrauch anpassen.' });
+    if (fx('kommunikation') > 45 + 15 * (H.persons - 1)) checks.push({ id: 'handy', lvl: 'warn', t: `Internet & Handy: ${eur(fx('kommunikation'))} pro Monat`, d: 'Alte Verträge sind oft deutlich teurer als aktuelle Angebote. Kündigen oder mit Kündigung drohen und neu verhandeln.' });
+    if (fx('abo') > 40) checks.push({ id: 'abo', lvl: 'warn', t: `Abos: ${eur(fx('abo'))} pro Monat = ${eur(fx('abo') * 12)} im Jahr`, d: 'Welche nutzt ihr wirklich jede Woche? Rotieren statt alles gleichzeitig abonnieren.' });
+    if (fx('versicherung') === 0) checks.push({ id: 'haftpflicht', lvl: 'bad', t: 'Keine Versicherungen angegeben', d: 'Eine private Haftpflichtversicherung ist die wichtigste Versicherung überhaupt und kostet meist nur wenige Euro im Monat.' });
+    else if (fx('versicherung') / net > 0.08) checks.push({ id: 'vers', lvl: 'warn', t: `Versicherungen bei ${pct(fx('versicherung') / net)} deines Einkommens`, d: 'Auf Doppelungen und unnötige Policen prüfen (z. B. Handy-, Brillen-, Reisegepäckversicherung).' });
+    if (fx('mobilitaet') / net > 0.15) checks.push({ id: 'mobil', lvl: 'warn', t: `Mobilität bei ${pct(fx('mobilitaet') / net)} deines Einkommens`, d: 'Auto-Kosten sind oft der zweitgrößte Posten. Lohnt sich ein günstigeres Fahrzeug, Carsharing oder ein ÖPNV-Abo?' });
+  }
+  const topFixed = [...s.fixed].filter(f => f.amount > 0).sort((a, b) => monthly(b) - monthly(a)).slice(0, 6);
+
+  // Score
+  const needsRatio = net > 0 ? needs / net : 1;
+  const sr = net > 0 ? saving / net : 0;
+  const score = {
+    spar: Math.round(clamp(sr / 0.2, 0, 1) * 30),
+    ef: Math.round(clamp(efHave / efTarget, 0, 1) * 25),
+    fix: Math.round(clamp((0.8 - needsRatio) / 0.3, 0, 1) * 25),
+    debt: expensiveTotal <= 0 ? 20 : Math.round(clamp(1 - expensiveTotal / ((net || 1) * 3), 0, 1) * 12),
+  };
+  score.total = score.spar + score.ef + score.fix + score.debt;
+
+  return {
+    H, married, net, incExtraY, fixed, fixedIrr, fixedByCat, alimony, debts, debtRates, debtTotal, expensive, expensiveTotal, expensiveRates,
+    basic, wants, needs, saving, unassigned, free, wantsCap, wantsBudget, taschengeld, puffer, saveTotal, gap,
+    efMonths, efReasons, monthlyNeed, efTarget, efHave, efGap, efCover, goals, goalsMonthly, phase, alloc, allocAufbau, phases,
+    cats, checks, topFixed, score, sr, needsRatio,
+    weekly: taschengeld * 12 / 52, hauptBleibt: fixed + debtRates + puffer,
+  };
+}
+
+/* ---------- UI-Bausteine ---------- */
+const field = (label, inner, cls = '') => `<div class="field ${cls}"><label>${label}</label>${inner}</div>`;
+const seg = (bind, opts, cur) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" class="${String(cur) === v ? 'on' : ''}" data-seg="${bind}" data-val="${v}" aria-pressed="${String(cur) === v}">${l}</button>`).join('')}</div>`;
+const sel = (attrs, opts, cur) => `<select ${attrs}>${opts.map(([v, l]) => `<option value="${v}" ${String(cur) === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+const money = (attrs, val, suffix = '€', ph = '0') => `<div class="money"><input type="text" inputmode="decimal" autocomplete="off" data-num ${attrs} value="${numIn(val)}" placeholder="${ph}" style="padding-right:${Math.round(20 + suffix.length * 7)}px"><span>${suffix}</span></div>`;
+const removeBtn = '<button type="button" class="icon-btn" data-remove aria-label="Entfernen" title="Entfernen">×</button>';
+const stepper = (bind, val) => `<div class="stepper"><button type="button" data-stepbind="${bind}" data-delta="-1" aria-label="weniger">−</button><b>${val}</b><button type="button" data-stepbind="${bind}" data-delta="1" aria-label="mehr">+</button></div>`;
+
+function rowMoney(list, it) {
+  return `<div class="row r-money" data-list="${list}" data-id="${it.id}">
+    <input type="text" class="r-name" data-field="name" value="${esc(it.name)}" placeholder="Bezeichnung" aria-label="Bezeichnung">
+    ${money('data-field="amount" aria-label="Betrag"', it.amount)}
+    ${sel('data-field="interval" aria-label="Intervall"', INTERVALS, it.interval)}
+    ${removeBtn}
+  </div>`;
+}
+function rowDebt(it) {
+  return `<div class="row r-debt" data-list="debts" data-id="${it.id}">
+    <input type="text" class="r-name" data-field="name" value="${esc(it.name)}" placeholder="z. B. Ratenkredit" aria-label="Bezeichnung">
+    ${money('data-field="rest" aria-label="Restschuld"', it.rest)}
+    ${money('data-field="interest" aria-label="Zinssatz pro Jahr"', it.interest, '% Zins')}
+    ${money('data-field="rate" aria-label="Monatsrate"', it.rate, '€ Rate')}
+    ${removeBtn}
+  </div>`;
+}
+function rowGoal(it) {
+  return `<div class="row r-goal" data-list="goals" data-id="${it.id}">
+    <input type="text" class="r-name" data-field="name" value="${esc(it.name)}" placeholder="z. B. Urlaub" aria-label="Sparziel">
+    ${money('data-field="amount" aria-label="Betrag"', it.amount)}
+    ${money('data-field="months" aria-label="In wie vielen Monaten"', it.months, 'Mon.', '12')}
+    ${removeBtn}
+  </div>`;
+}
+const chip = (list, preset, label) => `<button type="button" class="chip" data-add="${list}" data-preset="${esc(JSON.stringify(preset))}">+ ${label}</button>`;
+
+/* ---------- Wizard ---------- */
+const STEP_RENDER = {
+  profil: () => {
+    const P = S.profile, H = household(P);
+    const hhTxt = `${H.persons} ${H.persons === 1 ? 'Person' : 'Personen'} im Haushalt` + (H.kids ? ` · ${H.adults} Erw. + ${H.kids} ${H.kids === 1 ? 'Kind' : 'Kinder'}` : '');
+    return `
+    ${!S.completed ? `<div class="intro"><b>In ca. 10 Minuten zu deinem Finanzplan.</b>Halte am besten deine Kontoauszüge der letzten Monate bereit. Je ehrlicher die Zahlen, desto hilfreicher die Auswertung. Alles bleibt lokal auf deinem Gerät.</div>` : ''}
+    <div class="grid2">
+      ${field('Dein Name', `<input type="text" data-bind="profile.name" value="${esc(P.name)}" placeholder="z. B. Alex" autocomplete="given-name">`)}
+      ${field('Alter<span class="opt">optional</span>', `<input type="text" inputmode="numeric" data-num data-bind="profile.age" value="${numIn(P.age)}" placeholder="z. B. 28">`)}
+    </div>
+    ${field('Beziehung', seg('profile.rel', [['allein', 'Alleinstehend'], ['partner', 'In Partnerschaft'], ['verheiratet', 'Verheiratet']], P.rel))}
+    ${P.rel !== 'allein' ? field('Wie organisiert ihr eure Finanzen?', seg('profile.fin', [['gemeinsam', 'Gemeinsame Kasse'], ['getrennt', 'Getrennt – ich plane nur meinen Teil']], P.fin)) : ''}
+    <div class="grid2">
+      ${field('Kinder im eigenen Haushalt', stepper('profile.kids', P.kids || 0))}
+      ${field('Beschäftigung', sel('data-bind="profile.job"', JOBS, P.job))}
+    </div>
+    <div class="grid2">
+      ${field('Zahlst du Unterhalt?<span class="opt">z. B. für Kinder aus früherer Beziehung</span>', seg('profile.payAlimony', [['nein', 'Nein'], ['ja', 'Ja']], P.payAlimony))}
+      ${field('Erhältst du Unterhalt?', seg('profile.getAlimony', [['nein', 'Nein'], ['ja', 'Ja']], P.getAlimony))}
+    </div>
+    <div class="hh"><span>${hhTxt}</span>${P.payAlimony === 'ja' ? '<span>Unterhalt wird als Fixkosten berücksichtigt</span>' : ''}</div>
+    ${P.rel !== 'allein' && P.fin === 'getrennt' ? '<div class="callout info">Trag in den nächsten Schritten nur <b>dein</b> Einkommen und <b>deinen Anteil</b> an gemeinsamen Kosten (z. B. halbe Miete) ein.</div>' : ''}
+    ${P.rel !== 'allein' && P.fin === 'gemeinsam' ? '<div class="callout info">Trag eure <b>gemeinsamen</b> Einnahmen und Ausgaben ein. Wir legen dir im nächsten Schritt eine Zeile für das Gehalt deines Partners bzw. deiner Partnerin an.</div>' : ''}`;
+  },
+
+  einnahmen: () => `
+    <div class="rows">${S.income.map(i => rowMoney('income', i)).join('')}</div>
+    <div class="chips">
+      ${chip('income', { name: 'Nettogehalt Partner:in', interval: 'm' }, 'Partner:in')}
+      ${chip('income', { name: 'Nebenjob / Minijob', interval: 'm' }, 'Nebenjob')}
+      ${chip('income', { name: 'Kindergeld', interval: 'm' }, 'Kindergeld')}
+      ${chip('income', { name: 'Unterhalt (erhalten)', interval: 'm' }, 'Unterhalt erhalten')}
+      ${chip('income', { name: 'Weihnachtsgeld / 13. Gehalt', interval: 'y' }, 'Weihnachtsgeld (jährlich)')}
+      ${chip('income', { name: 'Urlaubsgeld', interval: 'y' }, 'Urlaubsgeld (jährlich)')}
+      ${chip('income', { name: 'Sonstige Einnahme', interval: 'm' }, 'Sonstiges')}
+    </div>
+    <div class="callout info"><b>Tipp:</b> Dein Plan basiert auf den <b>monatlichen</b> Einnahmen. Jährliche Sonderzahlungen wie Weihnachtsgeld behandeln wir separat – sie sind ein Bonus, kein Budget.</div>`,
+
+  fixkosten: () => `
+    <div class="rows">${S.fixed.map(f => rowMoney('fixed', f)).join('')}</div>
+    <div class="chips">${FIXED_CHIPS.map(c => chip('fixed', c, c.name)).join('')}</div>
+    <div class="callout info"><b>Kredite &amp; Finanzierungen</b> (Auto, Ratenkauf, Dispo …) trägst du im Schritt „Vermögen &amp; Schulden“ ein – dort berechnen wir, wann sie abbezahlt sind. Bestehende Sparpläne gehören ebenfalls dorthin.</div>`,
+
+  alltag: () => {
+    const H = household();
+    const grp = type => VAR_CATS.filter(c => c.type === type && (!c.kidsOnly || H.kids > 0)).map(c => `
+      <div class="var-item"><label><span class="dot" style="background:var(${type === 'basic' ? '--grund' : '--tasch'})"></span>${c.name}</label>
+      ${money(`data-bind="variable.${c.key}" aria-label="${c.name}"`, S.variable[c.key], '€ / Monat')}</div>`).join('');
+    return `
+      ${field('Wie sicher sind diese Zahlen?', seg('varSource', [['schaetzung', 'Grob geschätzt'], ['auszug', 'Aus Kontoauszügen ermittelt']], S.varSource))}
+      <div class="group-title"><h3>Grundbedarf</h3><span class="hint">brauchst du zum Leben</span></div>
+      <div class="var-grid">${grp('basic')}</div>
+      <div class="group-title"><h3>Lifestyle</h3><span class="hint">schön, aber verhandelbar</span></div>
+      <div class="var-grid">${grp('wants')}</div>
+      <div class="callout info"><b>Ehrlich bleiben:</b> Die meisten unterschätzen diesen Bereich deutlich. Wenn du unsicher bist, schätze lieber etwas höher – oder rechne einen typischen Wochenbetrag × 4,3.</div>`;
+  },
+
+  vermoegen: () => `
+    <div class="grid2">
+      ${field('Guthaben Girokonto (heute)', money('data-bind="assets.giro"', S.assets.giro))}
+      ${field('Tagesgeld / Notgroschen', money('data-bind="assets.tagesgeld"', S.assets.tagesgeld))}
+      ${field('Depot / ETFs / Aktien', money('data-bind="assets.depot"', S.assets.depot))}
+      ${field('Sparst du schon? Betrag pro Monat', money('data-bind="assets.saving"', S.assets.saving, '€ / Monat'))}
+    </div>
+    <div class="group-title"><h3>Schulden &amp; Finanzierungen</h3><span class="hint">Dispo, Kreditkarte, Ratenkäufe, Auto …</span></div>
+    ${S.debts.length ? `<div class="row r-debt row-head"><span>Bezeichnung</span><span>Restschuld</span><span>Zins p. a.</span><span>Rate / Monat</span><span></span></div>` : ''}
+    <div class="rows">${S.debts.map(rowDebt).join('')}</div>
+    <div class="chips">
+      ${chip('debts', { name: 'Dispokredit', interest: 12, rate: 0 }, 'Dispo')}
+      ${chip('debts', { name: 'Kreditkarte', interest: 16 }, 'Kreditkarte')}
+      ${chip('debts', { name: 'Ratenkredit', interest: 7 }, 'Ratenkredit')}
+      ${chip('debts', { name: 'Autofinanzierung', interest: 4 }, 'Autofinanzierung')}
+      ${chip('debts', { name: 'Ratenkauf / Buy now pay later', interest: 10 }, 'Ratenkauf')}
+      ${chip('debts', { name: 'BAföG / Studienkredit', interest: 0 }, 'BAföG')}
+    </div>
+    <p class="hint" style="margin-top:8px">${S.debts.length ? 'Restschuld und Zins findest du im Kreditvertrag oder Online-Banking. Ohne Monatsrate (z. B. Dispo) planen wir die Tilgung aus deiner Sparrate.' : 'Keine Schulden? Perfekt – einfach weiter.'}</p>`,
+
+  ziele: () => `
+    ${S.goals.length ? `<div class="row r-goal row-head"><span>Sparziel</span><span>Betrag</span><span>in Monaten</span><span></span></div>` : ''}
+    <div class="rows">${S.goals.map(rowGoal).join('')}</div>
+    <div class="chips">
+      ${chip('goals', { name: 'Urlaub', months: 12 }, 'Urlaub')}
+      ${chip('goals', { name: 'Neues Auto', months: 36 }, 'Auto')}
+      ${chip('goals', { name: 'Umzug / Kaution', months: 12 }, 'Umzug')}
+      ${chip('goals', { name: 'Neuer Laptop / Handy', months: 10 }, 'Technik')}
+      ${chip('goals', { name: 'Hochzeit', months: 24 }, 'Hochzeit')}
+      ${chip('goals', { name: 'Weiterbildung', months: 12 }, 'Weiterbildung')}
+    </div>
+    <div class="callout info">Kurz- und mittelfristige Ziele (bis ca. 5 Jahre) sparst du auf dem <b>Tagesgeld</b> an – getrennt vom Notgroschen, am besten in einem Unterkonto. Langfristiges gehört ins <b>Depot</b>.</div>`,
+};
+
+/* ---------- Install (PWA) ---------- */
+let installEvt = null;
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; render(); });
+window.addEventListener('appinstalled', () => { installEvt = null; render(); });
+function showInstallHelp() {
+  const local = location.protocol === 'file:';
+  $('#dlgBody').innerHTML = `
+    <h3>Als App auf dem Homescreen</h3>
+    ${local ? '<div class="callout warn">Du hast die Datei gerade direkt vom Computer geöffnet. Zum Installieren muss das Cockpit über eine Web-Adresse (https://…) aufgerufen werden – z. B. nach dem Hochladen auf GitHub Pages oder Netlify.</div>' : ''}
+    <p class="small muted"><b>iPhone / iPad (Safari)</b></p>
+    <ol><li>Unten auf das <b>Teilen</b>-Symbol (Quadrat mit Pfeil) tippen</li><li><b>„Zum Home-Bildschirm“</b> wählen</li><li>„Hinzufügen“ – fertig</li></ol>
+    <p class="small muted"><b>Android (Chrome)</b></p>
+    <ol><li>Menü <b>⋮</b> oben rechts öffnen</li><li><b>„App installieren“</b> bzw. „Zum Startbildschirm hinzufügen“</li></ol>
+    <p class="small muted"><b>Computer (Chrome / Edge)</b></p>
+    <ol><li>Install-Symbol rechts in der Adressleiste anklicken</li></ol>
+    <div class="callout info">Die installierte App speichert ihre Daten getrennt vom Browser. Am besten nach dem Installieren einmal die Daten per <b>Export</b> sichern und in der App per <b>Import</b> laden.</div>
+    <div style="text-align:right"><button class="btn primary" data-act="close-dlg">Verstanden</button></div>`;
+  $('#dlg').showModal();
+}
+
+function renderActions() {
+  const dash = S.view === 'dash' && S.completed;
+  const canInstall = !isStandalone();
+  $('#actions').innerHTML = `
+    ${dash ? '<button class="btn" data-act="edit">✎<span class="btn-label"> Daten bearbeiten</span></button>' : (S.completed ? '<button class="btn" data-act="dash" style="white-space:nowrap">Auswertung →</button>' : '')}
+    <details class="menu"><summary aria-label="Menü">⋯</summary><div class="menu-pop">
+      ${canInstall ? '<button data-act="install">📲 Als App installieren</button><hr>' : ''}
+      <button data-act="export">Daten exportieren (Backup)</button>
+      <button data-act="import">Daten importieren</button>
+      ${dash ? '<button data-act="print">Drucken / als PDF</button>' : ''}
+      <hr><button data-act="reset" class="danger">Alles zurücksetzen</button>
+    </div></details>`;
+}
+
+function renderWizard() {
+  if (S.step > 0) ensurePresets();
+  const st = STEPS[S.step];
+  const maxS = S.completed ? STEPS.length - 1 : S.maxStep;
+  $('#view').innerHTML = `
+  <div class="wiz">
+    <section class="card">
+      <ol class="steps">${STEPS.map((x, i) => `<li class="${i < S.step ? 'done' : ''} ${i === S.step ? 'active' : ''}"><button type="button" data-goto="${i}" ${i > maxS ? 'disabled' : ''}><span class="num">${i < S.step ? '✓' : i + 1}</span><span>${x.title}</span></button></li>`).join('')}</ol>
+      <div class="progress"><i style="width:${((S.step + 1) / STEPS.length) * 100}%"></i></div>
+      <div class="step-head"><h2>${st.title}</h2><p>${st.sub}</p></div>
+      <div id="stepBody">${STEP_RENDER[st.key]()}</div>
+      <div class="wiz-foot">
+        <button type="button" class="btn ghost" data-act="back" ${S.step === 0 ? 'style="visibility:hidden"' : ''}>← Zurück</button>
+        <div class="foot-mid"><span class="err" id="err"></span><span class="foot-rest" id="footRest"></span></div>
+        <button type="button" class="btn primary lg" data-act="next">${S.step === STEPS.length - 1 ? 'Auswertung →' : 'Weiter →'}</button>
+      </div>
+    </section>
+    <aside class="card side" id="summary"></aside>
+  </div>`;
+  const stl = $('.steps'), act = stl && stl.querySelector('.active');
+  if (act && stl.scrollWidth > stl.clientWidth) stl.scrollLeft = act.getBoundingClientRect().left - stl.getBoundingClientRect().left + stl.scrollLeft - 16;
+  updateSummary();
+}
+
+function updateSummary() {
+  const el = $('#summary'); if (!el) return;
+  const a = analyze(S);
+  const rest = a.unassigned;
+  const tot = Math.max(a.net, a.fixed + a.debtRates + a.basic + a.wants + a.saving, 1);
+  const w = v => (Math.max(0, v) / tot * 100).toFixed(2) + '%';
+  el.innerHTML = `
+    <p class="eyebrow" style="margin-bottom:12px">Live-Überblick / Monat</p>
+    <div class="stack" style="height:14px;margin-bottom:14px">
+      <div class="s c-fix" style="width:${w(a.fixed + a.debtRates)}"></div>
+      <div class="s c-grund" style="width:${w(a.basic)}"></div>
+      <div class="s c-life" style="width:${w(a.wants)}"></div>
+      <div class="s c-spar" style="width:${w(a.saving)}"></div>
+    </div>
+    <div class="sum-row"><span>Einnahmen</span><b>${eur(a.net)}</b></div>
+    <div class="sum-row"><span><span class="dot" style="background:var(--haupt)"></span> Fixkosten</span><span>− ${eur(a.fixed)}</span></div>
+    ${a.debtRates ? `<div class="sum-row"><span><span class="dot" style="background:var(--haupt)"></span> Kreditraten</span><span>− ${eur(a.debtRates)}</span></div>` : ''}
+    <div class="sum-row"><span><span class="dot" style="background:var(--grund)"></span> Grundbedarf</span><span>− ${eur(a.basic)}</span></div>
+    <div class="sum-row"><span><span class="dot" style="background:var(--tasch)"></span> Lifestyle</span><span>− ${eur(a.wants)}</span></div>
+    ${a.saving ? `<div class="sum-row"><span><span class="dot" style="background:var(--tages)"></span> Bereits gespart</span><span>− ${eur(a.saving)}</span></div>` : ''}
+    <div class="sum-row total"><span>${rest >= 0 ? 'Nicht zugeordnet' : 'Fehlbetrag'}</span><span class="${rest >= 0 ? 'pos' : 'neg'}">${eur(rest)}</span></div>
+    ${a.incExtraY ? `<p class="hint" style="margin-top:8px">+ ${eur(a.incExtraY)} Sonderzahlungen pro Jahr</p>` : ''}
+    <p class="hint" style="margin-top:12px">${rest > 50 ? 'Geld, das jeden Monat übrig sein müsste. Landet es nicht auf einem Sparkonto, versickert es meist unbemerkt.' : rest < -10 ? 'Laut deinen Angaben gibst du mehr aus, als reinkommt. Prüf die Werte – oder wächst gerade dein Dispo?' : 'Trag deine Zahlen ein – die Summe aktualisiert sich live.'}</p>`;
+  const fr = $('#footRest');
+  if (fr && !$('#err').textContent) fr.innerHTML = S.step === 0 ? '' : `${rest >= 0 ? 'Nicht zugeordnet' : 'Fehlbetrag'}<b class="${rest >= 0 ? 'pos' : 'neg'}">${eur(rest)}</b>`;
+}
+
+function validate() {
+  if (S.step === 0 && !String(S.profile.name).trim()) return 'Bitte gib deinen Namen ein.';
+  if (S.step === 1 && analyze(S).net <= 0) return 'Bitte trage mindestens eine monatliche Einnahme ein.';
+  return '';
+}
+
+/* ---------- Aufgaben ---------- */
+function transfers(a) {
+  const tg = a.alloc.tgEF + a.alloc.tgGoal;
+  const list = [];
+  if (a.H.adults > 1 && a.wantsBudget > 0) {
+    const grund = a.taschengeld - a.wantsBudget, each = Math.floor(a.wantsBudget / 10) * 5;
+    list.push({ to: 'Gemeinsames Haushaltskonto / Karte (Grundbedarf)', amt: grund, c: '--grund' });
+    list.push({ to: 'Taschengeldkonto Person 1', amt: each, c: '--tasch' });
+    list.push({ to: 'Taschengeldkonto Person 2', amt: a.wantsBudget - each, c: '--tasch' });
+  } else list.push({ to: 'Taschengeldkonto', amt: a.taschengeld, c: '--tasch' });
+  list.push({ to: 'Tagesgeld (Notgroschen' + (a.alloc.tgGoal > 0 ? ' & Sparziele' : '') + ')', amt: tg, c: '--tages' });
+  list.push({ to: 'Depot / Sparplan (z. B. Trade Republic)', amt: a.alloc.depot, c: '--depot' });
+  list.push({ to: 'Sondertilgung ' + (a.expensive[0] ? '„' + esc(a.expensive[0].name) + '“' : ''), amt: a.alloc.tilg, c: '--debt' });
+  return list;
+}
+
+function buildTasks(a) {
+  const T = [];
+  const add = (phase, id, title, detail) => T.push({ phase, id, title, detail });
+  const chk = id => a.checks.find(c => c.id === id);
+  const P = S.profile, H = a.H;
+  const singleParent = P.rel === 'allein' && H.kids > 0;
+
+  // Diese Woche
+  if (a.phase === 'defizit') add('jetzt', 'defizit', a.gap > 0 ? `Lücke von ${eur(a.gap)} pro Monat schließen` : 'Monatlichen Spielraum schaffen',
+    'Geh deine Fixkosten von oben nach unten durch: Was lässt sich kündigen, wechseln oder neu verhandeln? Parallel Einnahmen prüfen: Gehaltsgespräch, Nebenjob, Anspruch auf Wohngeld oder Kinderzuschlag.');
+  if (S.varSource === 'schaetzung') add('jetzt', 'auszuege', 'Kontoauszüge der letzten 3 Monate auswerten',
+    'Ordne jede Ausgabe einer Kategorie zu und trage die echten Durchschnittswerte über „Daten bearbeiten“ ein. Geschätzte Werte liegen oft deutlich unter den tatsächlichen – vor allem bei Essen gehen, Lieferdiensten und Online-Shopping.');
+  if (a.debts.some(d => /dispo/i.test(d.name) && d.rest > 0)) add('jetzt', 'dispo', 'Dispo ausgleichen – höchste Priorität',
+    'Dispozinsen gehören zu den teuersten Krediten überhaupt. Wird er dauerhaft genutzt: in einen günstigeren Ratenkredit umschulden und den Dispo-Rahmen danach senken lassen.');
+  if ((a.fixedByCat.abo || 0) > 0) add('jetzt', 'abos', 'Alle Abos auflisten und mindestens eins kündigen',
+    `Aktuell ${eur(a.fixedByCat.abo)} pro Monat = <b>${eur(a.fixedByCat.abo * 12)} im Jahr</b>. Denk auch an App-Store-, Google-Play- und PayPal-Abbuchungen.`);
+  add('jetzt', 'konto-tasch', H.adults > 1 ? 'Taschengeldkonten eröffnen – eins pro Person' : 'Taschengeldkonto eröffnen',
+    H.adults > 1 ? `Bewährtes Paar-Modell: Das gemeinsame Konto ist euer Hauptkonto, der Grundbedarf läuft über eine gemeinsame Karte, und jede:r bekommt ein eigenes Taschengeldkonto mit <b>je ca. ${eur(a.wantsBudget / 2)}</b> Lifestyle-Budget – ohne Rechtfertigung, was davon gekauft wird.`
+      : 'Ein kostenloses zweites Girokonto oder Unterkonto mit eigener Karte. Ab sofort zahlst du <b>alles Variable</b> – Einkauf, Essen, Shopping, Freizeit – nur noch damit. Die Karte des Hauptkontos bleibt zu Hause.');
+
+  // Diesen Monat
+  if (a.efHave <= 0) add('monat', 'konto-tages', 'Tagesgeldkonto für den Notgroschen eröffnen',
+    'Auf gesetzliche Einlagensicherung (EU: 100.000 € pro Person und Bank) und tägliche Verfügbarkeit achten. Bewusst nicht als Unterkonto des Alltagskontos – damit du nicht „mal eben“ zugreifst.');
+  if (S.assets.depot <= 0 && a.allocAufbau.depot > 0 && a.phase !== 'defizit') add('monat', 'konto-depot', 'Depot für den langfristigen Vermögensaufbau eröffnen',
+    'Zum Beispiel bei einem Neobroker wie Trade Republic oder einer günstigen Direktbank. Wichtig: keine Depotgebühren und kostenlose Sparpläne.');
+  const tr = transfers(a).filter(t => t.amt > 0).map(t => `<li><b>${eur(t.amt)}</b> → ${t.to}</li>`).join('');
+  if (tr) add('monat', 'dauerauftrag', 'Daueraufträge einrichten – einen Tag nach Gehaltseingang', `Zuerst sparen, dann ausgeben. Automatisch, damit du nicht jeden Monat neu entscheiden musst:<ul>${tr}</ul>`);
+  if (a.alimony > 0) add('monat', 'unterhalt', 'Unterhalt als eigenen Dauerauftrag zum Monatsanfang',
+    'Pünktlich und automatisch vom Hauptkonto – das schützt vor Ärger und Rückständen. Belege aufheben. Steuerlich: Ehegattenunterhalt kann über das Realsplitting absetzbar sein, Kindesunterhalt nicht – im Zweifel kurz mit Lohnsteuerhilfe oder Steuerberatung klären.');
+  if (a.alloc.depot > 0) add('monat', 'sparplan', `ETF-Sparplan über ${eur(a.alloc.depot)} pro Monat einrichten`,
+    'Für den Anfang reicht ein breit gestreuter, kostengünstiger Index-ETF (z. B. auf einen Welt-Index). Ausführung ein paar Tage nach dem Dauerauftrag. Keine Einzelaktien-Experimente mit dem Grundstock.');
+  else if (a.phase !== 'defizit' && a.allocAufbau.depot > 0) add('quartal', 'sparplan-spaeter', `ETF-Sparplan starten, sobald ${a.phase === 'schulden' ? 'die teuren Schulden getilgt sind' : 'der Notgroschen voll ist'}`,
+    `Geplante Rate dann: ca. <b>${eur(a.allocAufbau.depot)}</b> pro Monat.`);
+  if (a.allocAufbau.depot > 0 && a.phase !== 'defizit') add('monat', 'freistellung', 'Freistellungsauftrag beim Broker einrichten',
+    `Kapitalerträge bis zum Sparerpauschbetrag bleiben steuerfrei – aber nur mit Freistellungsauftrag. ${a.married ? 'Als Ehepaar: <b>2.000 € pro Jahr</b> gemeinsam.' : 'Pro Person: <b>1.000 € pro Jahr</b>.'}`);
+  if (a.expensive.length && a.alloc.tilg > 0) {
+    const d = a.expensive[0];
+    add('monat', 'tilgung', `Sondertilgung: ${eur(a.alloc.tilg)} pro Monat auf „${esc(d.name)}“`,
+      `Lawinen-Methode: Immer zuerst den Kredit mit dem höchsten Zins (${String(d.interest).replace('.', ',')} %) tilgen, alle anderen nur mit der Mindestrate bedienen. Prüfe, ob Sondertilgungen kostenlos möglich sind – sonst kann sich eine Umschuldung lohnen.`);
+  }
+  if (chk('haftpflicht')) add('monat', 'haftpflicht', 'Private Haftpflichtversicherung prüfen', chk('haftpflicht').d + ' Falls schon vorhanden: in den Fixkosten nachtragen.');
+  if (chk('strom')) add('monat', 'strom', 'Strom- & Gastarif vergleichen', chk('strom').d);
+  if (chk('handy')) add('monat', 'handy', 'Handy- & Internetvertrag neu verhandeln', chk('handy').d);
+  if (a.fixedIrr > 0) add('monat', 'jahreskosten', `Jahreskosten-Rücklage: ${eur(a.fixedIrr)} pro Monat`,
+    'Jährliche und vierteljährliche Zahlungen sind als Monatsanteil in deinen Fixkosten eingerechnet. Dieser Anteil bleibt jeden Monat auf dem Hauptkonto (oder in einem Unterkonto „Jahreskosten“), damit die Abbuchung keinen Engpass verursacht.');
+
+  // Nächste 3 Monate
+  a.cats.filter(c => c.over > 0).sort((x, y) => y.over - x.over).slice(0, 3).forEach(c =>
+    add('quartal', 'kat-' + c.key, `${c.name}: ca. ${eur(c.over)} pro Monat einsparen`, (TIPS[c.key] || '') + ` Das sind <b>${eur(c.over * 12)} im Jahr</b>.`));
+  if (chk('wohnen')) add('quartal', 'wohnen', 'Wohnkosten-Strategie überlegen', chk('wohnen').d);
+  if (chk('vers')) add('quartal', 'vers', 'Versicherungen auf Doppelungen prüfen', chk('vers').d);
+  if (chk('mobil')) add('quartal', 'mobil', 'Mobilitätskosten durchrechnen', chk('mobil').d);
+  if (H.kids > 0 || a.alimony > 0 || (a.married && H.adults > 1)) add('quartal', 'absicherung', 'Familie absichern: Risikoleben & Berufsunfähigkeit prüfen',
+    'Wenn andere von deinem Einkommen abhängen (Partner:in, Kinder, Unterhaltsberechtigte), sollte es abgesichert sein. Eine Risikolebensversicherung ist meist günstig; die BU sichert deine Arbeitskraft. Vorher unabhängig beraten lassen.');
+  if (singleParent) add('quartal', 'alleinerziehend', 'Ansprüche als Alleinerziehende:r prüfen',
+    'Steuerklasse II (Entlastungsbetrag für Alleinerziehende), Unterhaltsvorschuss falls kein Unterhalt kommt, Kinderzuschlag und Wohngeld – oft werden Ansprüche verschenkt.');
+  if (a.phase === 'aufbau' || a.phase === 'notgroschen') a.goals.forEach(g =>
+    add('quartal', 'ziel-' + g.id, `Sparziel „${esc(g.name)}“: ${eur(g.amount / Math.max(1, g.months || 12))} pro Monat`, 'Eigenes Unterkonto beim Tagesgeld anlegen, damit Notgroschen und Sparziel nicht vermischt werden.'));
+  else if (a.goals.length) add('quartal', 'ziele-pause', 'Sparziele bewusst pausieren', 'Erst Spielraum schaffen bzw. teure Schulden tilgen – danach fließt Geld in deine Sparziele. Das ist kein Verzicht, sondern die richtige Reihenfolge.');
+  if (a.incExtraY > 0) add('quartal', 'sonder', 'Regel für Sonderzahlungen festlegen',
+    `Bei ca. ${eur(a.incExtraY)} pro Jahr extra: <b>mindestens 50 %</b> direkt auf Tagesgeld, Depot oder in die Sondertilgung, den Rest bewusst genießen.`);
+  if (H.kids > 0 && a.phase === 'aufbau') add('quartal', 'kinderdepot', 'Optional: kleinen Sparplan für die Kinder starten',
+    'Erst wenn dein eigener Notgroschen steht. Schon 25–50 € im Monat ergeben über 18 Jahre einen spürbaren Startbetrag.');
+
+  // Routinen
+  add('routine', 'woche', `Wöchentlicher 5-Minuten-Check: max. ${eur(a.weekly)} pro Woche`,
+    'Einmal pro Woche den Stand des Taschengeldkontos ansehen. So merkst du früh, wenn es eng wird – nicht erst am Monatsende.');
+  add('routine', 'monatsabschluss', 'Monatsabschluss: Kontostände im Cockpit aktualisieren', 'Tagesgeld- und Depotstand eintragen, Fortschritt ansehen, Aufgaben abhaken.');
+  if (a.debts.some(d => d.rest > 0)) add('routine', 'freiwerden', 'Kredit abbezahlt? Rate sofort umleiten', 'Sobald eine Finanzierung ausläuft, die frei gewordene Rate im selben Monat per Dauerauftrag verteilen (Vorschlag im Schulden-Fahrplan) – sonst verschwindet sie im Alltag.');
+  add('routine', '24h', '24-Stunden-Regel für Spontankäufe über 50 €', 'Erst auf die Wunschliste, einen Tag später entscheiden. Viele Käufe erledigen sich von selbst.');
+  add('routine', 'erhoehung', 'Gehaltserhöhung? Mindestens die Hälfte direkt sparen', 'Dauerauftrag bzw. Sparplan im selben Monat erhöhen – bevor sich der Lebensstil anpasst.');
+  add('routine', 'jahr', 'Einmal im Jahr: Verträge & Fixkosten durchgehen', 'Strom, Gas, Handy, Internet, Versicherungen, Kfz – Wechsel und Kündigungen bringen oft mehrere hundert Euro im Jahr.');
+  return T;
+}
+
+/* ---------- Charts ---------- */
+function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v))); const m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+function shortEur(v) { if (v >= 1e6) return (v / 1e6).toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' Mio €'; if (v >= 1000) return (Math.round(v / 100) / 10).toLocaleString('de-DE') + ' Tsd €'; return Math.round(v) + ' €'; }
+function chartSvg({ lines, xMax, xStep, xFmt, marks = [] }) {
+  const W = 680, H = 250, pl = 66, pr = 18, pt = 12, pb = 26;
+  const top = niceMax(Math.max(100, ...lines.flatMap(l => l.pts.map(p => p[1]))));
+  xMax = Math.max(1, xMax);
+  const x = v => pl + (W - pl - pr) * (v / xMax), y = v => pt + (H - pt - pb) * (1 - v / top);
+  const path = pts => pts.map((p, i) => `${i ? 'L' : 'M'}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
+  let g = '';
+  for (let k = 0; k <= 4; k++) { const v = top * k / 4, yy = y(v).toFixed(1); g += `<line x1="${pl}" x2="${W - pr}" y1="${yy}" y2="${yy}" stroke="var(--border)"/><text x="${pl - 8}" y="${+yy + 4}" text-anchor="end">${shortEur(v)}</text>`; }
+  for (let v = 0; v <= xMax + 0.001; v += xStep) g += `<text x="${x(v).toFixed(1)}" y="${H - 6}" text-anchor="${v === 0 ? 'start' : 'middle'}">${xFmt(v)}</text>`;
+  const ls = lines.map(l => {
+    if (!l.pts.length) return '';
+    const p = path(l.pts), last = l.pts[l.pts.length - 1], first = l.pts[0];
+    return (l.fill ? `<path d="${p}L${x(last[0]).toFixed(1)},${y(0)}L${x(first[0]).toFixed(1)},${y(0)}Z" fill="${l.color}" opacity=".14"/>` : '') +
+      `<path d="${p}" fill="none" stroke="${l.color}" stroke-width="${l.w || 2.5}" ${l.dash ? 'stroke-dasharray="5 4"' : ''} stroke-linejoin="round"/>`;
+  }).join('');
+  const ms = marks.map(m => `<circle cx="${x(m[0]).toFixed(1)}" cy="${y(m[1]).toFixed(1)}" r="5" fill="var(--surface)" stroke="${m[2]}" stroke-width="2.5"><title>${esc(m[3] || '')}</title></circle>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}${ls}${ms}</svg>`;
+}
+
+/* ---------- ETF-Projektion ---------- */
+function etfSeries(start, rate, ret, years) {
+  const r = Math.pow(1 + ret / 100, 1 / 12) - 1;
+  let v = start, paid = start;
+  const pts = [{ y: 0, v, paid }];
+  for (let m = 1; m <= years * 12; m++) { v = v * (1 + r) + rate; paid += rate; if (m % 12 === 0) pts.push({ y: m / 12, v, paid }); }
+  return pts;
+}
+const etfDefault = () => (A && A.allocAufbau.depot > 0 ? A.allocAufbau.depot : 50);
+function renderEtf() {
+  if (!$('#etfChart')) return;
+  const rate = S.etf.rate ?? etfDefault();
+  const pts = etfSeries(S.assets.depot || 0, rate, S.etf.ret, S.etf.years);
+  const last = pts[pts.length - 1];
+  $('#etfChart').innerHTML = chartSvg({
+    lines: [
+      { pts: pts.map(p => [p.y, p.v]), color: 'var(--depot)', fill: true },
+      { pts: pts.map(p => [p.y, p.paid]), color: 'var(--grund)', dash: true, w: 1.5 },
+    ],
+    xMax: S.etf.years, xStep: S.etf.years > 30 ? 10 : 5, xFmt: v => (v ? v + ' J.' : 'heute'),
+  });
+  $('#etfOut').innerHTML = `
+    <div><span>Depotwert nach ${S.etf.years} Jahren</span><b style="color:var(--depot)">${eur(last.v)}</b></div>
+    <div><span>Davon selbst eingezahlt</span><b>${eur(last.paid)}</b></div>
+    <div><span>Zinseszins-Effekt</span><b class="pos">+ ${eur(last.v - last.paid)}</b></div>`;
+  $('#etfRateL').textContent = eur(rate);
+  $('#etfRetL').textContent = String(S.etf.ret).replace('.', ',') + ' %';
+  $('#etfYearsL').textContent = S.etf.years + ' Jahre';
+}
+
+/* ---------- Schulden-Fahrplan ---------- */
+function renderDebt() {
+  const el = $('#debtOut'); if (!el) return;
+  const a = A;
+  const debts = a.debts.filter(d => d.rest > 0);
+  const extra = S.debtSim.extra ?? a.alloc.tilg;
+  const roll = !!S.debtSim.roll;
+  const base = simDebts(debts, 0, false);
+  const plan = simDebts(debts, extra, roll);
+  $('#dExtraL').textContent = eur(extra);
+
+  const totalRates = sum(debts.map(d => d.rate));
+  const paidList = plan.ds.filter(d => d.paid != null).sort((x, y) => x.paid - y.paid);
+  const open = plan.ds.filter(d => d.paid == null);
+  const xMax = Math.max(12, plan.series.length - 1, base.done ? base.series.length - 1 : Math.min(base.series.length - 1, 360));
+  const baseSeries = base.series.slice(0, xMax + 1);
+  const xStep = xMax <= 36 ? 6 : xMax <= 84 ? 12 : xMax <= 180 ? 24 : 60;
+  const yearLbl = m => (m === 0 ? 'heute' : (m % 12 === 0 && xStep >= 12 ? String(dateAt(m).getFullYear()) : addMonths(m)));
+
+  $('#debtChart').innerHTML = chartSvg({
+    lines: [
+      { pts: baseSeries.map((v, i) => [i, v]), color: 'var(--grund)', dash: true, w: 1.5 },
+      { pts: plan.series.map((v, i) => [i, v]), color: 'var(--debt)', fill: true },
+    ],
+    xMax, xStep, xFmt: yearLbl,
+    marks: paidList.map(d => [d.paid, plan.series[d.paid], 'var(--ok)', `${d.name} abbezahlt (${addMonths(d.paid)})`]),
+  });
+
+  // Ereignisse
+  let cum = 0;
+  const lifestyleShare = v => (a.wantsBudget < 0.3 * a.net ? r10(v * 0.3) : 0);
+  const ev = paidList.map((d, i) => {
+    const isLast = i === paidList.length - 1 && !open.length;
+    let freeTxt = '';
+    if (!roll) {
+      cum += d.rate;
+      if (d.rate > 0) { const l = lifestyleShare(d.rate); freeTxt = `<span class="free">+${eur(d.rate)} / Monat frei</span><p>Vorschlag: ${l ? `+${eur(l)} Taschengeld, ` : ''}+${eur(d.rate - l)} Sparen${cum > d.rate ? ` · insgesamt jetzt +${eur(cum)} frei` : ''}</p>`; }
+      else freeTxt = '<p>Keine feste Rate – ab jetzt fließt die Sondertilgung in den nächsten Kredit.</p>';
+    } else if (!isLast) freeTxt = `<p>Rate ${d.rate ? eur(d.rate) + ' ' : ''}fließt jetzt zusätzlich in den nächsten Kredit (Schneeball).</p>`;
+    return `<li><span class="d">${addMonths(d.paid)}</span><div><span class="b">„${esc(d.name)}“ abbezahlt</span> <span class="muted small">· in ${durTxt(d.paid)}</span>${freeTxt}</div></li>`;
+  });
+  if (paidList.length && !open.length) {
+    const freeAll = totalRates + extra;
+    const l = lifestyleShare(freeAll);
+    const saveBase = Math.max(0, a.saveTotal - a.alloc.tilg);
+    ev.push(`<li class="final"><span class="d">${addMonths(plan.months)}</span><div><span class="b">Schuldenfrei!</span><span class="free" style="margin-left:6px">gegenüber heute +${eur(freeAll)} / Monat</span>
+      <p>${extra > 0 ? `${eur(totalRates)} Raten + ${eur(extra)} Sondertilgung werden frei. ` : ''}Gesamt-Vorschlag: ${l ? `Taschengeld ${eur(a.taschengeld)} → <b>${eur(a.taschengeld + l)}</b>, ` : ''}Sparrate ${eur(saveBase)} → <b>${eur(saveBase + freeAll - l)}</b> pro Monat.</p></div></li>`);
+  }
+  open.forEach(d => ev.push(`<li><span class="d">offen</span><div><span class="b">„${esc(d.name)}“ – nicht absehbar</span><p>${d.rate > 0 ? 'Die Rate deckt kaum die Zinsen. Rate erhöhen, Sondertilgung einplanen oder umschulden.' : 'Keine Monatsrate angegeben. Lege eine feste Rate fest oder erhöhe die Sondertilgung.'}</p></div></li>`));
+
+  const saved = base.done && plan.done ? base.interest - plan.interest : null;
+  const baseD = base.done ? addMonths(base.months) : (base.ds.some(d => d.paid == null && !d.rate) ? 'nie (Kredit ohne Rate)' : 'nicht absehbar');
+  el.innerHTML = `
+    <div class="bigcmp" style="margin-top:4px">
+      <div><span>Restschuld heute</span><b>${eur(sum(debts.map(d => d.rest)))}</b></div>
+      <div><span>Raten / Monat</span><b>${eur(totalRates)}</b></div>
+      <div><span>Schuldenfrei${extra > 0 ? ' mit Plan' : ''}</span><b style="color:var(--ok)">${plan.done ? addMonths(plan.months) : 'offen'}</b></div>
+      ${extra > 0 ? `<div><span>Ohne Sondertilgung</span><b class="muted">${baseD}</b></div>` : ''}
+      ${saved != null && saved > 1 ? `<div><span>Gesparte Zinsen</span><b class="pos">${eur(saved)}</b></div>` : ''}
+    </div>
+    <ol class="events">${ev.join('')}</ol>
+    <h3 style="font-size:14px;margin:18px 0 4px">Alle Finanzierungen im Detail</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Finanzierung</th><th class="n">Restschuld</th><th class="n">Zins</th><th class="n">Rate</th><th class="n">Abbezahlt</th><th class="n">Zinsen bis Ende</th></tr></thead>
+      <tbody>${plan.ds.map(d => { const b = base.ds.find(x => x.id === d.id); return `<tr><td>${esc(d.name)}${d.interest >= 5 ? ' <span class="tag bad">teuer</span>' : ''}</td><td class="n">${eur(debts.find(x => x.id === d.id).rest)}</td><td class="n">${String(d.interest).replace('.', ',')} %</td><td class="n">${eur(d.rate)}</td>
+        <td class="n">${d.paid != null ? addMonths(d.paid) : '–'}${b && b.paid != null && d.paid != null && b.paid > d.paid ? `<br><span class="muted small">statt ${addMonths(b.paid)}</span>` : ''}</td><td class="n">${d.paid != null ? eur(d.interestSum) : '–'}</td></tr>`; }).join('')}</tbody>
+    </table></div>
+    ${a.expensive.length === 0 ? '<p class="hint" style="margin-top:10px">Alle Zinsen unter 5 %: Sondertilgungen lohnen sich hier finanziell meist weniger als Notgroschen und Sparplan – außer dir ist schnelle Schuldenfreiheit besonders wichtig. Probier es mit dem Regler aus.</p>' : ''}`;
+}
+
+/* ---------- Dashboard ---------- */
+function renderDash() {
+  const a = A = analyze(S);
+  const name = esc(String(S.profile.name).trim() || 'du');
+  const tasks = buildTasks(a);
+  const doneN = tasks.filter(t => S.tasksDone[t.id]).length;
+  const sc = a.score.total;
+  const scLab = sc >= 70 ? 'Stark aufgestellt' : sc >= 40 ? 'Solide Basis' : 'Baustelle – los geht’s';
+  const scCol = sc >= 70 ? 'var(--ok)' : sc >= 40 ? 'var(--warn)' : 'var(--danger)';
+  const C = 2 * Math.PI * 52;
+  const headline = {
+    defizit: 'Aktuell bleibt am Monatsende nichts übrig. Bevor wir Konten aufteilen, schaffen wir zuerst Spielraum.',
+    schulden: 'Erst die teuren Schulden weg – danach geht der Vermögensaufbau richtig los.',
+    notgroschen: 'Fundament bauen: Dein Notgroschen hat jetzt Priorität, parallel startet ein kleiner Sparplan.',
+    aufbau: 'Dein Fundament steht. Jetzt baust du konsequent Vermögen auf.',
+  }[a.phase];
+  const openDebts = a.debts.filter(d => d.rest > 0);
+  const debtPlan = openDebts.length ? simDebts(openDebts, S.debtSim.extra ?? a.alloc.tilg, !!S.debtSim.roll) : null;
+
+  // Insights
+  const ins = [];
+  if (a.unassigned > 30) ins.push({ tone: 'warn', big: eur(a.unassigned), t: 'pro Monat ohne Ziel', p: `Einnahmen minus alle Ausgaben und Sparraten. Ist dein Konto am Monatsende trotzdem leer, versickert genau dieser Betrag – ${eur(a.unassigned * 12)} im Jahr.` });
+  if (a.unassigned < -30) ins.push({ tone: 'bad', big: eur(a.unassigned), t: 'Fehlbetrag pro Monat', p: 'Laut deinen Angaben gibst du mehr aus, als reinkommt. Entweder sind Schätzungen zu hoch – oder Dispo/Kreditkarte fangen das gerade auf.' });
+  if (a.wants > a.wantsBudget + 10) { const d = a.wants - a.wantsBudget; ins.push({ tone: 'warn', big: '+' + eur(d), t: 'Lifestyle über Empfehlung', p: `Das sind ${eur(d * 12)} im Jahr. Als Sparplan über 20 Jahre (6 % p. a.) würden daraus ca. ${eur(etfSeries(0, d, 6, 20).pop().v)}.` }); }
+  if (debtPlan && debtPlan.done) ins.push({ tone: 'good', big: addMonths(debtPlan.months), t: 'komplett schuldenfrei', p: `Danach sind jeden Monat ${eur(sum(openDebts.map(d => d.rate)) + (S.debtSim.extra ?? a.alloc.tilg))} zusätzlich frei – für Taschengeld und Sparen.` });
+  if (a.saveTotal > 0) ins.push({ tone: 'good', big: eur(a.saveTotal), t: 'Sparpotenzial pro Monat', p: `Aktuell sparst du ${eur(a.saving)} (${pct(a.sr)}). Mit dem 4-Konten-Plan sind es ${eur(a.saveTotal)} – ${pct(a.net ? a.saveTotal / a.net : 0)} deines Einkommens.` });
+  ins.push({ tone: a.efCover >= a.efMonths ? 'good' : a.efCover >= 1 ? 'warn' : 'bad', big: (Math.floor(a.efCover * 10) / 10).toLocaleString('de-DE') + ' Mon.', t: 'reicht dein Notgroschen', p: `Empfohlen für dich: ${a.efMonths} Monatsausgaben = ${eur(a.efTarget)}.` });
+
+  // Ist / Soll
+  const istTot = Math.max(a.net, a.fixed + a.debtRates + a.basic + a.wants + a.saving + Math.max(0, a.unassigned), 1);
+  const sollTot = Math.max(a.net, a.fixed + a.debtRates + a.taschengeld + a.puffer + a.saveTotal, 1);
+  const wd = (v, t) => (Math.max(0, v) / t * 100).toFixed(2) + '%';
+  const grundSoll = a.taschengeld - a.wantsBudget;
+  const rowsCmp = [
+    ['Fixkosten & Kreditraten', 'c-fix', a.fixed + a.debtRates, a.fixed + a.debtRates],
+    ['Grundbedarf (Lebensmittel, Drogerie, Fahrten' + (a.H.kids ? ', Kinder' : '') + ')', 'c-grund', a.basic, grundSoll],
+    ['Lifestyle (Essen gehen, Shopping, Freizeit …)', 'c-life', a.wants, a.wantsBudget],
+    ['Puffer auf dem Hauptkonto', 'c-puf', 0, a.puffer],
+    ['Sparen & Sondertilgung', 'c-spar', a.saving, a.saveTotal],
+    ['Nicht zugeordnet / versickert', 'c-leak', Math.max(0, a.unassigned), 0],
+  ];
+
+  const efPct = clamp(a.efHave / a.efTarget, 0, 1);
+  const efEta = a.efGap > 0 && a.alloc.tgEF > 0 ? Math.ceil(a.efGap / a.alloc.tgEF) : null;
+  const tgTotal = a.alloc.tgEF + a.alloc.tgGoal;
+  const groups = [['jetzt', 'Diese Woche'], ['monat', 'Diesen Monat'], ['quartal', 'Nächste 3 Monate'], ['routine', 'Gewohnheiten – dauerhaft']];
+  const couple = a.H.adults > 1;
+  const showInstall = !isStandalone() && !S.installHidden;
+
+  $('#view').innerHTML = `
+  <div class="dash">
+    ${showInstall ? `<div class="install no-print"><div><b>Immer griffbereit</b><span class="small muted">Installiere das Cockpit als App auf Handy oder Computer.</span></div><div class="x"><button class="btn primary" data-act="install">Installieren</button><button class="btn ghost" data-act="hide-install" aria-label="Ausblenden">✕</button></div></div>` : ''}
+    <section class="card hero">
+      <div>
+        <p class="eyebrow">Dein Finanzcockpit · ${DATE.format(new Date())}</p>
+        <h1>Hallo ${name}!</h1>
+        <p class="lead">${headline}</p>
+        <div class="kpis">
+          <div class="kpi"><span>Einnahmen / Monat</span><b>${eur(a.net)}</b>${a.incExtraY ? `<small>+ ${eur(a.incExtraY)} / Jahr extra</small>` : '<small>netto</small>'}</div>
+          <div class="kpi"><span>Fixkosten + Raten</span><b>${eur(a.fixed + a.debtRates)}</b><small>${pct(a.net ? (a.fixed + a.debtRates) / a.net : 0)} vom Netto</small></div>
+          <div class="kpi"><span>Alltag & Lifestyle</span><b>${eur(a.basic + a.wants)}</b><small>Empfehlung: ${eur(a.taschengeld)}</small></div>
+          <div class="kpi"><span>Sparrate Plan</span><b style="color:var(--ok)">${eur(a.saveTotal)}</b><small>aktuell ${eur(a.saving)}</small></div>
+        </div>
+      </div>
+      <div class="score">
+        <svg width="140" height="140" viewBox="0 0 140 140" aria-label="Finanz-Score ${sc} von 100">
+          <circle cx="70" cy="70" r="52" fill="none" stroke="var(--surface-3)" stroke-width="12"/>
+          <circle cx="70" cy="70" r="52" fill="none" stroke="${scCol}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C * sc / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 70 70)"/>
+          <text x="70" y="70" text-anchor="middle" dominant-baseline="central" font-size="34" font-weight="700" fill="var(--text)">${sc}</text>
+        </svg>
+        <div class="lab">${scLab}</div>
+        <div class="sub">Finanz-Score von 100</div>
+        <div class="score-bd">
+          <div><span>Sparquote heute</span><b>${a.score.spar}/30</b></div>
+          <div><span>Notgroschen</span><b>${a.score.ef}/25</b></div>
+          <div><span>Ausgabenstruktur</span><b>${a.score.fix}/25</b></div>
+          <div><span>Schuldenfreiheit</span><b>${a.score.debt}/20</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="insights">
+      ${ins.slice(0, 4).map(i => `<div class="ins ${i.tone}"><div class="big">${i.big}</div><div class="t">${i.t}</div><p>${i.p}</p></div>`).join('')}
+    </section>
+
+    <section class="card">
+      <div class="sec-head"><div><h2>Wohin dein Geld fließt – heute vs. Empfehlung</h2>
+      <p>Die Empfehlung orientiert sich an der 50/30/20-Regel: max. 50 % für Notwendiges, bis zu 30 % für Lifestyle, mindestens 20 % fürs Sparen – angepasst an deine Fixkosten.</p></div></div>
+      <div class="bars">
+        <div><div class="bar-l"><span>Heute</span></div>
+          <div class="stack">${rowsCmp.map(r => r[2] > 0 ? `<div class="s ${r[1]}" style="width:${wd(r[2], istTot)}" title="${r[0]}: ${eur(r[2])}"></div>` : '').join('')}</div></div>
+        <div><div class="bar-l"><span>Empfehlung</span></div>
+          <div class="stack">${rowsCmp.map(r => r[3] > 0 ? `<div class="s ${r[1]}" style="width:${wd(r[3], sollTot)}" title="${r[0]}: ${eur(r[3])}"></div>` : '').join('')}</div></div>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Bereich</th><th class="n">Heute</th><th class="n">Empfehlung</th><th class="n">Differenz</th></tr></thead>
+        <tbody>${rowsCmp.map(r => { const d = r[3] - r[2]; const good = (r[1] === 'c-spar' || r[1] === 'c-puf') ? d > 0 : d < 0; return `<tr><td><span class="dot ${r[1]}" style="margin-right:8px"></span>${r[0]}</td><td class="n">${eur(r[2])}</td><td class="n">${eur(r[3])}</td><td class="n ${Math.abs(d) < 5 ? 'muted' : good ? 'pos' : 'neg'}">${Math.abs(d) < 5 ? '–' : (d > 0 ? '+' : '') + eur(d)}</td></tr>`; }).join('')}</tbody>
+      </table></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-head"><div><h2>Dein 4-Konten-Modell</h2>
+      <p>Jedes Konto hat genau eine Aufgabe. Das Gehalt läuft durch das Hauptkonto und wird direkt nach Eingang automatisch verteilt – so siehst du jederzeit, was du wirklich ausgeben darfst.</p></div></div>
+      ${a.phase === 'defizit' ? `<div class="callout warn" style="margin:0 0 16px"><b>Achtung:</b> Momentan reicht das Einkommen nicht für Fixkosten und Grundbedarf${a.gap > 0 ? ` (Lücke: ${eur(a.gap)} / Monat)` : ''}. Die Aufteilung unten greift voll, sobald Spielraum geschaffen ist.</div>` : ''}
+      <div class="flow">
+        <div class="flow-in"><span class="muted">Gehaltseingang</span><strong>${eur(a.net)}</strong></div>
+        <div class="flow-arrow"></div>
+        <div class="acc-haupt-wrap"><div class="acc acc-haupt">
+          <div class="acc-head"><span class="acc-no">1</span><div><h3>Hauptkonto</h3><p>${couple ? 'Gemeinsames Girokonto' : 'Durchlauferkonto · dein Girokonto'}</p><span class="acc-pct">${pct(a.net ? a.hauptBleibt / a.net : 0)}</span></div>
+            <div class="acc-amt">${eur(a.hauptBleibt)}<small>bleiben hier / Monat</small></div></div>
+          <ul class="acc-list">
+            <li><span>Fixkosten${a.alimony ? ' inkl. Unterhalt' : ''}</span><span>${eur(a.fixed - a.fixedIrr)}</span></li>
+            ${a.fixedIrr ? `<li><span>Rücklage für Jahres-/Quartalskosten</span><span>${eur(a.fixedIrr)}</span></li>` : ''}
+            ${a.debtRates ? `<li><span>Kreditraten</span><span>${eur(a.debtRates)}</span></li>` : ''}
+            <li><span>Puffer für Unvorhergesehenes</span><span>${eur(a.puffer)}</span></li>
+          </ul>
+          <p class="acc-rule"><b>Regel:</b> Keine Karte im Alltag. Von hier geht nur raus, was automatisch abgebucht oder per Dauerauftrag verteilt wird.</p>
+        </div></div>
+        <div class="flow-split" aria-hidden="true"><svg viewBox="0 0 100 30" preserveAspectRatio="none">
+          <path d="M50 0V12M16.7 12H83.3M16.7 12V30M50 12V30M83.3 12V30" fill="none" stroke="var(--border)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
+        <div class="acc-row">
+          <div class="acc acc-tasch">
+            <div class="acc-head"><span class="acc-no">2</span><div><h3>Taschengeld${couple ? 'konten' : 'konto'}</h3><p>Alltag & Lifestyle</p><span class="acc-pct">${pct(a.net ? a.taschengeld / a.net : 0)}</span></div>
+              <div class="acc-amt">${eur(a.taschengeld)}<small>≈ ${eur(a.weekly)} / Woche</small></div></div>
+            <ul class="acc-list">
+              <li><span>Grundbedarf${couple ? ' (gemeinsam)' : ''}</span><span>${eur(grundSoll)}</span></li>
+              <li><span>Lifestyle-Budget${couple ? ' je Person' : ''}</span><span>${eur(couple ? a.wantsBudget / 2 : a.wantsBudget)}</span></li>
+            </ul>
+            <p class="acc-rule"><b>Regel:</b> Was weg ist, ist weg. Kein Nachschießen vom Hauptkonto – Rest am Monatsende darf aufs Tagesgeld.</p>
+          </div>
+          <div class="acc acc-tages">
+            <div class="acc-head"><span class="acc-no">3</span><div><h3>Tagesgeldkonto</h3><p>Notgroschen & Sparziele</p><span class="acc-pct">${pct(a.net ? tgTotal / a.net : 0)}</span></div>
+              <div class="acc-amt">${eur(tgTotal)}<small>pro Monat</small></div></div>
+            <ul class="acc-list">
+              <li><span>Notgroschen (Ziel ${eur(a.efTarget)})</span><span>${a.efGap <= 0 ? '✓ voll' : eur(a.alloc.tgEF)}</span></li>
+              ${a.goals.length ? `<li><span>Sparziele</span><span>${a.alloc.tgGoal ? eur(a.alloc.tgGoal) : 'pausiert'}</span></li>` : ''}
+            </ul>
+            <p class="acc-rule"><b>Regel:</b> Nur für echte Notfälle (Reparatur, Jobverlust, kaputte Waschmaschine). Nach Entnahme wieder auffüllen.</p>
+          </div>
+          <div class="acc acc-depot">
+            <div class="acc-head"><span class="acc-no">4</span><div><h3>Sparkonto / Depot</h3><p>z. B. Trade Republic · langfristig</p><span class="acc-pct">${pct(a.net ? a.alloc.depot / a.net : 0)}</span></div>
+              <div class="acc-amt">${eur(a.alloc.depot)}<small>ETF-Sparplan / Monat</small></div></div>
+            <ul class="acc-list">
+              ${a.phase === 'aufbau' ? '' : `<li><span>${a.alloc.depot > 0 ? 'Wenn Notgroschen voll' : 'Startet später mit ca.'}</span><span>${eur(a.allocAufbau.depot)}</span></li>`}
+              <li><span>Aktueller Depotwert</span><span>${eur(S.assets.depot)}</span></li>
+            </ul>
+            <p class="acc-rule"><b>Regel:</b> Mindestens 10 Jahre nicht anfassen. Kursschwankungen aussitzen, Sparplan einfach weiterlaufen lassen.</p>
+          </div>
+        </div>
+      </div>
+      <div class="transfers">
+        <h3>Deine Daueraufträge – einen Tag nach Gehaltseingang</h3>
+        ${transfers(a).filter(t => t.amt > 0).map(t => `<div class="tr"><span class="dot" style="background:var(${t.c})"></span><span>→ ${t.to}</span><span class="amt">${eur(t.amt)}</span></div>`).join('') || '<p class="muted small">Sobald Spielraum da ist, erscheinen hier deine Daueraufträge.</p>'}
+        ${a.incExtraY ? `<div class="tr"><span class="dot" style="background:var(--faint)"></span><span>Sonderzahlungen (${eur(a.incExtraY)} / Jahr): mind. 50 % aufs Tagesgeld, ins Depot oder in die Tilgung</span></div>` : ''}
+      </div>
+    </section>
+
+    <div class="two">
+      <section class="card">
+        <div class="sec-head"><div><h2>Taschengeld-Check</h2>
+        <p>Wie viel ist okay? Bei ${eur(a.net)} netto sind bis zu <b>${eur(0.3 * a.net)}</b> (30 %) für Lifestyle vertretbar – solange Fixkosten und Grundbedarf unter 50 % bleiben.${a.wantsCap < 0.3 * a.net - 5 ? ` Bei deinen Fixkosten sind es realistisch <b>${eur(a.wantsCap)}</b>.` : ''}${couple ? ` Für euch zu zweit: je ca. <b>${eur(a.wantsBudget / 2)}</b> pro Person.` : ''}</p></div></div>
+        <div class="bigcmp">
+          <div><span>Heute (Alltag + Lifestyle)</span><b>${eur(a.basic + a.wants)}</b></div>
+          <div><span>Empfohlen</span><b style="color:var(--tasch)">${eur(a.taschengeld)}</b></div>
+          <div><span>Pro Woche</span><b>${eur(a.weekly)}</b></div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Kategorie</th><th class="n">Heute</th><th class="n">Richtwert</th><th class="n">Status</th></tr></thead>
+          <tbody>${a.cats.map(c => `<tr><td><span class="dot" style="background:var(${c.type === 'basic' ? '--grund' : '--tasch'});margin-right:8px"></span>${c.name}</td><td class="n">${eur(c.v)}</td><td class="n muted">${c.g == null ? '–' : eur(c.g)}</td>
+            <td class="n">${c.g == null ? '<span class="tag neutral">–</span>' : c.over > 0 ? `<span class="tag ${c.v > c.g * 1.6 ? 'bad' : 'warn'}">+${eur(c.over)}</span>` : '<span class="tag ok">ok</span>'}</td></tr>`).join('')}</tbody>
+        </table></div>
+        <p class="hint" style="margin-top:10px">Richtwerte sind grobe Orientierungen für ${a.H.persons === 1 ? 'einen 1-Personen-Haushalt' : `einen Haushalt mit ${a.H.persons} Personen`} und dein Einkommen – kein Muss.</p>
+      </section>
+
+      <section class="card">
+        <div class="sec-head"><div><h2>Notgroschen</h2>
+        <p>${a.efMonths} Monatsausgaben (Fixkosten + Raten + Grundbedarf = ${eur(a.monthlyNeed)}) als Sicherheitsnetz auf dem Tagesgeld${a.efReasons.length ? ` – etwas mehr wegen: ${a.efReasons.join(', ')}` : ''}.</p></div></div>
+        <div class="bigcmp">
+          <div><span>Aktuell</span><b>${eur(a.efHave)}</b></div>
+          <div><span>Ziel</span><b style="color:var(--tages)">${eur(a.efTarget)}</b></div>
+          <div><span>Fehlt noch</span><b>${a.efGap > 0 ? eur(a.efGap) : '✓'}</b></div>
+        </div>
+        <div class="meter"><i style="width:${(efPct * 100).toFixed(1)}%;background:var(--tages)"></i></div>
+        <p class="small muted" style="margin-top:8px">${a.efGap <= 0 ? 'Dein Notgroschen ist voll. Alles darüber hinaus darf ins Depot.' : efEta ? `Bei ${eur(a.alloc.tgEF)} pro Monat ist er in ca. <b>${efEta} Monaten</b> voll (${addMonths(efEta)}).` : 'Sobald Spielraum besteht, fließt hier monatlich Geld hin.'}</p>
+        <div class="mini-form">
+          <div><label for="upTg">Stand Tagesgeld</label>${money('id="upTg"', S.assets.tagesgeld)}</div>
+          <div><label for="upDp">Stand Depot</label>${money('id="upDp"', S.assets.depot)}</div>
+          <button class="btn" data-act="update-balances">Aktualisieren</button>
+        </div>
+        <p class="hint" style="margin-top:6px">Monatsabschluss: Kontostände hier eintragen und Fortschritt verfolgen.</p>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="sec-head"><div><h2>Deine Roadmap</h2><p>Die Reihenfolge ist entscheidend: Sicherheit vor Rendite, teure Schulden vor Vermögensaufbau.</p></div></div>
+      <div class="road">${a.phases.map((p, i) => {
+        const m = PHASE_META[p.key];
+        const isNow = p.start === 0;
+        let when;
+        if (p.key === 'defizit') when = 'Jetzt';
+        else if (p.start == null) when = 'Danach';
+        else if (p.key === 'aufbau') when = p.start === 0 ? 'Ab jetzt' : `Ab ca. ${addMonths(p.start)}`;
+        else if (p.stuck) when = 'Mit aktueller Rate nicht absehbar';
+        else when = `${p.start === 0 ? 'Jetzt' : addMonths(p.start)} – ${addMonths(p.end)} · ca. ${durTxt(p.end - p.start)}`;
+        const extra = p.key === 'notgroschen' ? ` Ziel: ${eur(a.efTarget)}.` : p.key === 'aufbau' && a.allocAufbau.depot ? ` Sparplan dann ca. ${eur(a.allocAufbau.depot)} / Monat.` : p.key === 'schulden' && a.alloc.tilg ? ` ${eur(a.alloc.tilg)} / Monat Sondertilgung.` : '';
+        return `<div class="ph ${isNow ? 'now' : ''}">${isNow ? '<span class="badge">Jetzt</span>' : ''}<div class="when">Phase ${i + 1} · ${when}</div><h4>${m.t}</h4><p>${m.d}${extra}</p></div>`;
+      }).join('')}</div>
+    </section>
+
+    ${openDebts.length ? `
+    <section class="card">
+      <div class="sec-head"><div><h2>Schulden-Fahrplan</h2><p>Wann ist welche Finanzierung abbezahlt – und wie viel Geld wird dann jeden Monat frei für Taschengeld und Sparen? Spiel mit der Sondertilgung und sieh, wie sich der Zeitpunkt verschiebt.</p></div></div>
+      <div class="ctrl">
+        <div><label>Sondertilgung pro Monat <b id="dExtraL"></b></label><input type="range" id="dExtra" min="0" max="${Math.max(300, c10(a.saveTotal + a.alloc.tilg))}" step="10" value="${S.debtSim.extra ?? a.alloc.tilg}"></div>
+        <label class="check" style="grid-column:span 2"><input type="checkbox" id="dRoll" ${S.debtSim.roll ? 'checked' : ''}><span><b style="color:var(--text)">Schneeball-Effekt:</b> Frei gewordene Raten fließen in den nächsten Kredit, statt sofort ins Budget – schneller schuldenfrei, Geld wird erst am Ende frei.</span></label>
+      </div>
+      <div class="chart" id="debtChart"></div>
+      <div class="legend"><span><i style="background:var(--debt)"></i>Restschuld mit Plan</span><span><i style="background:var(--grund)"></i>Nur Mindestraten</span><span><i style="background:var(--ok);height:10px;width:10px;border-radius:50%"></i>Kredit abbezahlt</span></div>
+      <div id="debtOut"></div>
+    </section>` : ''}
+
+    <section class="card">
+      <div class="sec-head"><div><h2>Deine Aufgaben</h2><p>Kleine Schritte, große Wirkung. Hake ab, was erledigt ist – der Fortschritt wird gespeichert.</p></div>
+        <div class="tasks-prog"><div class="meter"><i style="width:${tasks.length ? (doneN / tasks.length * 100).toFixed(1) : 0}%;background:var(--ok)"></i></div><b class="small">${doneN} / ${tasks.length}</b></div></div>
+      ${groups.map(([g, lab]) => { const list = tasks.filter(t => t.phase === g); if (!list.length) return ''; return `<div class="tgroup"><h3>${lab}</h3>${list.map(t => `
+        <label class="task ${S.tasksDone[t.id] ? 'is-done' : ''}"><input type="checkbox" data-task="${t.id}" ${S.tasksDone[t.id] ? 'checked' : ''}><div><div class="tt">${t.title}</div><div class="td">${t.detail}</div></div></label>`).join('')}</div>`; }).join('')}
+    </section>
+
+    <div class="two">
+      <section class="card">
+        <div class="sec-head"><div><h2>Fixkosten-Check</h2><p>Fixkosten wirken jeden Monat – hier lohnt sich jede Optimierung doppelt.</p></div></div>
+        <ul class="checks">${a.checks.map(c => `<li><span class="ic ${c.lvl}">${c.lvl === 'ok' ? '✓' : c.lvl === 'info' ? 'i' : '!'}</span><div><b>${c.t}</b><p>${c.d}</p></div></li>`).join('') || '<li class="muted">Keine Fixkosten angegeben.</li>'}</ul>
+        ${a.topFixed.length ? `<h3 style="font-size:14px;margin:16px 0 4px">Größte Posten</h3><div class="table-wrap"><table><tbody>${a.topFixed.map(f => `<tr><td>${esc(f.name)}</td><td class="n">${eur(monthly(f))}</td><td class="n muted">${pct(a.net ? monthly(f) / a.net : 0)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      </section>
+
+      <section class="card">
+        <div class="sec-head"><div><h2>Vermögensaufbau</h2><p>Was aus einem regelmäßigen ETF-Sparplan werden kann. Beispielrechnung vor Steuern, Kosten und Inflation – Renditen sind nicht garantiert.</p></div></div>
+        <div class="ctrl">
+          <div><label>Sparrate <b id="etfRateL"></b></label><input type="range" id="etfRate" min="0" max="${Math.max(1000, c10(etfDefault() * 2))}" step="5" value="${S.etf.rate ?? etfDefault()}"></div>
+          <div><label>Rendite p. a. <b id="etfRetL"></b></label><input type="range" id="etfRet" min="1" max="9" step="0.5" value="${S.etf.ret}"></div>
+          <div><label>Zeitraum <b id="etfYearsL"></b></label><input type="range" id="etfYears" min="5" max="40" step="1" value="${S.etf.years}"></div>
+        </div>
+        <div class="chart" id="etfChart"></div>
+        <div class="legend"><span><i style="background:var(--depot)"></i>Depotwert</span><span><i style="background:var(--grund)"></i>Eingezahlt</span></div>
+        <div class="out" id="etfOut"></div>
+      </section>
+    </div>
+  </div>`;
+  renderEtf();
+  renderDebt();
+}
+
+/* ---------- Render & Events ---------- */
+function render() {
+  renderActions();
+  if (S.view === 'dash' && S.completed) renderDash(); else renderWizard();
+}
+const closeMenus = () => document.querySelectorAll('details.menu[open]').forEach(d => d.removeAttribute('open'));
+
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.id === 'etfRate' || el.id === 'etfRet' || el.id === 'etfYears') {
+    const v = parseFloat(el.value);
+    if (el.id === 'etfRate') S.etf.rate = v; else if (el.id === 'etfRet') S.etf.ret = v; else S.etf.years = v;
+    save(); renderEtf(); return;
+  }
+  if (el.id === 'dExtra') { S.debtSim.extra = parseFloat(el.value); save(); renderDebt(); return; }
+  if (!el.closest('#stepBody')) return;
+  const val = el.hasAttribute('data-num') ? parseNum(el.value) : el.value;
+  if (el.dataset.bind) setPath(S, el.dataset.bind, val);
+  else if (el.dataset.field) {
+    const row = el.closest('[data-list]');
+    const it = row && S[row.dataset.list].find(x => x.id === row.dataset.id);
+    if (it) it[el.dataset.field] = val;
+  } else return;
+  const er = $('#err'); if (er) er.textContent = '';
+  save(); updateSummary();
+});
+
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.task) { S.tasksDone[el.dataset.task] = el.checked; save(); const y = window.scrollY; renderDash(); window.scrollTo(0, y); return; }
+  if (el.id === 'dRoll') { S.debtSim.roll = el.checked; save(); renderDebt(); return; }
+  if (el.id === 'importFile') {
+    const f = el.files && el.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try { const d = JSON.parse(rd.result); if (!d || !d.profile || !Array.isArray(d.income)) throw new Error('Format'); S = normalize(d); save(); render(); }
+      catch (err) { alert('Die Datei konnte nicht gelesen werden. Bitte eine Export-Datei des Finanzcockpits wählen.'); }
+      el.value = '';
+    };
+    rd.readAsText(f);
+  }
+});
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('details.menu')) closeMenus();
+  const b = e.target.closest('button'); if (!b) return;
+
+  if (b.dataset.seg) {
+    setPath(S, b.dataset.seg, b.dataset.val);
+    save(); renderWizard(); return;
+  }
+  if (b.dataset.stepbind) {
+    const cur = +getPath(S, b.dataset.stepbind) || 0;
+    setPath(S, b.dataset.stepbind, clamp(cur + +b.dataset.delta, 0, 12));
+    save(); renderWizard(); return;
+  }
+  if (b.hasAttribute('data-remove')) {
+    const row = b.closest('[data-list]'); const list = row.dataset.list;
+    S[list] = S[list].filter(x => x.id !== row.dataset.id);
+    save(); renderWizard(); return;
+  }
+  if (b.dataset.add) {
+    const list = b.dataset.add; const p = JSON.parse(b.dataset.preset || '{}');
+    let it;
+    if (list === 'debts') it = { id: uid(), name: p.name || '', rest: 0, interest: p.interest ?? 0, rate: p.rate ?? 0 };
+    else if (list === 'goals') it = { id: uid(), name: p.name || '', amount: 0, months: p.months || 12 };
+    else it = { id: uid(), name: p.name || '', amount: 0, interval: p.interval || 'm', cat: p.cat || 'sonstiges' };
+    S[list].push(it); save(); renderWizard();
+    const inp = document.querySelector(`[data-id="${it.id}"] [data-field="${list === 'debts' ? 'rest' : 'amount'}"]`);
+    if (inp) inp.focus({ preventScroll: false });
+    return;
+  }
+  if (b.dataset.goto != null) { S.step = +b.dataset.goto; save(); renderWizard(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+
+  const act = b.dataset.act; if (!act) return;
+  closeMenus();
+  switch (act) {
+    case 'next': {
+      const err = validate();
+      if (err) { $('#err').textContent = err; $('#footRest').textContent = ''; return; }
+      if (S.step < STEPS.length - 1) { S.step++; S.maxStep = Math.max(S.maxStep, S.step); save(); renderWizard(); }
+      else { S.completed = true; S.view = 'dash'; save(); render(); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      break;
+    }
+    case 'back': if (S.step > 0) { S.step--; save(); renderWizard(); window.scrollTo({ top: 0, behavior: 'smooth' }); } break;
+    case 'edit': S.view = 'wizard'; S.step = 0; save(); render(); window.scrollTo({ top: 0 }); break;
+    case 'dash': S.view = 'dash'; save(); render(); window.scrollTo({ top: 0 }); break;
+    case 'print': window.print(); break;
+    case 'install':
+      if (installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; render(); }); }
+      else showInstallHelp();
+      break;
+    case 'hide-install': S.installHidden = true; save(); renderDash(); break;
+    case 'close-dlg': $('#dlg').close(); break;
+    case 'export': {
+      const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const aEl = document.createElement('a');
+      aEl.href = url; aEl.download = `finanzcockpit-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(aEl); aEl.click(); aEl.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      break;
+    }
+    case 'import': $('#importFile').click(); break;
+    case 'reset':
+      if (confirm('Alle eingegebenen Daten und abgehakten Aufgaben löschen? Tipp: Vorher exportieren.')) { S = defaultState(); save(); render(); }
+      break;
+    case 'update-balances':
+      S.assets.tagesgeld = parseNum($('#upTg').value);
+      S.assets.depot = parseNum($('#upDp').value);
+      save(); { const y = window.scrollY; renderDash(); window.scrollTo(0, y); }
+      break;
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches('#stepBody input')) { e.preventDefault(); const n = document.querySelector('[data-act="next"]'); if (n) n.click(); }
+  if (e.key === 'Escape') closeMenus();
+});
+
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+
+render();
+})();
+</script>
+</body>
+</html>
