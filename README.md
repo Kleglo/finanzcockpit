@@ -9,19 +9,18 @@ Ein persönliches Finanzcockpit nach dem **4-Konten-Modell** – als Web-App, di
 
 ## Was das Cockpit kann
 
-- Geführte Eingabe in 9 Schritten: Profil, Einnahmen, Fixkosten, Mobilität, Alltag, Jährliches, Vermögen & Schulden, Sparziele, Check
-- Fixkosten nach Bereichen; bei jedem Posten „für wen“ (ich, Partner:in, gemeinsam, Kinder)
-- Versicherungen nach Art mit Check: Lücken (Haftpflicht, BU, Risikoleben), Doppelungen im Paar-Haushalt, oft verzichtbare Policen
-- Auto-Rechner: Sprit aus Verbrauch, Strecke und Literpreis plus alle gern vergessenen Kosten (Inspektion, Reifen, Reparaturen, TÜV, Rücklage fürs nächste Auto)
-- Richtwerte für Lebensmittel & Co. passend zur Haushaltsgröße
-- Jährliche Ausgaben (Urlaub, Geschenke, Zahnarzt …) werden als Rücklagen eingeplant
+- Schlanke Eingabe in 5 Schritten: Über dich, Einnahmen, Ausgaben, Schulden & Vermögen, Check
+- Jede Ausgabe nur mit **Betrag, Kategorie, Intervall** (monatlich, quartalsweise, jährlich) und **für wen** (ich, Partner:in, gemeinsam)
+- Typische und gern vergessene Ausgaben als Vorschläge zum Antippen, z. B. Rundfunkbeitrag, Kfz-Steuer, Reifen, TÜV oder Zahnarzt
+- Richtwerte für Lebensmittel & Co. passend zur Haushaltsgröße, Spritrechner bei „Tanken“
+- Versicherungs-Check: Lücken (Haftpflicht, BU, Risikoleben), Doppelungen im Paar-Haushalt, oft verzichtbare Policen
+- Unregelmäßige Ausgaben (Urlaub, Werkstatt, Geschenke …) werden als monatliche Rücklage eingeplant
 - Abschluss-Check: Gehen die Zahlen auf? Wo versickert Geld?
-- Passt sich an die Lebenssituation an: alleinstehend, Paar, verheiratet, Kinder, Unterhalt
-- Auswertung: Finanz-Score, Ist vs. Empfehlung (50/30/20), Taschengeld-Check, Notgroschen-Ziel, Auto-Vollkosten, Fixkosten nach Person
+- Auswertung in Tabs (am Handy als Leiste unten): Übersicht, Konten, Aufgaben, Ausgaben, Zukunft
+- Finanz-Score, Ist vs. Empfehlung (50/30/20), Taschengeld-Check, Notgroschen-Ziel, Auto-Vollkosten, Ausgaben nach Person
 - Konkrete Daueraufträge für die vier Konten inkl. Rücklagen-Unterkonto
-- Schulden-Fahrplan: wann ist welcher Kredit weg und wie viel Geld wird dann frei
-- Roadmap in Phasen und eine Aufgabenliste zum Abhaken
-- ETF-Rechner für den langfristigen Vermögensaufbau
+- Schulden-Fahrplan, Roadmap in Phasen, Aufgabenliste zum Abhaken und ETF-Rechner
+- Daten aus älteren Versionen werden automatisch übernommen
 
 ## Datenschutz
 

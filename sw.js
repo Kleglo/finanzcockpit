@@ -1,6 +1,6 @@
 // Service Worker: macht das Finanzcockpit offline nutzbar.
 // Bei Änderungen an der App die Versionsnummer erhöhen.
-const CACHE = 'finanzcockpit-v3';
+const CACHE = 'finanzcockpit-v4';
 const ASSETS = [
   './',
   './index.html',
